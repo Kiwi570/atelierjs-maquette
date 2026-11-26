@@ -1,0 +1,21 @@
+[
+  { "nom": "Saint-Hubert", "lat": 50.0267, "lon": 5.3737, "atelier": true, "familles": ["interieurs", "verrieres", "exterieurs", "portes"] },
+  { "nom": "Vesqueville", "lat": 49.9986, "lon": 5.4012, "familles": ["escaliers", "verrieres", "interieurs"] },
+  { "nom": "Mirwart", "lat": 50.0567, "lon": 5.2617, "familles": ["escaliers"] },
+  { "nom": "Awenne", "lat": 50.0960, "lon": 5.2960, "familles": ["escaliers"] },
+  { "nom": "Nassogne", "lat": 50.1283, "lon": 5.3428, "familles": ["exterieurs"] },
+  { "nom": "Hives", "lat": 50.1518, "lon": 5.5779, "familles": ["portes", "verrieres", "interieurs", "objets"] },
+  { "nom": "La Roche-en-Ardenne", "lat": 50.1836, "lon": 5.5759, "familles": ["interieurs"], "court": "La Roche" },
+  { "nom": "Paliseul", "lat": 49.9033, "lon": 5.1347, "familles": ["verrieres"] },
+  { "nom": "Nollevaux", "lat": 49.8664, "lon": 5.0889, "familles": ["exterieurs"] },
+  { "nom": "Neufchâteau", "lat": 49.8411, "lon": 5.4353, "familles": ["verrieres"] },
+  { "nom": "Saint-Léger", "lat": 49.6125, "lon": 5.6553, "familles": ["interieurs"] },
+  { "nom": "Habergy", "lat": 49.6211, "lon": 5.7539, "familles": ["escaliers"] },
+  { "nom": "Viville", "lat": 49.6914, "lon": 5.7806, "familles": ["escaliers"] },
+  { "nom": "Thimister", "lat": 50.6550, "lon": 5.8706, "familles": ["escaliers"] },
+  { "nom": "Wierde", "lat": 50.4231, "lon": 4.9497, "familles": ["interieurs"] },
+  { "nom": "Strassen", "lat": 49.6206, "lon": 6.0733, "familles": ["escaliers"], "pays": "lu" },
+  { "nom": "Luxembourg", "lat": 49.6116, "lon": 6.1319, "familles": ["portes"], "pays": "lu" },
+  { "nom": "Howald", "lat": 49.5822, "lon": 6.1453, "familles": ["escaliers", "portes", "verrieres"], "pays": "lu" },
+  { "nom": "Esch-sur-Alzette", "lat": 49.4958, "lon": 5.9806, "familles": ["escaliers"], "pays": "lu", "court": "Esch" }
+]

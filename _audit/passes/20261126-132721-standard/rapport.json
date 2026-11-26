@@ -1,0 +1,1292 @@
+{
+  "echecs": [
+    {
+      "niveau": "echec",
+      "controle": "texte coupé",
+      "detail": "coupé par section#escalier > div « L'escalier, pièce centrale »",
+      "etape": "mesures",
+      "page": "/",
+      "taille": "768×1024",
+      "mode": "normal",
+      "selecteur": "section#escalier > div > p.ep-mots > span:nth-of-type(2) « pièce centrale »",
+      "lieux": [
+        "768×1024 normal",
+        "844×390 normal",
+        "1366×768 normal",
+        "1366×768 sansWebgl"
+      ]
+    },
+    {
+      "niveau": "echec",
+      "controle": "texte coupé",
+      "detail": "coupé par section#carte > div.carte-bloc:nth-of-type(2) > figure.carte-figure > svg.carte-svg « Carte des villages des réalisations autour de l'at »",
+      "etape": "mesures",
+      "page": "/",
+      "taille": "768×1024",
+      "mode": "normal",
+      "selecteur": "figure.carte-figure > svg.carte-svg > g.carte-anneaux:nth-of-type(1) > text.carte-anneau:nth-of-type(3)",
+      "lieux": [
+        "768×1024 normal",
+        "844×390 normal",
+        "1366×768 normal",
+        "1920×1080 normal",
+        "1366×768 sansJs",
+        "1366×768 sansWebgl"
+      ]
+    },
+    {
+      "niveau": "echec",
+      "controle": "texte coupé",
+      "detail": "coupé par section#carte > div.carte-bloc:nth-of-type(2) > figure.carte-figure > svg.carte-svg « Carte des villages des réalisations autour de l'at »",
+      "etape": "mesures",
+      "page": "/",
+      "taille": "1920×1080",
+      "mode": "normal",
+      "selecteur": "figure.carte-figure > svg.carte-svg > g.carte-etiquettes:nth-of-type(4) > text.carte-etiquette:nth-of-type(6)",
+      "lieux": [
+        "1920×1080 normal"
+      ]
+    },
+    {
+      "niveau": "echec",
+      "controle": "premier écran : bouton principal hors de l’écran",
+      "detail": "",
+      "etape": "mesures",
+      "page": "/404",
+      "taille": "844×390",
+      "mode": "normal",
+      "selecteur": "section#debut > div.conteneur.introuvable-texte > p.introuvable-actions:nth-of-type(2) > a.bouton:nth-of-type(1) « Revenir à l'accueil »",
+      "lieux": [
+        "844×390 normal"
+      ]
+    },
+    {
+      "niveau": "echec",
+      "controle": "premier écran : information clé hors de l’écran",
+      "detail": "",
+      "etape": "mesures",
+      "page": "/404",
+      "taille": "844×390",
+      "mode": "normal",
+      "selecteur": "section#debut > div.conteneur.introuvable-texte > p.introuvable-info:nth-of-type(3) « 061 255 289 »",
+      "lieux": [
+        "844×390 normal",
+        "1366×768 sansJs",
+        "320×568 sansJs"
+      ]
+    },
+    {
+      "niveau": "echec",
+      "controle": "premier écran : bouton principal hors de l’écran",
+      "detail": "",
+      "etape": "mesures",
+      "page": "/atelier",
+      "taille": "320×568",
+      "mode": "normal",
+      "selecteur": "section#debut > div.partage-texte:nth-of-type(2) > p.po-actions.po-anime:nth-of-type(3) > a.bouton « Parler de votre projet »",
+      "lieux": [
+        "320×568 normal",
+        "320×568 sansJs"
+      ]
+    },
+    {
+      "niveau": "echec",
+      "controle": "premier écran : information clé hors de l’écran",
+      "detail": "",
+      "etape": "mesures",
+      "page": "/atelier",
+      "taille": "320×568",
+      "mode": "normal",
+      "selecteur": "section#debut > div.partage-texte:nth-of-type(2) > p.po-actions.po-anime:nth-of-type(3) > span.po-info « Rue de la Teinture 47, Saint-Hubert »",
+      "lieux": [
+        "320×568 normal",
+        "320×568 sansJs"
+      ]
+    },
+    {
+      "niveau": "echec",
+      "controle": "texte coupé",
+      "detail": "coupé par section#acces > div.conteneur.acces-grille > figure.acces-carte > svg « Saint-Hubert, au centre de nos chantiers »",
+      "etape": "mesures",
+      "page": "/contact",
+      "taille": "768×1024",
+      "mode": "normal",
+      "selecteur": "div.conteneur.acces-grille > figure.acces-carte > svg > text.ac-nom:nth-of-type(8)",
+      "lieux": [
+        "768×1024 normal",
+        "844×390 normal",
+        "1366×768 normal",
+        "1920×1080 normal",
+        "1366×768 sansJs",
+        "1366×768 sansWebgl"
+      ]
+    },
+    {
+      "niveau": "echec",
+      "controle": "accessibilité (axe) : definition-list",
+      "detail": "<dl> elements must only directly contain properly-ordered <dt> and <dd> groups, <script>, <template> or <div> elements",
+      "etape": "mesures",
+      "page": "/contact",
+      "taille": "390×844",
+      "mode": "normal",
+      "selecteur": "dl",
+      "lieux": [
+        "390×844 normal",
+        "1366×768 normal"
+      ]
+    },
+    {
+      "niveau": "echec",
+      "controle": "image non chargée",
+      "detail": "http://127.0.0.1:35689/assets/images/famille-escaliers-480.webp",
+      "etape": "mesures",
+      "page": "/contact",
+      "taille": "390×844",
+      "mode": "sansJs",
+      "selecteur": "div.recap-photo > figure.media.recap-media > picture > img",
+      "lieux": [
+        "390×844 sansJs",
+        "320×568 sansJs"
+      ]
+    },
+    {
+      "niveau": "echec",
+      "controle": "image non chargée",
+      "detail": "",
+      "etape": "mesures",
+      "page": "/realisations",
+      "taille": "768×1024",
+      "mode": "normal",
+      "selecteur": "div.visionneuse > div.vis-scene > figure.vis-figure > img.vis-img",
+      "lieux": [
+        "768×1024 normal",
+        "390×844 normal",
+        "320×568 normal",
+        "844×390 normal",
+        "390×844 sansJs",
+        "1920×1080 normal",
+        "1366×768 normal",
+        "390×844 sansWebgl",
+        "1366×768 sansJs",
+        "1366×768 sansWebgl",
+        "320×568 sansJs"
+      ]
+    },
+    {
+      "niveau": "echec",
+      "controle": "texte coupé",
+      "detail": "coupé par section#debut > div.rangee:nth-of-type(2) « Mirwart Escaliers Vesqueville Verrières Nestor Mar »",
+      "etape": "mesures",
+      "page": "/realisations",
+      "taille": "1920×1080",
+      "mode": "normal",
+      "selecteur": "ul.rangee-piste > li.rangee-carte:nth-of-type(5) > a > span.rangee-nom « Viville Escaliers »",
+      "lieux": [
+        "1920×1080 normal"
+      ]
+    },
+    {
+      "niveau": "echec",
+      "controle": "texte coupé",
+      "detail": "coupé par section#debut > div.rangee:nth-of-type(2) « Mirwart Escaliers Vesqueville Verrières Nestor Mar »",
+      "etape": "mesures",
+      "page": "/realisations",
+      "taille": "1920×1080",
+      "mode": "normal",
+      "selecteur": "li.rangee-carte:nth-of-type(5) > a > span.rangee-nom > span « Escaliers »",
+      "lieux": [
+        "1920×1080 normal"
+      ]
+    },
+    {
+      "niveau": "echec",
+      "controle": "texte coupé",
+      "detail": "coupé par section#debut > div.rangee:nth-of-type(2) « Mirwart Escaliers Vesqueville Verrières Nestor Mar »",
+      "etape": "mesures",
+      "page": "/realisations",
+      "taille": "1366×768",
+      "mode": "normal",
+      "selecteur": "ul.rangee-piste > li.rangee-carte:nth-of-type(6) > a > span.rangee-nom « Hives Intérieurs »",
+      "lieux": [
+        "1366×768 normal",
+        "1366×768 sansWebgl"
+      ]
+    },
+    {
+      "niveau": "echec",
+      "controle": "texte coupé",
+      "detail": "coupé par section#debut > div.rangee:nth-of-type(2) « Mirwart Escaliers Vesqueville Verrières Nestor Mar »",
+      "etape": "mesures",
+      "page": "/realisations",
+      "taille": "1366×768",
+      "mode": "normal",
+      "selecteur": "li.rangee-carte:nth-of-type(6) > a > span.rangee-nom > span « Intérieurs »",
+      "lieux": [
+        "1366×768 normal",
+        "1366×768 sansWebgl"
+      ]
+    },
+    {
+      "niveau": "echec",
+      "controle": "contraste sur image",
+      "detail": "1.00:1 sur les 10 % de la photo les moins favorables (minimum 4.5:1)",
+      "etape": "mesures",
+      "page": "/realisations",
+      "taille": "1366×768",
+      "mode": "normal",
+      "selecteur": "ul.rangee-piste > li.rangee-carte:nth-of-type(4) > a > span.rangee-nom « Nassogne Extérieurs »",
+      "lieux": [
+        "1366×768 normal"
+      ]
+    },
+    {
+      "niveau": "echec",
+      "controle": "premier écran : information clé hors de l’écran",
+      "detail": "",
+      "etape": "mesures",
+      "page": "/savoir-faire",
+      "taille": "320×568",
+      "mode": "normal",
+      "selecteur": "section#debut > div.conteneur.po-plein-texte > p.po-actions.po-anime:nth-of-type(3) > span.po-info « Six métiers, deux ateliers »",
+      "lieux": [
+        "320×568 normal",
+        "390×844 sansJs",
+        "1366×768 sansJs",
+        "320×568 sansJs"
+      ]
+    },
+    {
+      "niveau": "echec",
+      "controle": "photo faible affichée en grand",
+      "detail": "sf-interieurs (5/5, faible, 33 % de l'écran) : en vignette, ou une meilleure image",
+      "etape": "mesures",
+      "page": "/savoir-faire",
+      "taille": "1366×768",
+      "mode": "normal",
+      "selecteur": "div.metier-visuel:nth-of-type(1) > figure.media.metier-media > picture > img « Cuisine en acier et bois sous verrière, à Saint-Hu »",
+      "lieux": [
+        "1366×768 normal"
+      ]
+    },
+    {
+      "niveau": "echec",
+      "controle": "premier écran : bouton principal hors de l’écran",
+      "detail": "",
+      "etape": "mesures",
+      "page": "/savoir-faire",
+      "taille": "1366×768",
+      "mode": "sansJs",
+      "selecteur": "section#debut > div.conteneur.po-plein-texte > p.po-actions.po-anime:nth-of-type(3) > a.bouton « Parler de votre projet »",
+      "lieux": [
+        "1366×768 sansJs"
+      ]
+    },
+    {
+      "niveau": "echec",
+      "controle": "carte",
+      "detail": "le village choisi ne s’allume pas sur la carte",
+      "etape": "parcours",
+      "page": "/",
+      "taille": "1366×768",
+      "lieux": [
+        "1366×768",
+        "390×844"
+      ]
+    },
+    {
+      "niveau": "echec",
+      "controle": "fluidité",
+      "detail": "2 % d'images de plus de 50 ms, tâche la plus longue 286 ms",
+      "etape": "fluidite",
+      "page": "/contact",
+      "taille": "390×844",
+      "mode": "défilement au doigt, processeur ralenti 4 fois",
+      "lieux": [
+        "390×844 défilement au doigt, processeur ralenti 4 fois"
+      ]
+    },
+    {
+      "niveau": "echec",
+      "controle": "fluidité",
+      "detail": "2 % d'images de plus de 50 ms, tâche la plus longue 470 ms",
+      "etape": "fluidite",
+      "page": "/realisations",
+      "taille": "390×844",
+      "mode": "défilement au doigt, processeur ralenti 4 fois",
+      "lieux": [
+        "390×844 défilement au doigt, processeur ralenti 4 fois"
+      ]
+    },
+    {
+      "niveau": "echec",
+      "controle": "section sans effet au défilement",
+      "detail": "ses effets (trait) ne bougent pas, ou sont cachés à cette taille",
+      "etape": "mouvement",
+      "page": "/atelier",
+      "taille": "1366×768",
+      "mode": "normal",
+      "selecteur": "section#debut.po.po--partage",
+      "lieux": [
+        "1366×768 normal",
+        "390×844 normal"
+      ]
+    },
+    {
+      "niveau": "echec",
+      "controle": "section sans effet au défilement",
+      "detail": "ses effets (trait) ne bougent pas, ou sont cachés à cette taille",
+      "etape": "mouvement",
+      "page": "/realisations",
+      "taille": "390×844",
+      "mode": "normal",
+      "selecteur": "section#debut.po.po--realisations",
+      "lieux": [
+        "390×844 normal"
+      ]
+    }
+  ],
+  "aRegarder": [
+    {
+      "niveau": "regarder",
+      "controle": "« à compléter » visible",
+      "detail": "2 fois hors du pied de page : remplacer par une phrase vraie qui oriente le visiteur (« Tarifs selon la saison, donnés à la réservation ») ou retirer l'élément, et le noter dans la fiche du README (sauf sens propre : « dossier à compléter »)",
+      "etape": "fichiers",
+      "page": "contact.html",
+      "lieux": [
+        ""
+      ]
+    },
+    {
+      "niveau": "regarder",
+      "controle": "grille : effet signature qui ne se manipule pas (point 1)",
+      "detail": "aucun élément data-grille=\"manipuler\" sur l’accueil : objet à attraper, faire tourner ou glisser (module objet-a-faire-tourner, lumiere-au-pointeur…)",
+      "etape": "grille",
+      "page": "/",
+      "lieux": [
+        ""
+      ]
+    },
+    {
+      "niveau": "regarder",
+      "controle": "grille : rien ne relie les sections (point 4)",
+      "detail": "sur aucune page : élément du métier qui relie les sections et les pages (fil dans la marge, objet unique qui change, lumière qui passe, carte, folio, frise), marqué data-grille=\"fil\"",
+      "etape": "grille",
+      "lieux": [
+        ""
+      ]
+    },
+    {
+      "niveau": "regarder",
+      "controle": "grille : aucun titre ne fait l’événement (point 5)",
+      "detail": "sur aucune page : titre fabriqué par le métier, axe de police animé ou titre joué avec l’image (modules axes-au-defilement, titre-cousu, texte-grave-en-direct), marqué data-grille=\"typo\"",
+      "etape": "grille",
+      "lieux": [
+        ""
+      ]
+    },
+    {
+      "niveau": "regarder",
+      "controle": "grille : action principale sans retour physique (point 7)",
+      "detail": "ajout au panier, réservation, envoi ou filtre : quelque chose de l’objet part, se pose ou se transforme (module envol-vers-le-panier, tampon « reçu »), marqué data-grille=\"retour\"",
+      "etape": "grille",
+      "lieux": [
+        ""
+      ]
+    },
+    {
+      "niveau": "regarder",
+      "controle": "texte de contenu sous 13 px (ordinateur)",
+      "detail": "12.8 px : surtitres et légendes à 13 px au moins, textes de cartes à 15 px",
+      "etape": "mesures",
+      "page": "/",
+      "taille": "1366×768",
+      "mode": "normal",
+      "selecteur": "section#debut > div.ouv-texte:nth-of-type(1) > p.surtitre.ouv-anime:nth-of-type(1) « MENUISERIE ET FERRONNERIE · SAINT-HUBERT »",
+      "lieux": [
+        "1366×768 normal",
+        "1920×1080 normal",
+        "1366×768 sansJs",
+        "1366×768 sansWebgl"
+      ]
+    },
+    {
+      "niveau": "regarder",
+      "controle": "texte de contenu sous 13 px (ordinateur)",
+      "detail": "12.8 px : surtitres et légendes à 13 px au moins, textes de cartes à 15 px",
+      "etape": "mesures",
+      "page": "/",
+      "taille": "1366×768",
+      "mode": "normal",
+      "selecteur": "section#familles > div.conteneur.familles-tete > div > p.surtitre « RÉALISATIONS »",
+      "lieux": [
+        "1366×768 normal",
+        "1920×1080 normal",
+        "1366×768 sansJs",
+        "1366×768 sansWebgl"
+      ]
+    },
+    {
+      "niveau": "regarder",
+      "controle": "texte de contenu sous 13 px (ordinateur)",
+      "detail": "12.8 px : surtitres et légendes à 13 px au moins, textes de cartes à 15 px",
+      "etape": "mesures",
+      "page": "/",
+      "taille": "1366×768",
+      "mode": "normal",
+      "selecteur": "section#carte > div.carte-texte:nth-of-type(1) > p.surtitre:nth-of-type(1) « OÙ NOUS TRAVAILLONS »",
+      "lieux": [
+        "1366×768 normal",
+        "1920×1080 normal",
+        "1366×768 sansJs",
+        "1366×768 sansWebgl"
+      ]
+    },
+    {
+      "niveau": "regarder",
+      "controle": "texte de contenu sous 13 px (ordinateur)",
+      "detail": "12.0 px : surtitres et légendes à 13 px au moins, textes de cartes à 15 px",
+      "etape": "mesures",
+      "page": "/",
+      "taille": "1366×768",
+      "mode": "normal",
+      "selecteur": "figure.carte-figure > svg.carte-svg > g.carte-etiquettes:nth-of-type(4) > text.carte-pays:nth-of-type(10)",
+      "lieux": [
+        "1366×768 normal",
+        "1920×1080 normal",
+        "1366×768 sansJs",
+        "1366×768 sansWebgl"
+      ]
+    },
+    {
+      "niveau": "regarder",
+      "controle": "texte de contenu sous 13 px (ordinateur)",
+      "detail": "12.8 px : surtitres et légendes à 13 px au moins, textes de cartes à 15 px",
+      "etape": "mesures",
+      "page": "/",
+      "taille": "1366×768",
+      "mode": "normal",
+      "selecteur": "div.carte-bloc:nth-of-type(2) > div.carte-liste > div.carte-groupe:nth-of-type(1) > h3 « AUTOUR DE SAINT-HUBERT »",
+      "lieux": [
+        "1366×768 normal",
+        "1920×1080 normal",
+        "1366×768 sansJs",
+        "1366×768 sansWebgl"
+      ]
+    },
+    {
+      "niveau": "regarder",
+      "controle": "texte de contenu sous 13 px (ordinateur)",
+      "detail": "12.8 px : surtitres et légendes à 13 px au moins, textes de cartes à 15 px",
+      "etape": "mesures",
+      "page": "/",
+      "taille": "1366×768",
+      "mode": "normal",
+      "selecteur": "div.carte-bloc:nth-of-type(2) > div.carte-liste > div.carte-groupe:nth-of-type(2) > h3 « ARDENNE, GAUME ET AU-DELÀ »",
+      "lieux": [
+        "1366×768 normal",
+        "1920×1080 normal",
+        "1366×768 sansJs",
+        "1366×768 sansWebgl"
+      ]
+    },
+    {
+      "niveau": "regarder",
+      "controle": "texte de contenu sous 13 px (ordinateur)",
+      "detail": "12.8 px : surtitres et légendes à 13 px au moins, textes de cartes à 15 px",
+      "etape": "mesures",
+      "page": "/",
+      "taille": "1366×768",
+      "mode": "normal",
+      "selecteur": "div.carte-bloc:nth-of-type(2) > div.carte-liste > div.carte-groupe:nth-of-type(3) > h3 « GRAND-DUCHÉ DE LUXEMBOURG »",
+      "lieux": [
+        "1366×768 normal",
+        "1920×1080 normal",
+        "1366×768 sansJs",
+        "1366×768 sansWebgl"
+      ]
+    },
+    {
+      "niveau": "regarder",
+      "controle": "texte de contenu sous 13 px (ordinateur)",
+      "detail": "12.0 px : surtitres et légendes à 13 px au moins, textes de cartes à 15 px",
+      "etape": "mesures",
+      "page": "/404",
+      "taille": "1366×768",
+      "mode": "normal",
+      "selecteur": "section#debut > figure.media.introuvable-media > figcaption.mention-ia « Illustration générée »",
+      "lieux": [
+        "1366×768 normal",
+        "1366×768 sansJs",
+        "1920×1080 normal",
+        "1366×768 sansWebgl"
+      ]
+    },
+    {
+      "niveau": "regarder",
+      "controle": "texte de contenu sous 13 px (ordinateur)",
+      "detail": "12.8 px : surtitres et légendes à 13 px au moins, textes de cartes à 15 px",
+      "etape": "mesures",
+      "page": "/atelier",
+      "taille": "1366×768",
+      "mode": "normal",
+      "selecteur": "section#debut > div.partage-texte:nth-of-type(2) > p.surtitre.po-anime:nth-of-type(1) « L'ATELIER · SAINT-HUBERT »",
+      "lieux": [
+        "1366×768 normal",
+        "1920×1080 normal",
+        "1366×768 sansJs",
+        "1366×768 sansWebgl"
+      ]
+    },
+    {
+      "niveau": "regarder",
+      "controle": "texte de contenu sous 13 px (ordinateur)",
+      "detail": "12.0 px : surtitres et légendes à 13 px au moins, textes de cartes à 15 px",
+      "etape": "mesures",
+      "page": "/atelier",
+      "taille": "1366×768",
+      "mode": "normal",
+      "selecteur": "ol.frise-liste > li.frise-etape:nth-of-type(1) > figure.media.frise-media > figcaption.mention-ia « Illustration générée »",
+      "lieux": [
+        "1366×768 normal",
+        "1920×1080 normal",
+        "1366×768 sansJs",
+        "1366×768 sansWebgl"
+      ]
+    },
+    {
+      "niveau": "regarder",
+      "controle": "texte de contenu sous 13 px (ordinateur)",
+      "detail": "12.0 px : surtitres et légendes à 13 px au moins, textes de cartes à 15 px",
+      "etape": "mesures",
+      "page": "/atelier",
+      "taille": "1366×768",
+      "mode": "normal",
+      "selecteur": "ol.frise-liste > li.frise-etape.frise-etape--d:nth-of-type(4) > figure.media.frise-media > figcaption.mention-ia « Illustration générée »",
+      "lieux": [
+        "1366×768 normal",
+        "1920×1080 normal",
+        "1366×768 sansJs",
+        "1366×768 sansWebgl"
+      ]
+    },
+    {
+      "niveau": "regarder",
+      "controle": "texte de contenu sous 13 px (ordinateur)",
+      "detail": "12.0 px : surtitres et légendes à 13 px au moins, textes de cartes à 15 px",
+      "etape": "mesures",
+      "page": "/atelier",
+      "taille": "1366×768",
+      "mode": "normal",
+      "selecteur": "ol.frise-liste > li.frise-etape:nth-of-type(5) > figure.media.frise-media > figcaption.mention-ia « Illustration générée »",
+      "lieux": [
+        "1366×768 normal",
+        "1920×1080 normal",
+        "1366×768 sansJs",
+        "1366×768 sansWebgl"
+      ]
+    },
+    {
+      "niveau": "regarder",
+      "controle": "texte de contenu sous 13 px (ordinateur)",
+      "detail": "12.0 px : surtitres et légendes à 13 px au moins, textes de cartes à 15 px",
+      "etape": "mesures",
+      "page": "/atelier",
+      "taille": "1366×768",
+      "mode": "normal",
+      "selecteur": "ol.frise-liste > li.frise-etape.frise-etape--d:nth-of-type(6) > figure.media.frise-media > figcaption.mention-ia « Illustration générée »",
+      "lieux": [
+        "1366×768 normal",
+        "1920×1080 normal",
+        "1366×768 sansJs",
+        "1366×768 sansWebgl"
+      ]
+    },
+    {
+      "niveau": "regarder",
+      "controle": "section sans visuel",
+      "detail": "une belle photo ou un visuel animé quand le contenu s’y prête ; une section de texte peut rester typographique (v11)",
+      "etape": "mesures",
+      "page": "/contact",
+      "taille": "320×568",
+      "mode": "normal",
+      "selecteur": "section#demande « DEMANDE DE PROJET Décrivez votre projet en quatre  »",
+      "lieux": [
+        "320×568 normal",
+        "390×844 normal",
+        "768×1024 normal",
+        "844×390 normal",
+        "390×844 sansJs",
+        "390×844 sansWebgl",
+        "320×568 sansJs"
+      ]
+    },
+    {
+      "niveau": "regarder",
+      "controle": "texte de contenu sous 13 px (ordinateur)",
+      "detail": "12.8 px : surtitres et légendes à 13 px au moins, textes de cartes à 15 px",
+      "etape": "mesures",
+      "page": "/contact",
+      "taille": "1366×768",
+      "mode": "normal",
+      "selecteur": "section#demande > div.demande-tete:nth-of-type(1) > p.surtitre:nth-of-type(1) « DEMANDE DE PROJET »",
+      "lieux": [
+        "1366×768 normal",
+        "1920×1080 normal",
+        "1366×768 sansJs",
+        "1366×768 sansWebgl"
+      ]
+    },
+    {
+      "niveau": "regarder",
+      "controle": "texte de contenu sous 13 px (ordinateur)",
+      "detail": "12.8 px : surtitres et légendes à 13 px au moins, textes de cartes à 15 px",
+      "etape": "mesures",
+      "page": "/contact",
+      "taille": "1366×768",
+      "mode": "normal",
+      "selecteur": "section#demande > div.demande-grille:nth-of-type(2) > aside.recap > p.recap-titre « VOTRE DEMANDE »",
+      "lieux": [
+        "1366×768 normal",
+        "1920×1080 normal",
+        "1366×768 sansJs",
+        "1366×768 sansWebgl"
+      ]
+    },
+    {
+      "niveau": "regarder",
+      "controle": "texte de contenu sous 13 px (ordinateur)",
+      "detail": "12.8 px : surtitres et légendes à 13 px au moins, textes de cartes à 15 px",
+      "etape": "mesures",
+      "page": "/realisations",
+      "taille": "1920×1080",
+      "mode": "normal",
+      "selecteur": "section#debut > div.conteneur.po-tete:nth-of-type(1) > p.surtitre.po-anime « RÉALISATIONS »",
+      "lieux": [
+        "1920×1080 normal",
+        "1366×768 normal",
+        "1366×768 sansJs",
+        "1366×768 sansWebgl"
+      ]
+    },
+    {
+      "niveau": "regarder",
+      "controle": "texte de contenu sous 13 px (ordinateur)",
+      "detail": "12.5 px : surtitres et légendes à 13 px au moins, textes de cartes à 15 px",
+      "etape": "mesures",
+      "page": "/realisations",
+      "taille": "1920×1080",
+      "mode": "normal",
+      "selecteur": "li#escaliers-vesqueville > p.projet-famille:nth-of-type(1) « ESCALIERS · VESQUEVILLE (SAINT-HUBERT) »",
+      "lieux": [
+        "1920×1080 normal",
+        "1366×768 normal",
+        "1366×768 sansJs",
+        "1366×768 sansWebgl"
+      ]
+    },
+    {
+      "niveau": "regarder",
+      "controle": "texte de contenu sous 13 px (ordinateur)",
+      "detail": "12.5 px : surtitres et légendes à 13 px au moins, textes de cartes à 15 px",
+      "etape": "mesures",
+      "page": "/realisations",
+      "taille": "1920×1080",
+      "mode": "normal",
+      "selecteur": "li#escaliers-mirwart > p.projet-famille:nth-of-type(1) « ESCALIERS · MIRWART (SAINT-HUBERT) »",
+      "lieux": [
+        "1920×1080 normal",
+        "1366×768 normal",
+        "1366×768 sansJs",
+        "1366×768 sansWebgl"
+      ]
+    },
+    {
+      "niveau": "regarder",
+      "controle": "texte de contenu sous 13 px (ordinateur)",
+      "detail": "12.5 px : surtitres et légendes à 13 px au moins, textes de cartes à 15 px",
+      "etape": "mesures",
+      "page": "/realisations",
+      "taille": "1920×1080",
+      "mode": "normal",
+      "selecteur": "li#escaliers-viville > p.projet-famille:nth-of-type(1) « ESCALIERS · VIVILLE (ARLON) »",
+      "lieux": [
+        "1920×1080 normal",
+        "1366×768 normal",
+        "1366×768 sansJs",
+        "1366×768 sansWebgl"
+      ]
+    },
+    {
+      "niveau": "regarder",
+      "controle": "texte de contenu sous 13 px (ordinateur)",
+      "detail": "12.5 px : surtitres et légendes à 13 px au moins, textes de cartes à 15 px",
+      "etape": "mesures",
+      "page": "/realisations",
+      "taille": "1920×1080",
+      "mode": "normal",
+      "selecteur": "li#escaliers-strassen > p.projet-famille:nth-of-type(1) « ESCALIERS · STRASSEN (LUXEMBOURG) »",
+      "lieux": [
+        "1920×1080 normal",
+        "1366×768 normal",
+        "1366×768 sansJs",
+        "1366×768 sansWebgl"
+      ]
+    },
+    {
+      "niveau": "regarder",
+      "controle": "texte de contenu sous 13 px (ordinateur)",
+      "detail": "12.5 px : surtitres et légendes à 13 px au moins, textes de cartes à 15 px",
+      "etape": "mesures",
+      "page": "/realisations",
+      "taille": "1920×1080",
+      "mode": "normal",
+      "selecteur": "li#escaliers-howald > p.projet-famille:nth-of-type(1) « ESCALIERS · HOWALD (LUXEMBOURG) »",
+      "lieux": [
+        "1920×1080 normal",
+        "1366×768 normal",
+        "1366×768 sansJs",
+        "1366×768 sansWebgl"
+      ]
+    },
+    {
+      "niveau": "regarder",
+      "controle": "texte de contenu sous 13 px (ordinateur)",
+      "detail": "12.5 px : surtitres et légendes à 13 px au moins, textes de cartes à 15 px",
+      "etape": "mesures",
+      "page": "/realisations",
+      "taille": "1920×1080",
+      "mode": "normal",
+      "selecteur": "li#escaliers-esch-sur-alzette > p.projet-famille:nth-of-type(1) « ESCALIERS · ESCH-SUR-ALZETTE (LUXEMBOURG) »",
+      "lieux": [
+        "1920×1080 normal",
+        "1366×768 normal",
+        "1366×768 sansJs",
+        "1366×768 sansWebgl"
+      ]
+    },
+    {
+      "niveau": "regarder",
+      "controle": "texte de contenu sous 13 px (ordinateur)",
+      "detail": "12.5 px : surtitres et légendes à 13 px au moins, textes de cartes à 15 px",
+      "etape": "mesures",
+      "page": "/realisations",
+      "taille": "1920×1080",
+      "mode": "normal",
+      "selecteur": "li#escaliers-habergy > p.projet-famille:nth-of-type(1) « ESCALIERS · HABERGY (MESSANCY) »",
+      "lieux": [
+        "1920×1080 normal",
+        "1366×768 normal",
+        "1366×768 sansJs",
+        "1366×768 sansWebgl"
+      ]
+    },
+    {
+      "niveau": "regarder",
+      "controle": "texte de contenu sous 13 px (ordinateur)",
+      "detail": "12.5 px : surtitres et légendes à 13 px au moins, textes de cartes à 15 px",
+      "etape": "mesures",
+      "page": "/realisations",
+      "taille": "1920×1080",
+      "mode": "normal",
+      "selecteur": "li#escaliers-awenne > p.projet-famille:nth-of-type(1) « ESCALIERS · AWENNE (SAINT-HUBERT) »",
+      "lieux": [
+        "1920×1080 normal",
+        "1366×768 normal",
+        "1366×768 sansJs",
+        "1366×768 sansWebgl"
+      ]
+    },
+    {
+      "niveau": "regarder",
+      "controle": "texte de contenu sous 13 px (ordinateur)",
+      "detail": "12.5 px : surtitres et légendes à 13 px au moins, textes de cartes à 15 px",
+      "etape": "mesures",
+      "page": "/realisations",
+      "taille": "1920×1080",
+      "mode": "normal",
+      "selecteur": "li#portes-lorcy > p.projet-famille:nth-of-type(1) « PORTES · SAINT-HUBERT »",
+      "lieux": [
+        "1920×1080 normal",
+        "1366×768 normal",
+        "1366×768 sansJs",
+        "1366×768 sansWebgl"
+      ]
+    },
+    {
+      "niveau": "regarder",
+      "controle": "texte de contenu sous 13 px (ordinateur)",
+      "detail": "12.5 px : surtitres et légendes à 13 px au moins, textes de cartes à 15 px",
+      "etape": "mesures",
+      "page": "/realisations",
+      "taille": "1920×1080",
+      "mode": "normal",
+      "selecteur": "li#portes-hives > p.projet-famille:nth-of-type(1) « PORTES · HIVES (LA ROCHE-EN-ARDENNE) »",
+      "lieux": [
+        "1920×1080 normal",
+        "1366×768 normal",
+        "1366×768 sansJs",
+        "1366×768 sansWebgl"
+      ]
+    },
+    {
+      "niveau": "regarder",
+      "controle": "texte de contenu sous 13 px (ordinateur)",
+      "detail": "12.5 px : surtitres et légendes à 13 px au moins, textes de cartes à 15 px",
+      "etape": "mesures",
+      "page": "/realisations",
+      "taille": "1920×1080",
+      "mode": "normal",
+      "selecteur": "li#portes-howald > p.projet-famille:nth-of-type(1) « PORTES · HOWALD (LUXEMBOURG) »",
+      "lieux": [
+        "1920×1080 normal",
+        "1366×768 normal",
+        "1366×768 sansJs",
+        "1366×768 sansWebgl"
+      ]
+    },
+    {
+      "niveau": "regarder",
+      "controle": "texte de contenu sous 13 px (ordinateur)",
+      "detail": "12.5 px : surtitres et légendes à 13 px au moins, textes de cartes à 15 px",
+      "etape": "mesures",
+      "page": "/realisations",
+      "taille": "1920×1080",
+      "mode": "normal",
+      "selecteur": "li#verrieres-vesqueville > p.projet-famille:nth-of-type(1) « VERRIÈRES · VESQUEVILLE (SAINT-HUBERT) »",
+      "lieux": [
+        "1920×1080 normal",
+        "1366×768 normal",
+        "1366×768 sansJs",
+        "1366×768 sansWebgl"
+      ]
+    },
+    {
+      "niveau": "regarder",
+      "controle": "texte de contenu sous 13 px (ordinateur)",
+      "detail": "12.5 px : surtitres et légendes à 13 px au moins, textes de cartes à 15 px",
+      "etape": "mesures",
+      "page": "/realisations",
+      "taille": "1920×1080",
+      "mode": "normal",
+      "selecteur": "li#verrieres-hives > p.projet-famille:nth-of-type(1) « VERRIÈRES · HIVES (LA ROCHE-EN-ARDENNE) »",
+      "lieux": [
+        "1920×1080 normal",
+        "1366×768 normal",
+        "1366×768 sansJs",
+        "1366×768 sansWebgl"
+      ]
+    },
+    {
+      "niveau": "regarder",
+      "controle": "texte de contenu sous 13 px (ordinateur)",
+      "detail": "12.5 px : surtitres et légendes à 13 px au moins, textes de cartes à 15 px",
+      "etape": "mesures",
+      "page": "/realisations",
+      "taille": "1920×1080",
+      "mode": "normal",
+      "selecteur": "li#verrieres-redoute > p.projet-famille:nth-of-type(1) « VERRIÈRES · SAINT-HUBERT »",
+      "lieux": [
+        "1920×1080 normal",
+        "1366×768 normal",
+        "1366×768 sansJs",
+        "1366×768 sansWebgl"
+      ]
+    },
+    {
+      "niveau": "regarder",
+      "controle": "texte de contenu sous 13 px (ordinateur)",
+      "detail": "12.5 px : surtitres et légendes à 13 px au moins, textes de cartes à 15 px",
+      "etape": "mesures",
+      "page": "/realisations",
+      "taille": "1920×1080",
+      "mode": "normal",
+      "selecteur": "li#verrieres-howald > p.projet-famille:nth-of-type(1) « VERRIÈRES · HOWALD (LUXEMBOURG) »",
+      "lieux": [
+        "1920×1080 normal",
+        "1366×768 normal",
+        "1366×768 sansJs",
+        "1366×768 sansWebgl"
+      ]
+    },
+    {
+      "niveau": "regarder",
+      "controle": "texte de contenu sous 13 px (ordinateur)",
+      "detail": "12.5 px : surtitres et légendes à 13 px au moins, textes de cartes à 15 px",
+      "etape": "mesures",
+      "page": "/realisations",
+      "taille": "1920×1080",
+      "mode": "normal",
+      "selecteur": "li#interieurs-nestor-martin > p.projet-famille:nth-of-type(1) « INTÉRIEURS · SAINT-HUBERT »",
+      "lieux": [
+        "1920×1080 normal",
+        "1366×768 normal",
+        "1366×768 sansJs",
+        "1366×768 sansWebgl"
+      ]
+    },
+    {
+      "niveau": "regarder",
+      "controle": "texte de contenu sous 13 px (ordinateur)",
+      "detail": "12.5 px : surtitres et légendes à 13 px au moins, textes de cartes à 15 px",
+      "etape": "mesures",
+      "page": "/realisations",
+      "taille": "1920×1080",
+      "mode": "normal",
+      "selecteur": "li#interieurs-hives > p.projet-famille:nth-of-type(1) « INTÉRIEURS · HIVES (LA ROCHE-EN-ARDENNE) »",
+      "lieux": [
+        "1920×1080 normal",
+        "1366×768 normal",
+        "1366×768 sansJs",
+        "1366×768 sansWebgl"
+      ]
+    },
+    {
+      "niveau": "regarder",
+      "controle": "texte de contenu sous 13 px (ordinateur)",
+      "detail": "12.5 px : surtitres et légendes à 13 px au moins, textes de cartes à 15 px",
+      "etape": "mesures",
+      "page": "/realisations",
+      "taille": "1920×1080",
+      "mode": "normal",
+      "selecteur": "li#interieurs-vesqueville > p.projet-famille:nth-of-type(1) « INTÉRIEURS · VESQUEVILLE (SAINT-HUBERT) »",
+      "lieux": [
+        "1920×1080 normal",
+        "1366×768 normal",
+        "1366×768 sansJs",
+        "1366×768 sansWebgl"
+      ]
+    },
+    {
+      "niveau": "regarder",
+      "controle": "texte de contenu sous 13 px (ordinateur)",
+      "detail": "12.5 px : surtitres et légendes à 13 px au moins, textes de cartes à 15 px",
+      "etape": "mesures",
+      "page": "/realisations",
+      "taille": "1920×1080",
+      "mode": "normal",
+      "selecteur": "li#interieurs-la-roche > p.projet-famille:nth-of-type(1) « INTÉRIEURS · LA ROCHE-EN-ARDENNE »",
+      "lieux": [
+        "1920×1080 normal",
+        "1366×768 normal",
+        "1366×768 sansJs",
+        "1366×768 sansWebgl"
+      ]
+    },
+    {
+      "niveau": "regarder",
+      "controle": "texte de contenu sous 13 px (ordinateur)",
+      "detail": "12.5 px : surtitres et légendes à 13 px au moins, textes de cartes à 15 px",
+      "etape": "mesures",
+      "page": "/realisations",
+      "taille": "1920×1080",
+      "mode": "normal",
+      "selecteur": "li#interieurs-henzie > p.projet-famille:nth-of-type(1) « INTÉRIEURS · SAINT-HUBERT »",
+      "lieux": [
+        "1920×1080 normal",
+        "1366×768 normal",
+        "1366×768 sansJs",
+        "1366×768 sansWebgl"
+      ]
+    },
+    {
+      "niveau": "regarder",
+      "controle": "texte de contenu sous 13 px (ordinateur)",
+      "detail": "12.5 px : surtitres et légendes à 13 px au moins, textes de cartes à 15 px",
+      "etape": "mesures",
+      "page": "/realisations",
+      "taille": "1920×1080",
+      "mode": "normal",
+      "selecteur": "li#interieurs-wierde > p.projet-famille:nth-of-type(1) « INTÉRIEURS · WIERDE (NAMUR) »",
+      "lieux": [
+        "1920×1080 normal",
+        "1366×768 normal",
+        "1366×768 sansJs",
+        "1366×768 sansWebgl"
+      ]
+    },
+    {
+      "niveau": "regarder",
+      "controle": "texte de contenu sous 13 px (ordinateur)",
+      "detail": "12.5 px : surtitres et légendes à 13 px au moins, textes de cartes à 15 px",
+      "etape": "mesures",
+      "page": "/realisations",
+      "taille": "1920×1080",
+      "mode": "normal",
+      "selecteur": "li#exterieurs-nollevaux > p.projet-famille:nth-of-type(1) « EXTÉRIEURS · NOLLEVAUX (PALISEUL) »",
+      "lieux": [
+        "1920×1080 normal",
+        "1366×768 normal",
+        "1366×768 sansJs",
+        "1366×768 sansWebgl"
+      ]
+    },
+    {
+      "niveau": "regarder",
+      "controle": "texte de contenu sous 13 px (ordinateur)",
+      "detail": "12.5 px : surtitres et légendes à 13 px au moins, textes de cartes à 15 px",
+      "etape": "mesures",
+      "page": "/realisations",
+      "taille": "1920×1080",
+      "mode": "normal",
+      "selecteur": "li#objets-cave-a-vins > p.projet-famille:nth-of-type(1) « OBJETS · HIVES (LA ROCHE-EN-ARDENNE) »",
+      "lieux": [
+        "1920×1080 normal",
+        "1366×768 normal",
+        "1366×768 sansJs",
+        "1366×768 sansWebgl"
+      ]
+    },
+    {
+      "niveau": "regarder",
+      "controle": "texte de contenu sous 13 px (ordinateur)",
+      "detail": "12.8 px : surtitres et légendes à 13 px au moins, textes de cartes à 15 px",
+      "etape": "mesures",
+      "page": "/savoir-faire",
+      "taille": "1366×768",
+      "mode": "normal",
+      "selecteur": "section#debut > div.conteneur.po-plein-texte > p.surtitre.po-anime:nth-of-type(1) « SAVOIR-FAIRE »",
+      "lieux": [
+        "1366×768 normal",
+        "1920×1080 normal",
+        "1366×768 sansJs",
+        "1366×768 sansWebgl"
+      ]
+    },
+    {
+      "niveau": "regarder",
+      "controle": "texte de contenu sous 13 px (ordinateur)",
+      "detail": "12.0 px : surtitres et légendes à 13 px au moins, textes de cartes à 15 px",
+      "etape": "mesures",
+      "page": "/savoir-faire",
+      "taille": "1366×768",
+      "mode": "normal",
+      "selecteur": "ul.techniques-grille.fx-fini > li.technique:nth-of-type(1) > figure.media.technique-media > figcaption.mention-ia « Illustration générée »",
+      "lieux": [
+        "1366×768 normal",
+        "1920×1080 normal",
+        "1366×768 sansWebgl"
+      ]
+    },
+    {
+      "niveau": "regarder",
+      "controle": "texte de contenu sous 13 px (ordinateur)",
+      "detail": "12.0 px : surtitres et légendes à 13 px au moins, textes de cartes à 15 px",
+      "etape": "mesures",
+      "page": "/savoir-faire",
+      "taille": "1366×768",
+      "mode": "normal",
+      "selecteur": "ul.techniques-grille.fx-fini > li.technique:nth-of-type(2) > figure.media.technique-media > figcaption.mention-ia « Illustration générée »",
+      "lieux": [
+        "1366×768 normal",
+        "1920×1080 normal",
+        "1366×768 sansWebgl"
+      ]
+    },
+    {
+      "niveau": "regarder",
+      "controle": "texte de contenu sous 13 px (ordinateur)",
+      "detail": "12.0 px : surtitres et légendes à 13 px au moins, textes de cartes à 15 px",
+      "etape": "mesures",
+      "page": "/savoir-faire",
+      "taille": "1366×768",
+      "mode": "normal",
+      "selecteur": "ul.techniques-grille.fx-fini > li.technique:nth-of-type(3) > figure.media.technique-media > figcaption.mention-ia « Illustration générée »",
+      "lieux": [
+        "1366×768 normal",
+        "1920×1080 normal",
+        "1366×768 sansWebgl"
+      ]
+    },
+    {
+      "niveau": "regarder",
+      "controle": "texte de contenu sous 13 px (ordinateur)",
+      "detail": "12.0 px : surtitres et légendes à 13 px au moins, textes de cartes à 15 px",
+      "etape": "mesures",
+      "page": "/savoir-faire",
+      "taille": "1366×768",
+      "mode": "sansJs",
+      "selecteur": "ul.techniques-grille > li.technique:nth-of-type(1) > figure.media.technique-media > figcaption.mention-ia « Illustration générée »",
+      "lieux": [
+        "1366×768 sansJs"
+      ]
+    },
+    {
+      "niveau": "regarder",
+      "controle": "texte de contenu sous 13 px (ordinateur)",
+      "detail": "12.0 px : surtitres et légendes à 13 px au moins, textes de cartes à 15 px",
+      "etape": "mesures",
+      "page": "/savoir-faire",
+      "taille": "1366×768",
+      "mode": "sansJs",
+      "selecteur": "ul.techniques-grille > li.technique:nth-of-type(2) > figure.media.technique-media > figcaption.mention-ia « Illustration générée »",
+      "lieux": [
+        "1366×768 sansJs"
+      ]
+    },
+    {
+      "niveau": "regarder",
+      "controle": "texte de contenu sous 13 px (ordinateur)",
+      "detail": "12.0 px : surtitres et légendes à 13 px au moins, textes de cartes à 15 px",
+      "etape": "mesures",
+      "page": "/savoir-faire",
+      "taille": "1366×768",
+      "mode": "sansJs",
+      "selecteur": "ul.techniques-grille > li.technique:nth-of-type(3) > figure.media.technique-media > figcaption.mention-ia « Illustration générée »",
+      "lieux": [
+        "1366×768 sansJs"
+      ]
+    },
+    {
+      "niveau": "regarder",
+      "controle": "retour arrière : changement brusque",
+      "detail": "à 89 ms (différence 21 %) (films/retour-arrière-1366.png)",
+      "etape": "films",
+      "page": "/",
+      "taille": "1366×768",
+      "mode": "retour arrière",
+      "lieux": [
+        "1366×768 retour arrière"
+      ]
+    },
+    {
+      "niveau": "regarder",
+      "controle": "rechargement au milieu de la page",
+      "detail": "écran différent à la même position après rechargement (5.3 %), voir comparaisons/rechargement-atelier-*.png",
+      "etape": "parcours",
+      "page": "/atelier",
+      "taille": "1366×768",
+      "lieux": [
+        "1366×768"
+      ]
+    },
+    {
+      "niveau": "regarder",
+      "controle": "effet qui ne bouge pas au défilement",
+      "detail": "trait : il ne bouge ni au défilement ni tout seul à cette taille (effet au survol, au clic, ou réservé à l'ordinateur ?) ; il ne compte pas comme effet de section",
+      "etape": "mouvement",
+      "page": "/realisations",
+      "taille": "390×844",
+      "mode": "normal",
+      "selecteur": "ul.rangee-piste",
+      "lieux": [
+        "390×844 normal"
+      ]
+    }
+  ],
+  "nonLances": [
+    {
+      "controle": "Safari (WebKit)",
+      "raison": "WebKit ne peut pas s’installer ici : vérification à faire dans Safari sur le Mac (liste dans le rapport)",
+      "etape": "safari"
+    }
+  ],
+  "oks": {
+    "vercel.json": 1,
+    ".vercelignore": 1,
+    "robots.txt": 1,
+    "numéro de version": 1,
+    "langues": 1,
+    "grille wouahou": 3,
+    "mesures": 66,
+    "balayage": 5,
+    "films d’ouverture": 10,
+    "films de transition": 10,
+    "bords de l’écran": 6,
+    "intro accélérable et passable": 7,
+    "menu": 1,
+    "clavier": 6,
+    "liens et boutons": 6,
+    "liens profonds": 8,
+    "liens vers la page en cours": 5,
+    "changements de hauteur": 5,
+    "parcours du projet": 1,
+    "tient dans l’écran": 5,
+    "fluidité": 10,
+    "défilement selon l’appareil": 5,
+    "mouvement": 10,
+    "effets du plan": 4,
+    "souris immobile": 4,
+    "vitesse": 5,
+    "captures": 1
+  },
+  "infos": [
+    "Numéro de version des fichiers : ?v=1",
+    "Journal v1 : 4 étape(s) notée(s), 52 min de travail pour 110 min de budget, 30 min d’attente de l’utilisateur.",
+    "Audit standard : étapes lourdes sur /, /atelier, /contact, /realisations, /savoir-faire.",
+    "Accessibilité : axe-core 4.12.1 en plus des contrôles intégrés.",
+    "Ouverture / (1366×768) : 2700 ms depuis le premier octet",
+    "Ouverture /atelier (1366×768) : 2682 ms depuis le premier octet",
+    "Ouverture /contact (1366×768) : 2653 ms depuis le premier octet",
+    "Ouverture /realisations (1366×768) : 2648 ms depuis le premier octet",
+    "Ouverture /savoir-faire (1366×768) : 2683 ms depuis le premier octet",
+    "film de l'ouverture /savoir-faire 1366×768 : réussi à la tentative 2 (avant : cdpSession.send: Protocol error (Page.startScreencast): Not attached to an active page)",
+    "Ouverture / (390×844) : 2772 ms depuis le premier octet",
+    "Ouverture /atelier (390×844) : 2778 ms depuis le premier octet",
+    "Ouverture /contact (390×844) : 2745 ms depuis le premier octet",
+    "Ouverture /realisations (390×844) : 2692 ms depuis le premier octet",
+    "Ouverture /savoir-faire (390×844) : 2772 ms depuis le premier octet",
+    "bords de l’écran /realisations 1366×768 : réussi à la tentative 2 (avant : cdpSession.send: Protocol error (Page.startScreencast): Not attached to an active page)",
+    "Bords de l’écran : 446 images d’intro, 17 de voile et 120 de menu jugées (panneau immobile couvrant tout l’écran), barre de défilement classique de 15 px.",
+    "Tient dans l'écran /atelier : aucune section épinglée ou plein écran.",
+    "Tient dans l'écran /contact : aucune section épinglée ou plein écran.",
+    "Tient dans l'écran /realisations : aucune section épinglée ou plein écran.",
+    "Tient dans l'écran /savoir-faire : aucune section épinglée ou plein écran.",
+    "Fluidité / 1366×768 (molette) : 0 % d'images lentes sur 450, tâche la plus longue 0 ms",
+    "Fluidité /atelier 1366×768 (molette) : 0 % d'images lentes sur 380, tâche la plus longue 0 ms",
+    "Fluidité /contact 1366×768 (molette) : 0 % d'images lentes sur 179, tâche la plus longue 0 ms",
+    "Fluidité /realisations 1366×768 (molette) : 0 % d'images lentes sur 389, tâche la plus longue 0 ms",
+    "Fluidité /savoir-faire 1366×768 (molette) : 1 % d'images lentes sur 392, tâche la plus longue 0 ms",
+    "Fluidité / 390×844 (doigt) : 0 % d'images lentes sur 1342, tâche la plus longue 0 ms",
+    "Fluidité /atelier 390×844 (doigt) : 0 % d'images lentes sur 1338, tâche la plus longue 0 ms",
+    "Fluidité /savoir-faire 390×844 (doigt) : 0 % d'images lentes sur 1337, tâche la plus longue 159 ms",
+    "Vitesse / : 0.40 s de calcul au chargement (téléphone ralenti).",
+    "Vitesse /atelier : 0.28 s de calcul au chargement (téléphone ralenti).",
+    "Vitesse /contact : 0.34 s de calcul au chargement (téléphone ralenti).",
+    "Vitesse /realisations : 0.41 s de calcul au chargement (téléphone ralenti).",
+    "Vitesse /savoir-faire : 0.33 s de calcul au chargement (téléphone ralenti)."
+  ],
+  "grille": [
+    {
+      "cle": "manipuler",
+      "nom": "1. L’effet signature se manipule",
+      "statut": "absent",
+      "detail": "aucun data-grille=\"manipuler\" sur l’accueil"
+    },
+    {
+      "cle": "intro",
+      "nom": "2. L’intro devient la page",
+      "statut": "présent",
+      "detail": "objet d’ouverture sur 5 page(s), versObjet dans l’intro"
+    },
+    {
+      "cle": "voile",
+      "nom": "3. La transition reprend le motif",
+      "statut": "présent",
+      "detail": "voile en rideau"
+    },
+    {
+      "cle": "fil",
+      "nom": "4. Quelque chose relie les sections et les pages",
+      "statut": "absent",
+      "detail": "sur aucune page"
+    },
+    {
+      "cle": "typo",
+      "nom": "5. Un titre fait l’événement sur chaque page",
+      "statut": "absent",
+      "detail": "sur aucune page"
+    },
+    {
+      "cle": "scene",
+      "nom": "6. La scène est un geste du métier",
+      "statut": "sans objet",
+      "detail": "aucune scène épinglée marquée ni galerie générique"
+    },
+    {
+      "cle": "retour",
+      "nom": "7. L’action principale a un retour physique",
+      "statut": "absent",
+      "detail": "sur aucune page"
+    }
+  ]
+}

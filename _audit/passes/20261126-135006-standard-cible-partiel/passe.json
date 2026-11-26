@@ -1,0 +1,19 @@
+{
+ "id": "20261126-135006-standard-cible-partiel",
+ "date": "2026-11-26T14:02:00.907Z",
+ "niveau": "standard",
+ "pages": "/,/404,/atelier,/contact,/realisations,/savoir-faire",
+ "etapes": [
+  "fichiers",
+  "mesures",
+  "parcours",
+  "fluidite",
+  "mouvement"
+ ],
+ "version": "1",
+ "echecs": 0,
+ "aRegarder": 13,
+ "nonLances": 0,
+ "manquants": 0,
+ "statut": "complet"
+}

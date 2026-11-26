@@ -1,0 +1,400 @@
+<!doctype html>
+<html lang="fr" data-v="1" data-curseur>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Atelier JS : menuiserie et ferronnerie sur mesure à Saint-Hubert</title>
+<meta name="description" content="Escaliers, portes, verrières, cuisines, mobilier et aménagements extérieurs en bois, acier et pierre, conçus et fabriqués à Saint-Hubert.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="canonical" href="https://atelierjs-maquette.vercel.app/">
+<style>:root{--fond:#F2F0EB;--texte:#17181A;--voile-fond:#17181A;--ouverture-fond:#17181A;--menu-fond:#F2F0EB}:root { --entete-h: 72px; --barres-h: 0px; } html { background: var(--fond); color: var(--texte); scrollbar-gutter: stable; } body { margin: 0; background: var(--fond); } html.js:not(.secours):not([data-arrivee="retour"]) [data-anime] { opacity: 0; } html.js:not(.secours):not([data-arrivee="retour"]) [data-anime].vu { opacity: 1; } [data-voile] { position: fixed; inset: 0; z-index: 900; background: var(--voile-fond); transform: translateY(100%); visibility: hidden; pointer-events: none; } html[data-arrivee="voile"]:not(.voile-leve):not(.secours) [data-voile] { transform: none; visibility: visible; } html.secours [data-voile] { visibility: hidden !important; } .ouverture-panneau { position: fixed; inset: 0; z-index: 850; display: none; place-content: center; justify-items: center; background: var(--ouverture-fond, var(--voile-fond)); color: var(--fond); text-align: center; } html.js[data-arrivee="intro"]:not(.secours):not(.intro-finie) .ouverture-panneau { display: grid; } html.defilement-bloque, html.defilement-bloque body, html.js[data-arrivee="intro"]:not(.secours):not(.intro-finie), html.js[data-arrivee="intro"]:not(.secours):not(.intro-finie) body, html[data-arrivee="voile"]:not(.voile-leve):not(.secours), html[data-arrivee="voile"]:not(.voile-leve):not(.secours) body { overflow: hidden; } html.js[data-arrivee="intro"]:not(.secours):not(.intro-finie) { background-color: var(--ouverture-fond, var(--voile-fond)); } html[data-arrivee="voile"]:not(.voile-leve):not(.secours) { background-color: var(--voile-fond); }</style>
+<script>(function () {
+var d = document.documentElement, ss = null, ls = null;
+try { ss = window.sessionStorage; ls = window.localStorage; } catch (e) {}
+d.classList.add('js');
+var nav = performance.getEntriesByType ? performance.getEntriesByType('navigation')[0] : null;
+var type = nav ? nav.type : 'navigate';
+var depart = null;
+try { depart = JSON.parse(ss.getItem('socle:depart') || 'null'); ss.removeItem('socle:depart'); } catch (e) {}
+if (depart && !(Date.now() - depart.t < 15000)) depart = null;
+var mode = type === 'back_forward' ? 'retour' : type === 'reload' ? 'intro' : depart ? 'voile' : 'intro';
+d.setAttribute('data-arrivee', mode);
+if (mode === 'voile' && depart.couleur) d.style.setProperty('--voile-fond', depart.couleur);
+if (type === 'reload' && 'scrollRestoration' in history) {
+history.scrollRestoration = 'manual';
+}
+try {
+var choisie = ls && ls.getItem('socle:langue');
+var langue = (d.lang || '').slice(0, 2);
+if (choisie && choisie !== langue && type === 'navigate' && !depart) {
+var alt = document.querySelector('link[rel="alternate"][hreflang="' + choisie + '"]');
+if (alt) location.replace(new URL(alt.href).pathname + location.search + location.hash);
+}
+} catch (e) {}
+setTimeout(function () { if (!d.classList.contains('demarre')) d.classList.add('secours'); }, 2000);
+})();</script>
+<link rel="preload" href="/assets/polices/archivo-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/socle.css?v=1">
+<link rel="stylesheet" href="/assets/css/site.css?v=1">
+<link rel="modulepreload" href="/assets/js/site.js?v=1">
+<link rel="modulepreload" href="/assets/js/socle/index.js?v=1">
+<script src="/assets/vendor/gsap.min.js" defer></script>
+<script src="/assets/vendor/ScrollTrigger.min.js" defer></script>
+<script src="/assets/vendor/SplitText.min.js" defer></script>
+<script type="module" src="/assets/js/site.js?v=1"></script>
+<meta name="theme-color" content="#F2F0EB">
+<link rel="icon" href="/assets/images/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Atelier JS">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Atelier JS : menuiserie et ferronnerie sur mesure à Saint-Hubert">
+<meta property="og:description" content="Escaliers, portes, verrières, cuisines, mobilier et aménagements extérieurs en bois, acier et pierre, conçus et fabriqués à Saint-Hubert.">
+<meta property="og:url" content="https://atelierjs-maquette.vercel.app/">
+<meta property="og:image" content="https://atelierjs-maquette.vercel.app/assets/partage/accueil-fr.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Atelier JS : escalier en poutres de chêne récupérées, à Mirwart">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"HomeAndConstructionBusiness","name":"Atelier JS","url":"https://atelierjs-maquette.vercel.app/","telephone":"+3261255289","email":"info@atelierjs.be","address":{"@type":"PostalAddress","streetAddress":"Rue de la Teinture 47","postalCode":"6870","addressLocality":"Saint-Hubert","addressCountry":"BE"},"description":"Atelier de menuiserie et de ferronnerie à Saint-Hubert : escaliers, portes, verrières, aménagements intérieurs et extérieurs sur mesure, en bois, acier et pierre.","employee":[{"@type":"Person","name":"Julien Schautteet"},{"@type":"Person","name":"Sébastien Poncelet"}]}</script>
+</head>
+<body id="haut">
+<div data-voile data-forme="rideau" aria-hidden="true"><div class="voile-contenu"><img src="/assets/images/logo-blanc-240.png" alt="" width="132" height="25"><span class="voile-trait"></span><span data-voile-libelle>Accueil</span></div></div>
+<div class="ouverture-panneau" data-ouverture aria-hidden="true">
+  <svg class="intro-trait" data-ouverture-objet data-effet="trait" viewBox="-4 -4 420 140" width="420" height="140" fill="none" stroke-linecap="round" stroke-linejoin="round"><path class="intro-lettre" transform="translate(0 0)" d="M0 80 L18 0 L36 80 M7 52 L29 52"/><path class="intro-lettre" transform="translate(52 0)" d="M0 0 L36 0 M18 0 L18 80"/><path class="intro-lettre" transform="translate(104 0)" d="M30 0 L0 0 L0 80 L30 80 M0 40 L24 40"/><path class="intro-lettre" transform="translate(150 0)" d="M0 0 L0 80 L28 80"/><path class="intro-lettre" transform="translate(194 0)" d="M0 0 L0 80"/><path class="intro-lettre" transform="translate(210 0)" d="M30 0 L0 0 L0 80 L30 80 M0 40 L24 40"/><path class="intro-lettre" transform="translate(256 0)" d="M0 80 L0 0 L18 0 C34 0 34 40 18 40 L0 40 M16 40 L32 80"/><path class="intro-lettre" transform="translate(336 0)" d="M26 0 L26 58 C26 84 0 84 0 62"/><path class="intro-lettre" transform="translate(380 0)" d="M31 12 C28 3 22 0 16 0 C6 0 1 6 1 19 C1 42 31 36 31 60 C31 74 24 80 16 80 C8 80 2 76 0 66"/><path class="intro-marches" d="M0 132 H60 V124 H120 V116 H180 V108 H240 V100 H300 V92 H412"/></svg>
+  <p class="ouverture-ligne">Bois · acier · pierre</p>
+</div>
+<a class="evitement" href="#contenu">Aller au contenu</a>
+<header data-entete>
+  <div class="entete-rangee">
+    <a class="entete-logo" href="/" data-libelle="Accueil" aria-label="Atelier JS, accueil" aria-current="page">
+      <img src="/assets/images/logo-sombre-240.png" srcset="/assets/images/logo-sombre-240.png 240w, /assets/images/logo-sombre-480.png 480w" sizes="122px" alt="" width="122" height="23">
+    </a>
+    <nav data-nav aria-label="Navigation principale">
+      <ul><li><a href="/realisations" data-libelle="Réalisations">Réalisations</a></li><li><a href="/savoir-faire" data-libelle="Savoir-faire">Savoir-faire</a></li><li><a href="/atelier" data-libelle="L&#39;atelier">L&#39;atelier</a></li><li><a href="/contact" data-libelle="Contact">Contact</a></li></ul>
+    </nav>
+    <div class="entete-actions">
+      <a class="bouton" href="/contact#demande" data-libelle="Contact">Parler de votre projet</a>
+      <button type="button" data-menu-bouton aria-controls="menu" aria-expanded="false" data-libelle-ouvrir="Menu" data-libelle-fermer="Fermer"><span data-libelle-bouton>Menu</span></button>
+      <a class="menu-sansjs" href="#menu" data-menu-lien>Menu</a>
+    </div>
+  </div>
+</header>
+<script>/* Avant le premier affichage : rangées de la navigation (même règle que ajusterNav dans assets/js/socle/entete.js)
+   et hauteur réelle de l'en-tête, pour que rien ne saute quand le JavaScript du site prend la main. */
+(function () {
+  var h = document.documentElement, u = document.querySelector('[data-nav] ul'), e = document.querySelector('[data-entete]');
+  if (u) {
+    var deborde = function () { return u.scrollWidth > u.clientWidth + 1; }, c = deborde();
+    if (c && window.matchMedia('(min-width: 900px)').matches) {
+      h.classList.add('nav-deux-rangees'); c = deborde();
+      if (c) { h.classList.add('nav-deux-lignes'); var a = u.querySelector('a'); c = !a || u.getBoundingClientRect().height > a.getBoundingClientRect().height * 2.5; }
+      if (c) h.classList.remove('nav-deux-rangees', 'nav-deux-lignes');
+    }
+    if (c) h.classList.add('nav-compacte');
+  }
+  if (e) h.style.setProperty('--entete-h', Math.round(e.getBoundingClientRect().height) + 'px');
+})();</script>
+<span id="menu-ferme" aria-hidden="true"></span>
+<div id="menu" data-menu role="dialog" aria-modal="true" aria-label="Menu">
+  <p class="menu-sansjs-fermer"><a href="#menu-ferme">Fermer</a></p>
+  <ul><li style="--i:0"><a href="/" class="menu-lien" data-libelle="Accueil" aria-current="page">Accueil</a></li><li style="--i:1"><a href="/realisations" class="menu-lien" data-libelle="Réalisations">Réalisations</a></li><li style="--i:2"><a href="/savoir-faire" class="menu-lien" data-libelle="Savoir-faire">Savoir-faire</a></li><li style="--i:3"><a href="/atelier" class="menu-lien" data-libelle="L&#39;atelier">L&#39;atelier</a></li><li style="--i:4"><a href="/contact" class="menu-lien" data-libelle="Contact">Contact</a></li></ul>
+  <p class="menu-actions"><a class="bouton" href="/contact#demande" data-libelle="Contact">Parler de votre projet</a> <a class="bouton bouton--contour" href="tel:+3261255289">Appeler 061 255 289</a></p>
+  <p class="menu-adresse">Rue de la Teinture 47, 6870 Saint-Hubert</p>
+</div>
+<main id="contenu" tabindex="-1">
+<section class="ouv ecran" id="debut">
+  <div class="ouv-texte">
+    <p class="surtitre ouv-anime">Menuiserie et ferronnerie · Saint-Hubert</p>
+    <h1 class="ouv-titre" data-anime="gsap"><span class="ouv-l"><span class="ouv-ligne">Bois, acier, pierre.</span></span><span class="ouv-l"><span class="ouv-ligne accent">Sur mesure.</span></span></h1>
+    <p class="ouv-intro ouv-anime masque-ecran-tres-bas">Escaliers, verrières, portes, cuisines, mobilier, aménagements extérieurs : dessinés en 3D, fabriqués dans nos deux ateliers, puis posés chez vous.</p>
+    <p class="ouv-actions ouv-anime">
+      <a href="/contact#demande" class="bouton" data-libelle="Contact" data-action-principale data-survol="magnetique">Parler de votre projet</a>
+      <a href="/realisations" class="lien-fleche" data-libelle="Réalisations">Voir les réalisations <svg class="fleche" viewBox="0 0 24 12" aria-hidden="true"><path d="M0 6 H22 M17 1 L22 6 L17 11" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a>
+    </p>
+    <p class="ouv-info ouv-anime" data-info-cle><span>Chantiers en Ardenne et au Grand-Duché</span> <a href="tel:+3261255289">061 255 289</a></p>
+  </div>
+  <div class="ouv-visuel" data-iris-centre>
+    <figure class="media ouv-media" data-fx="parallaxe" data-fx-force="7" style="--cadrage:50% 46%">
+  <picture><source media="(max-width: 760px) and (orientation: portrait)" srcset="/assets/images/accueil-ouverture-mobile-640.webp 640w, /assets/images/accueil-ouverture-mobile-1080.webp 1080w" sizes="(max-width: 760px) 100vw, 46vw">
+    <img src="/assets/images/accueil-ouverture-1280.webp" srcset="/assets/images/accueil-ouverture-640.webp 640w, /assets/images/accueil-ouverture-960.webp 960w, /assets/images/accueil-ouverture-1280.webp 1280w" sizes="(max-width: 760px) 100vw, 46vw" alt="Escalier en poutres de chêne récupérées sur le chantier, à Mirwart" width="1280" height="1601" fetchpriority="high" loading="eager" decoding="async">
+  </picture>
+</figure>
+    <span class="cadre-trace" aria-hidden="true"><i class="ct ct--h" data-effet="trait"></i><i class="ct ct--d"></i><i class="ct ct--b"></i><i class="ct ct--g"></i></span>
+    <span class="cote cote--h" aria-hidden="true"><span class="cote-repere"></span></span><span class="cote cote--v" aria-hidden="true"></span>
+    <p class="ouv-legende">Mirwart · poutres de chêne récupérées et acier</p>
+  </div>
+</section>
+<section class="vision conteneur" id="vision">
+  <div class="vision-tete">
+    <p class="surtitre">Vision</p>
+    <h2 class="titre-section" data-anime="lignes">Chaque réalisation est unique, dans sa fonction comme dans son allure.</h2>
+    <p class="vision-texte" data-anime>Nous cherchons la justesse dans des matériaux authentiques, bruts et naturels. Un atelier de menuiserie et un atelier de ferronnerie travaillent sous le même toit : le bois et l&#39;acier se dessinent ensemble, et s&#39;associent volontiers à la pierre.</p>
+    <p data-anime><a href="/atelier" class="lien-fleche" data-libelle="L&#39;atelier">Découvrir l&#39;atelier <svg class="fleche" viewBox="0 0 24 12" aria-hidden="true"><path d="M0 6 H22 M17 1 L22 6 L17 11" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a></p>
+  </div>
+  <ul class="matieres" data-anime="cascade">
+    <li class="matiere matiere--1">
+      <figure class="media matiere-media" style="--cadrage:50% 50%">
+  <picture>
+    <img src="/assets/images/matiere-chene-800.webp" srcset="/assets/images/matiere-chene-480.webp 480w, /assets/images/matiere-chene-800.webp 800w" sizes="(max-width: 760px) 44vw, 18vw" alt="Planches de chêne massif brut de sciage" width="800" height="1000" loading="lazy" decoding="async">
+  </picture>
+</figure>
+      <h3>Bois</h3>
+      <p>Chêne massif brut de sciage, poutres récupérées, noyer, douglas.</p>
+    </li><li class="matiere matiere--2">
+      <figure class="media matiere-media" style="--cadrage:50% 50%">
+  <picture>
+    <img src="/assets/images/matiere-acier-800.webp" srcset="/assets/images/matiere-acier-480.webp 480w, /assets/images/matiere-acier-800.webp 800w" sizes="(max-width: 760px) 44vw, 18vw" alt="Garde-corps en tôle d&#39;acier perforée" width="800" height="1000" loading="lazy" decoding="async">
+  </picture>
+</figure>
+      <h3>Acier</h3>
+      <p>Acier brut ciré, Corten, tôle pliée ou perforée, thermolaquage.</p>
+    </li><li class="matiere matiere--3">
+      <figure class="media matiere-media" style="--cadrage:50% 50%">
+  <picture>
+    <img src="/assets/images/matiere-pierre-800.webp" srcset="/assets/images/matiere-pierre-480.webp 480w, /assets/images/matiere-pierre-800.webp 800w" sizes="(max-width: 760px) 44vw, 18vw" alt="Mur en pierre ardennaise le long d&#39;un escalier en chêne" width="800" height="1000" loading="lazy" decoding="async">
+  </picture>
+</figure>
+      <h3>Pierre</h3>
+      <p>Le bois et l&#39;acier s&#39;accordent aux murs de pierre des maisons ardennaises.</p>
+    </li>
+  </ul>
+</section>
+<section class="familles" id="familles">
+  <div class="conteneur familles-tete">
+    <div>
+      <p class="surtitre">Réalisations</p>
+      <h2 class="titre-section" data-anime="lignes">Six familles, 36 projets</h2>
+    </div>
+    <p class="familles-texte" data-anime>Chaque réalisation porte le nom du village où elle a été posée.</p>
+  </div>
+  <ul class="conteneur familles-grille">
+    <li class="famille" style="--i:0">
+      <a class="famille-lien" href="/realisations?famille=escaliers" data-libelle="Réalisations">
+        <figure class="media famille-media" data-anime="rideau" style="--delai:0s" style="--cadrage:50% 50%">
+  <picture>
+    <img src="/assets/images/famille-escaliers-1200.webp" srcset="/assets/images/famille-escaliers-480.webp 480w, /assets/images/famille-escaliers-800.webp 800w, /assets/images/famille-escaliers-1200.webp 1200w" sizes="(max-width: 760px) 50vw, 31vw" alt="" width="1200" height="1500" loading="lazy" decoding="async">
+  </picture>
+</figure>
+        <span class="famille-nombre">10 projets</span>
+        <span class="famille-nom">Escaliers <svg class="fleche" viewBox="0 0 24 12" aria-hidden="true"><path d="M0 6 H22 M17 1 L22 6 L17 11" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></span>
+        <span class="famille-ligne">Bois et métal, garde-corps, claustras, mains courantes</span>
+      </a>
+    </li><li class="famille" style="--i:1">
+      <a class="famille-lien" href="/realisations?famille=portes" data-libelle="Réalisations">
+        <figure class="media famille-media" data-anime="rideau" style="--delai:0.12s" style="--cadrage:50% 50%">
+  <picture>
+    <img src="/assets/images/famille-portes-1200.webp" srcset="/assets/images/famille-portes-480.webp 480w, /assets/images/famille-portes-800.webp 800w, /assets/images/famille-portes-1200.webp 1200w" sizes="(max-width: 760px) 50vw, 31vw" alt="" width="1200" height="1500" loading="lazy" decoding="async">
+  </picture>
+</figure>
+        <span class="famille-nombre">4 projets</span>
+        <span class="famille-nom">Portes <svg class="fleche" viewBox="0 0 24 12" aria-hidden="true"><path d="M0 6 H22 M17 1 L22 6 L17 11" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></span>
+        <span class="famille-ligne">Coulissantes, invisibles, toute hauteur</span>
+      </a>
+    </li><li class="famille" style="--i:2">
+      <a class="famille-lien" href="/realisations?famille=verrieres" data-libelle="Réalisations">
+        <figure class="media famille-media" data-anime="rideau" style="--delai:0.24s" style="--cadrage:50% 50%">
+  <picture>
+    <img src="/assets/images/famille-verrieres-1200.webp" srcset="/assets/images/famille-verrieres-480.webp 480w, /assets/images/famille-verrieres-800.webp 800w, /assets/images/famille-verrieres-1200.webp 1200w" sizes="(max-width: 760px) 50vw, 31vw" alt="" width="1200" height="1501" loading="lazy" decoding="async">
+  </picture>
+</figure>
+        <span class="famille-nombre">6 projets</span>
+        <span class="famille-nom">Verrières <svg class="fleche" viewBox="0 0 24 12" aria-hidden="true"><path d="M0 6 H22 M17 1 L22 6 L17 11" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></span>
+        <span class="famille-ligne">Acier sur mesure, vitrage clair, fumé ou structuré</span>
+      </a>
+    </li><li class="famille" style="--i:3">
+      <a class="famille-lien" href="/realisations?famille=interieurs" data-libelle="Réalisations">
+        <figure class="media famille-media" data-anime="rideau" style="--delai:0s" style="--cadrage:50% 50%">
+  <picture>
+    <img src="/assets/images/famille-interieurs-1200.webp" srcset="/assets/images/famille-interieurs-480.webp 480w, /assets/images/famille-interieurs-800.webp 800w, /assets/images/famille-interieurs-1200.webp 1200w" sizes="(max-width: 760px) 50vw, 31vw" alt="" width="1200" height="1501" loading="lazy" decoding="async">
+  </picture>
+</figure>
+        <span class="famille-nombre">8 projets</span>
+        <span class="famille-nom">Intérieurs <svg class="fleche" viewBox="0 0 24 12" aria-hidden="true"><path d="M0 6 H22 M17 1 L22 6 L17 11" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></span>
+        <span class="famille-ligne">Cuisines, salles de bain, bibliothèques, bureaux</span>
+      </a>
+    </li><li class="famille" style="--i:4">
+      <a class="famille-lien" href="/realisations?famille=exterieurs" data-libelle="Réalisations">
+        <figure class="media famille-media" data-anime="rideau" style="--delai:0.12s" style="--cadrage:50% 50%">
+  <picture>
+    <img src="/assets/images/famille-exterieurs-1200.webp" srcset="/assets/images/famille-exterieurs-480.webp 480w, /assets/images/famille-exterieurs-800.webp 800w, /assets/images/famille-exterieurs-1200.webp 1200w" sizes="(max-width: 760px) 50vw, 31vw" alt="" width="1200" height="1500" loading="lazy" decoding="async">
+  </picture>
+</figure>
+        <span class="famille-nombre">4 projets</span>
+        <span class="famille-nom">Extérieurs <svg class="fleche" viewBox="0 0 24 12" aria-hidden="true"><path d="M0 6 H22 M17 1 L22 6 L17 11" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></span>
+        <span class="famille-ligne">Terrasses, car-ports, portails</span>
+      </a>
+    </li><li class="famille" style="--i:5">
+      <a class="famille-lien" href="/realisations?famille=objets" data-libelle="Réalisations">
+        <figure class="media famille-media" data-anime="rideau" style="--delai:0.24s" style="--cadrage:50% 50%">
+  <picture>
+    <img src="/assets/images/famille-objets-1200.webp" srcset="/assets/images/famille-objets-480.webp 480w, /assets/images/famille-objets-800.webp 800w, /assets/images/famille-objets-1200.webp 1200w" sizes="(max-width: 760px) 50vw, 31vw" alt="" width="1200" height="1500" loading="lazy" decoding="async">
+  </picture>
+</figure>
+        <span class="famille-nombre">4 projets</span>
+        <span class="famille-nom">Objets <svg class="fleche" viewBox="0 0 24 12" aria-hidden="true"><path d="M0 6 H22 M17 1 L22 6 L17 11" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></span>
+        <span class="famille-ligne">Tables, buffet, cave à vins, meuble TV</span>
+      </a>
+    </li>
+  </ul>
+</section>
+<section class="escalier-plein" data-fx="plein-ecran" data-fx-depart="inset(18% 22% 18% 22% round 4px)" id="escalier" aria-labelledby="escalier-titre">
+  <div data-collant>
+    <figure class="media ep-media" style="--cadrage:53% 44%">
+  <picture><source media="(max-width: 760px) and (orientation: portrait)" srcset="/assets/images/escalier-plein-mobile-640.webp 640w, /assets/images/escalier-plein-mobile-1080.webp 1080w" sizes="100vw">
+    <img src="/assets/images/escalier-plein-1280.webp" srcset="/assets/images/escalier-plein-640.webp 640w, /assets/images/escalier-plein-1280.webp 1280w, /assets/images/escalier-plein-1920.webp 1920w, /assets/images/escalier-plein-2560.webp 2560w" sizes="100vw" alt="Escalier en chêne massif et acier noir le long d&#39;un mur en pierre, à Vesqueville" width="1280" height="800" loading="lazy" decoding="async">
+  </picture>
+</figure>
+    <p class="ep-mots" aria-hidden="true" data-audit-ignorer><span data-fx-ecarte="g">L&#39;escalier,</span> <span data-fx-ecarte="d">pièce centrale</span></p>
+    <div class="ep-apres" data-fx-apres>
+      <h2 id="escalier-titre" class="ep-titre">L&#39;escalier, pièce centrale</h2>
+      <p>Il donne son identité à la maison. Chaque escalier est entièrement redessiné et modélisé en 3D : vous le voyez avant qu&#39;il soit posé.</p>
+      <p class="ep-legende">Vesqueville : chêne massif, acier thermolaqué noir mat, mur de pierre d&#39;une ancienne ferme ardennaise.</p>
+      <a href="/realisations?famille=escaliers" class="bouton bouton--clair" data-libelle="Réalisations">Voir les 10 escaliers</a>
+    </div>
+  </div>
+</section>
+<section class="methode bande-acier" id="methode">
+  <div class="conteneur methode-grille">
+    <div class="methode-texte">
+      <p class="surtitre">Méthode</p>
+      <h2 class="titre-section" data-anime="lignes">Du dessin à la pose</h2>
+      <p data-anime>Avec votre architecte, nous suivons ses plans. Sans architecte, nous prenons ce rôle et apportons nos outils de conception.</p>
+      <ol class="etapes" data-anime="cascade">
+        <li><span class="etape-n">1</span><span class="etape-t">Inspiration</span></li><li><span class="etape-n">2</span><span class="etape-t">Modélisation</span></li><li><span class="etape-n">3</span><span class="etape-t">Visualisation</span></li><li><span class="etape-n">4</span><span class="etape-t">Échantillons</span></li><li><span class="etape-n">5</span><span class="etape-t">Finitions</span></li><li><span class="etape-n">6</span><span class="etape-t">Fabrication</span></li><li><span class="etape-n">7</span><span class="etape-t">Pose</span></li>
+      </ol>
+      <p data-anime><a href="/atelier#methode" class="lien-fleche" data-libelle="L&#39;atelier">Toute la méthode <svg class="fleche" viewBox="0 0 24 12" aria-hidden="true"><path d="M0 6 H22 M17 1 L22 6 L17 11" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a></p>
+    </div>
+    <figure class="comparer" data-comparer>
+      <figcaption class="comparer-titre">Nollevaux, la terrasse en 3D puis livrée</figcaption>
+      <div class="comparer-cadre">
+        <figure class="media comparer-apres" style="--cadrage:50% 50%">
+  <picture>
+    <img src="/assets/images/nollevaux-photo-1280.webp" srcset="/assets/images/nollevaux-photo-800.webp 800w, /assets/images/nollevaux-photo-1280.webp 1280w, /assets/images/nollevaux-photo-1600.webp 1600w" sizes="(max-width: 760px) 100vw, 52vw" alt="La même terrasse réalisée : acier thermolaqué et chêne massif autoclavé" width="1280" height="800" loading="lazy" decoding="async">
+  </picture>
+</figure>
+        <div class="comparer-avant" data-effet="avant-apres">
+          <figure class="media comparer-media" style="--cadrage:50% 50%">
+  <picture>
+    <img src="/assets/images/nollevaux-3d-1280.webp" srcset="/assets/images/nollevaux-3d-800.webp 800w, /assets/images/nollevaux-3d-1280.webp 1280w, /assets/images/nollevaux-3d-1600.webp 1600w" sizes="(max-width: 760px) 100vw, 52vw" alt="Mise en situation 3D de la terrasse de Nollevaux, avant fabrication" width="1280" height="800" loading="lazy" decoding="async">
+  </picture>
+</figure>
+        </div>
+        <span class="comparer-ligne" aria-hidden="true"><span class="comparer-poignee"></span></span>
+        <span class="comparer-etiquette comparer-etiquette--avant" aria-hidden="true">3D</span>
+        <span class="comparer-etiquette comparer-etiquette--apres" aria-hidden="true">Livrée</span>
+        <input class="comparer-curseur" type="range" min="0" max="100" value="55" step="1" aria-label="Part de la mise en situation 3D">
+      </div>
+      <p class="comparer-aide"><span class="aide-souris">Faites glisser pour passer de la 3D à la réalisation</span><span class="aide-tactile">Touchez et glissez pour passer de la 3D à la réalisation</span></p>
+      <p class="comparer-legende">Terrasse périphérique en acier thermolaqué et chêne massif autoclavé, avec porche d&#39;entrée et garde-corps.</p>
+    </figure>
+  </div>
+</section>
+<section class="carte-section conteneur" id="carte">
+  <div class="carte-texte">
+    <p class="surtitre">Où nous travaillons</p>
+    <h2 class="titre-section" data-anime="lignes">D&#39;Ardenne au Grand-Duché</h2>
+    <p data-anime>Les villages de nos réalisations, depuis l&#39;atelier de Saint-Hubert.</p>
+    <p class="carte-aide" data-anime><span class="aide-souris">Survolez un village de la liste pour le situer sur la carte.</span><span class="aide-tactile">Touchez un village de la liste pour le situer sur la carte.</span></p>
+    <p class="carte-note">Positions approximatives, d&#39;après le nom des réalisations.</p>
+  </div>
+  <div class="carte-bloc">
+  <figure class="carte-figure">
+    <svg class="carte-svg" viewBox="0 0 600 870" role="img" aria-label="Carte des villages des réalisations autour de l&#39;atelier de Saint-Hubert" data-fx="trace">
+      <g class="carte-anneaux" aria-hidden="true">
+        <circle cx="224.7" cy="463.8" r="150"/><text class="carte-anneau" x="230.7" y="307">25 km</text><circle cx="224.7" cy="463.8" r="301"/><text class="carte-anneau" x="230.7" y="157">50 km</text><circle cx="224.7" cy="463.8" r="451"/>
+      </g>
+      <g class="carte-traits" aria-hidden="true">
+        <path data-fx-trait d="M224.7 463.8 L236.5 482.6"/><path data-fx-trait d="M224.7 463.8 L176.7 443.7"/><path data-fx-trait d="M224.7 463.8 L191.4 417.5"/><path data-fx-trait d="M224.7 463.8 L211.5 395.8"/><path data-fx-trait d="M224.7 463.8 L312.4 380.1"/><path data-fx-trait d="M224.7 463.8 L251.2 588"/><path data-fx-trait d="M224.7 463.8 L122.2 546.4"/><path data-fx-trait d="M224.7 463.8 L311.5 358.9"/><path data-fx-trait d="M224.7 463.8 L102.5 571.1"/><path data-fx-trait d="M224.7 463.8 L399.3 688.1"/><path data-fx-trait d="M224.7 463.8 L345.6 740.9"/><path data-fx-trait d="M224.7 463.8 L387.9 735.2"/><path data-fx-trait d="M224.7 463.8 L42.8 198.6"/><path data-fx-trait d="M224.7 463.8 L525 735.5"/><path data-fx-trait d="M224.7 463.8 L550.1 741.5"/><path data-fx-trait d="M224.7 463.8 L485.2 819"/><path data-fx-trait d="M224.7 463.8 L555.9 761.2"/><path data-fx-trait d="M224.7 463.8 L438 43.5"/>
+      </g>
+      <g class="carte-points" data-effet="carte-chantiers">
+        <circle class="carte-point" data-village="Vesqueville" cx="236.5" cy="482.6" r="7"><title>Vesqueville : 4 km de l&#39;atelier</title></circle><circle class="carte-point" data-village="Mirwart" cx="176.7" cy="443.7" r="7"><title>Mirwart : 9 km de l&#39;atelier</title></circle><circle class="carte-point" data-village="Awenne" cx="191.4" cy="417.5" r="7"><title>Awenne : 9 km de l&#39;atelier</title></circle><circle class="carte-point" data-village="Nassogne" cx="211.5" cy="395.8" r="7"><title>Nassogne : 12 km de l&#39;atelier</title></circle><circle class="carte-point" data-village="Hives" cx="312.4" cy="380.1" r="7"><title>Hives : 20 km de l&#39;atelier</title></circle><circle class="carte-point" data-village="Neufchâteau" cx="251.2" cy="588" r="7"><title>Neufchâteau : 21 km de l&#39;atelier</title></circle><circle class="carte-point" data-village="Paliseul" cx="122.2" cy="546.4" r="7"><title>Paliseul : 22 km de l&#39;atelier</title></circle><circle class="carte-point" data-village="La Roche-en-Ardenne" cx="311.5" cy="358.9" r="7"><title>La Roche-en-Ardenne : 23 km de l&#39;atelier</title></circle><circle class="carte-point" data-village="Nollevaux" cx="102.5" cy="571.1" r="7"><title>Nollevaux : 27 km de l&#39;atelier</title></circle><circle class="carte-point" data-village="Viville" cx="399.3" cy="688.1" r="7"><title>Viville : 47 km de l&#39;atelier</title></circle><circle class="carte-point" data-village="Saint-Léger" cx="345.6" cy="740.9" r="7"><title>Saint-Léger : 50 km de l&#39;atelier</title></circle><circle class="carte-point" data-village="Habergy" cx="387.9" cy="735.2" r="7"><title>Habergy : 53 km de l&#39;atelier</title></circle><circle class="carte-point" data-village="Wierde" cx="42.8" cy="198.6" r="7"><title>Wierde : 53 km de l&#39;atelier</title></circle><circle class="carte-point" data-village="Strassen" cx="525" cy="735.5" r="7"><title>Strassen : 68 km de l&#39;atelier</title></circle><circle class="carte-point" data-village="Luxembourg" cx="550.1" cy="741.5" r="7"><title>Luxembourg : 71 km de l&#39;atelier</title></circle><circle class="carte-point" data-village="Esch-sur-Alzette" cx="485.2" cy="819" r="7"><title>Esch-sur-Alzette : 73 km de l&#39;atelier</title></circle><circle class="carte-point" data-village="Howald" cx="555.9" cy="761.2" r="7"><title>Howald : 74 km de l&#39;atelier</title></circle><circle class="carte-point" data-village="Thimister" cx="438" cy="43.5" r="7"><title>Thimister : 78 km de l&#39;atelier</title></circle>
+        <rect class="carte-atelier" x="213.7" y="452.8" width="22" height="22"><title>L&#39;atelier · Saint-Hubert</title></rect>
+      </g>
+      <g class="carte-etiquettes" aria-hidden="true">
+        <text class="carte-etiquette " x="322.4" y="385.1" text-anchor="start">Hives</text><text class="carte-etiquette " x="261.2" y="593" text-anchor="start">Neufchâteau</text><text class="carte-etiquette " x="112.2" y="551.4" text-anchor="end">Paliseul</text><text class="carte-etiquette " x="335.6" y="745.9" text-anchor="end">Saint-Léger</text><text class="carte-etiquette " x="52.8" y="203.6" text-anchor="start">Wierde</text><text class="carte-etiquette " x="540.1" y="746.5" text-anchor="end">Luxembourg</text><text class="carte-etiquette " x="475.2" y="824" text-anchor="end">Esch-sur-Alzette</text><text class="carte-etiquette " x="428" y="48.5" text-anchor="end">Thimister</text>
+        <text class="carte-etiquette carte-etiquette--atelier" x="214.7" y="468.8" text-anchor="end">Saint-Hubert</text>
+        <text class="carte-pays" x="584" y="848" text-anchor="end">Grand-Duché de Luxembourg</text>
+        <text class="carte-pays" x="16" y="34">Belgique</text>
+      </g>
+    </svg>
+  </figure>
+  <div class="carte-liste">
+    <div class="carte-groupe">
+      <h3>Autour de Saint-Hubert</h3>
+      <ul><li><button type="button" class="carte-village" data-village="Vesqueville"><span>Vesqueville</span><span class="carte-km">4 km</span></button></li><li><button type="button" class="carte-village" data-village="Mirwart"><span>Mirwart</span><span class="carte-km">9 km</span></button></li><li><button type="button" class="carte-village" data-village="Awenne"><span>Awenne</span><span class="carte-km">9 km</span></button></li><li><button type="button" class="carte-village" data-village="Nassogne"><span>Nassogne</span><span class="carte-km">12 km</span></button></li><li><button type="button" class="carte-village" data-village="Hives"><span>Hives</span><span class="carte-km">20 km</span></button></li><li><button type="button" class="carte-village" data-village="Neufchâteau"><span>Neufchâteau</span><span class="carte-km">21 km</span></button></li><li><button type="button" class="carte-village" data-village="Paliseul"><span>Paliseul</span><span class="carte-km">22 km</span></button></li><li><button type="button" class="carte-village" data-village="La Roche-en-Ardenne"><span>La Roche-en-Ardenne</span><span class="carte-km">23 km</span></button></li></ul>
+    </div><div class="carte-groupe">
+      <h3>Ardenne, Gaume et au-delà</h3>
+      <ul><li><button type="button" class="carte-village" data-village="Nollevaux"><span>Nollevaux</span><span class="carte-km">27 km</span></button></li><li><button type="button" class="carte-village" data-village="Viville"><span>Viville</span><span class="carte-km">47 km</span></button></li><li><button type="button" class="carte-village" data-village="Saint-Léger"><span>Saint-Léger</span><span class="carte-km">50 km</span></button></li><li><button type="button" class="carte-village" data-village="Habergy"><span>Habergy</span><span class="carte-km">53 km</span></button></li><li><button type="button" class="carte-village" data-village="Wierde"><span>Wierde</span><span class="carte-km">53 km</span></button></li><li><button type="button" class="carte-village" data-village="Thimister"><span>Thimister</span><span class="carte-km">78 km</span></button></li></ul>
+    </div><div class="carte-groupe">
+      <h3>Grand-Duché de Luxembourg</h3>
+      <ul><li><button type="button" class="carte-village" data-village="Strassen"><span>Strassen</span><span class="carte-km">68 km</span></button></li><li><button type="button" class="carte-village" data-village="Luxembourg"><span>Luxembourg</span><span class="carte-km">71 km</span></button></li><li><button type="button" class="carte-village" data-village="Esch-sur-Alzette"><span>Esch-sur-Alzette</span><span class="carte-km">73 km</span></button></li><li><button type="button" class="carte-village" data-village="Howald"><span>Howald</span><span class="carte-km">74 km</span></button></li></ul>
+    </div>
+  </div>
+</div>
+</section>
+<section class="partenaires" id="partenaires" aria-labelledby="partenaires-titre">
+  <div class="mots-geants" data-fx="mots-geants" data-fx-force="22" aria-hidden="true" data-ruban data-visuel>
+    <p data-fx-rangee>Reynaers · FritsJurgens · ARLU · Portapivot ·</p>
+    <p data-fx-rangee data-sens="-1">Deceuninck · AluK · Fastral · Theuma · Decoene ·</p>
+  </div>
+  <div class="conteneur partenaires-texte">
+    <h2 id="partenaires-titre" data-anime="lignes">Nos partenaires</h2>
+    <p data-anime>Châssis, pivots, portes et poignées : nous travaillons avec des fabricants spécialisés. Reynaers, Deceuninck, AluK, Fastral, FritsJurgens, Portapivot, ARLU, Theuma, DND, Decoene, Breems Belgium.</p>
+  </div>
+</section>
+<section class="appel bande-acier" id="fin">
+  <div class="conteneur appel-grille">
+    <div>
+      <h2 class="appel-titre" data-anime="lignes">Venez voir votre pièce <span class="accent-clair">à l&#39;atelier.</span></h2>
+      <p data-anime>Pendant la fabrication, vous pouvez passer à Saint-Hubert voir avancer votre escalier, votre verrière ou votre meuble, avant la pose.</p>
+      <p class="appel-actions" data-anime>
+        <a href="/contact#demande" class="bouton" data-libelle="Contact" data-survol="magnetique">Parler de votre projet</a>
+        <a class="bouton bouton--clair-contour" href="tel:+3261255289">Appeler le 061 255 289</a>
+      </p>
+    </div>
+    <svg class="appel-marches" data-fx="trace" data-effet="trait" viewBox="0 0 400 300" aria-hidden="true" fill="none">
+      <path data-fx-trait d="M10 290 H80 V250 H150 V210 H220 V170 H290 V130 H360 V90 H392"/>
+      <path data-fx-trait d="M40 290 L392 40"/>
+      <path data-fx-trait class="appel-cote" d="M10 296 V284 M392 296 V284 M10 290 H392"/>
+    </svg>
+  </div>
+</section>
+</main>
+<footer class="pied" id="pied">
+  <div class="conteneur pied-grille">
+    <div class="pied-marque">
+      <img src="/assets/images/logo-blanc-240.png" srcset="/assets/images/logo-blanc-240.png 240w, /assets/images/logo-blanc-480.png 480w" sizes="168px" alt="Atelier JS" width="168" height="32" loading="lazy">
+      <p class="pied-ligne">Bois · acier · pierre</p>
+      <p>Rue de la Teinture 47, 6870 Saint-Hubert</p>
+    </div>
+    <div>
+      <p class="pied-titre">L&#39;atelier</p>
+      <ul class="pied-contacts">
+        <li><span>Standard</span> <a href="tel:+3261255289">061 255 289</a> <span class="selectionnable">info@atelierjs.be</span></li>
+        <li><span>Julien Schautteet</span> <a href="tel:+32497297519">0497 297 519</a> <span class="selectionnable">julien@atelierjs.be</span></li><li><span>Sébastien Poncelet</span> <a href="tel:+32470108425">0470 108 425</a> <span class="selectionnable">sebastien@atelierjs.be</span></li>
+      </ul>
+    </div>
+    <nav aria-label="Sommaire">
+      <p class="pied-titre">Sommaire</p>
+      <ul><li><a href="/" data-libelle="Accueil" aria-current="page">Accueil</a></li><li><a href="/realisations" data-libelle="Réalisations">Réalisations</a></li><li><a href="/savoir-faire" data-libelle="Savoir-faire">Savoir-faire</a></li><li><a href="/atelier" data-libelle="L&#39;atelier">L&#39;atelier</a></li><li><a href="/contact" data-libelle="Contact">Contact</a></li></ul>
+    </nav>
+    <div>
+      <p class="pied-titre">Réseaux</p>
+      <ul><li><a href="https://www.instagram.com/menuiserie.atelierjs/" target="_blank" rel="noopener" aria-label="Instagram (s&#39;ouvre dans un nouvel onglet)">Instagram</a></li><li><a href="https://www.facebook.com/menuiserie.atelierjs/" target="_blank" rel="noopener" aria-label="Facebook (s&#39;ouvre dans un nouvel onglet)">Facebook</a></li><li><a href="https://www.linkedin.com/company/atelierjs/" target="_blank" rel="noopener" aria-label="LinkedIn (s&#39;ouvre dans un nouvel onglet)">LinkedIn</a></li>
+        <li><a href="#haut" data-sans-transition>Retour en haut</a></li></ul>
+    </div>
+  </div>
+  <div class="conteneur pied-bas">
+    <p>Mentions légales · à compléter</p>
+    <p>Politique de confidentialité · à compléter</p>
+    <p>Maquette de présentation : les formulaires sont simulés, rien n&#39;est envoyé.</p>
+    <p>© Atelier JS</p>
+  </div>
+</footer>
+<div data-barre-fixe>
+  <a class="bouton bouton--contour" href="tel:+3261255289">Appeler</a>
+  <a class="bouton" href="/contact#demande" data-libelle="Contact">Parler de votre projet</a>
+</div>
+</body>
+</html>

@@ -1,0 +1,145 @@
+{
+  "client": "Atelier JS",
+  "activite": "artisanat",
+  "direction": "Du trait à la pièce",
+  "date": "2026-11-26T12:53:36.718Z",
+  "images": [
+    {
+      "nom": "grok/methode-croquis",
+      "fichier": "methode-croquis.jpg",
+      "page": "atelier",
+      "emplacement": "Méthode, étape 1 : inspiration et croquis",
+      "role": "galerie",
+      "format": "4:3",
+      "grok": "1168×784",
+      "priorite": "conseillée",
+      "gabarit": "scene-metier",
+      "pieges": [
+        "mains en trop"
+      ],
+      "consigne": "Over-the-shoulder view of anonymous hands a joinery and metalwork designer's worktable seen from above at an angle: pencil sketches of a staircase and a steel-framed glass partition on tracing paper, a steel ruler, a carpenter's pencil, a small oak offcut and a raw steel sample plate, natural daylight from a side window, only hands and forearms visible, face out of frame, tools without any brand marking, careful and precise work. Horizontal composition, aspect ratio 4:3, main subject well inside the central area with generous margins on every side, so the image can be cropped. Photorealistic editorial still life for a high-end craft workshop, clean, bright, architectural craftsmanship; honest raw materials; calm and precise mood, palette of lime-washed off-white walls, natural oak, blackened raw steel, rusty Corten accents, grey Ardennes stone, soft natural daylight from a side window, warm and even, no harsh flash, tactile solid oak, walnut, Douglas fir, raw blackened steel, Corten steel, powder-coated steel, Ardennes stone, set in a small joinery and metalwork workshop in the Belgian Ardennes, modest size, nothing like a factory on neutral, soft raking light that reveals the texture of the material, gentle shadows, shallow depth of field, subtle film grain, calm and tactile, modern minimal composition with generous negative space. No finished piece, no artwork, no product presented as the craftsman's own work, no branded machine, no tattoo designs, no people's faces. Only two hands, both belonging to one single person and clearly attached to the same forearms, no other hand anywhere in the frame. No text, no letters, no numbers, no logos, no brand names, no signage, no watermark, no signature, no recognizable person, no visible face, no real or famous people, not a specific real building or landmark."
+    },
+    {
+      "nom": "grok/methode-echantillons",
+      "fichier": "methode-echantillons.jpg",
+      "page": "atelier",
+      "emplacement": "Méthode, étape 4 : échantillons et matériaux",
+      "role": "galerie",
+      "format": "4:3",
+      "grok": "1168×784",
+      "priorite": "conseillée",
+      "gabarit": "scene-metier",
+      "pieges": [
+        "mains en trop"
+      ],
+      "consigne": "Over-the-shoulder view of anonymous hands material samples laid out on a light oak workbench: solid oak, walnut and Douglas fir offcuts with visible grain, a raw blackened steel plate, a rusty Corten steel plate and a small slab of grey Ardennes stone, soft side light, only hands and forearms visible, face out of frame, tools without any brand marking, careful and precise work. Horizontal composition, aspect ratio 4:3, main subject well inside the central area with generous margins on every side, so the image can be cropped. Photorealistic editorial still life for a high-end craft workshop, clean, bright, architectural craftsmanship; honest raw materials; calm and precise mood, palette of lime-washed off-white walls, natural oak, blackened raw steel, rusty Corten accents, grey Ardennes stone, soft natural daylight from a side window, warm and even, no harsh flash, tactile solid oak, walnut, Douglas fir, raw blackened steel, Corten steel, powder-coated steel, Ardennes stone, set in a small joinery and metalwork workshop in the Belgian Ardennes, modest size, nothing like a factory on neutral, soft raking light that reveals the texture of the material, gentle shadows, shallow depth of field, subtle film grain, calm and tactile, modern minimal composition with generous negative space. No finished piece, no artwork, no product presented as the craftsman's own work, no branded machine, no tattoo designs, no people's faces. Only two hands, both belonging to one single person and clearly attached to the same forearms, no other hand anywhere in the frame. No text, no letters, no numbers, no logos, no brand names, no signage, no watermark, no signature, no recognizable person, no visible face, no real or famous people, not a specific real building or landmark."
+    },
+    {
+      "nom": "grok/methode-finitions",
+      "fichier": "methode-finitions.jpg",
+      "page": "atelier",
+      "emplacement": "Méthode, étape 5 : couleurs et finitions",
+      "role": "galerie",
+      "format": "4:3",
+      "grok": "1168×784",
+      "priorite": "conseillée",
+      "gabarit": "scene-metier",
+      "pieges": [
+        "mains en trop"
+      ],
+      "consigne": "Over-the-shoulder view of anonymous hands a fan of small powder-coated steel colour samples in matte black, anthracite, white and bronze next to oiled and raw oak finish samples on a workbench, close-up, shallow depth of field, only hands and forearms visible, face out of frame, tools without any brand marking, careful and precise work. Horizontal composition, aspect ratio 4:3, main subject well inside the central area with generous margins on every side, so the image can be cropped. Photorealistic editorial still life for a high-end craft workshop, clean, bright, architectural craftsmanship; honest raw materials; calm and precise mood, palette of lime-washed off-white walls, natural oak, blackened raw steel, rusty Corten accents, grey Ardennes stone, soft natural daylight from a side window, warm and even, no harsh flash, tactile solid oak, walnut, Douglas fir, raw blackened steel, Corten steel, powder-coated steel, Ardennes stone, set in a small joinery and metalwork workshop in the Belgian Ardennes, modest size, nothing like a factory on neutral, soft raking light that reveals the texture of the material, gentle shadows, shallow depth of field, subtle film grain, calm and tactile, modern minimal composition with generous negative space. No finished piece, no artwork, no product presented as the craftsman's own work, no branded machine, no tattoo designs, no people's faces. Only two hands, both belonging to one single person and clearly attached to the same forearms, no other hand anywhere in the frame. No text, no letters, no numbers, no logos, no brand names, no signage, no watermark, no signature, no recognizable person, no visible face, no real or famous people, not a specific real building or landmark."
+    },
+    {
+      "nom": "grok/atelier-soudure",
+      "fichier": "atelier-soudure.jpg",
+      "page": "savoir-faire",
+      "emplacement": "Techniques : soudure (et étape 6 de la méthode)",
+      "role": "galerie",
+      "format": "4:3",
+      "grok": "1168×784",
+      "priorite": "indispensable",
+      "gabarit": "scene-metier",
+      "pieges": [
+        "mains en trop"
+      ],
+      "consigne": "Close-up of two gloved hands welding a raw steel staircase stringer clamped on a steel workbench, a small bright welding arc and a fan of orange sparks, the rest of the workshop in soft shadow. Horizontal composition, aspect ratio 4:3, main subject well inside the central area with generous margins on every side, so the image can be cropped. Photorealistic editorial still life for a high-end craft workshop, clean, bright, architectural craftsmanship; honest raw materials; calm and precise mood, palette of lime-washed off-white walls, natural oak, blackened raw steel, rusty Corten accents, grey Ardennes stone, soft natural daylight from a side window, warm and even, no harsh flash, tactile solid oak, walnut, Douglas fir, raw blackened steel, Corten steel, powder-coated steel, Ardennes stone, set in a small joinery and metalwork workshop in the Belgian Ardennes, modest size, nothing like a factory on neutral, soft raking light that reveals the texture of the material, gentle shadows, shallow depth of field, subtle film grain, calm and tactile, modern minimal composition with generous negative space. No finished piece, no artwork, no product presented as the craftsman's own work, no branded machine, no tattoo designs, no people's faces. Only two hands, both belonging to one single person and clearly attached to the same forearms, no other hand anywhere in the frame. No text, no letters, no numbers, no logos, no brand names, no signage, no watermark, no signature, no recognizable person, no visible face, no real or famous people, not a specific real building or landmark."
+    },
+    {
+      "nom": "grok/atelier-decoupe-laser",
+      "fichier": "atelier-decoupe-laser.jpg",
+      "page": "savoir-faire",
+      "emplacement": "Techniques : découpe laser",
+      "role": "galerie",
+      "format": "4:3",
+      "grok": "1168×784",
+      "priorite": "indispensable",
+      "gabarit": "scene-metier",
+      "pieges": [
+        "mains en trop"
+      ],
+      "consigne": "Over-the-shoulder view of anonymous hands close-up of a fiber laser cutting a thick steel sheet, a thin bright cutting line with a small shower of sparks, freshly cut geometric steel parts on the cutting bed, industrial workshop light, only hands and forearms visible, face out of frame, tools without any brand marking, careful and precise work. Horizontal composition, aspect ratio 4:3, main subject well inside the central area with generous margins on every side, so the image can be cropped. Photorealistic editorial still life for a high-end craft workshop, clean, bright, architectural craftsmanship; honest raw materials; calm and precise mood, palette of lime-washed off-white walls, natural oak, blackened raw steel, rusty Corten accents, grey Ardennes stone, soft natural daylight from a side window, warm and even, no harsh flash, tactile solid oak, walnut, Douglas fir, raw blackened steel, Corten steel, powder-coated steel, Ardennes stone, set in a small joinery and metalwork workshop in the Belgian Ardennes, modest size, nothing like a factory on neutral, soft raking light that reveals the texture of the material, gentle shadows, shallow depth of field, subtle film grain, calm and tactile, modern minimal composition with generous negative space. No finished piece, no artwork, no product presented as the craftsman's own work, no branded machine, no tattoo designs, no people's faces. Only two hands, both belonging to one single person and clearly attached to the same forearms, no other hand anywhere in the frame. No text, no letters, no numbers, no logos, no brand names, no signage, no watermark, no signature, no recognizable person, no visible face, no real or famous people, not a specific real building or landmark."
+    },
+    {
+      "nom": "grok/atelier-thermolaquage",
+      "fichier": "atelier-thermolaquage.jpg",
+      "page": "savoir-faire",
+      "emplacement": "Techniques : thermolaquage",
+      "role": "galerie",
+      "format": "4:3",
+      "grok": "1168×784",
+      "priorite": "indispensable",
+      "gabarit": "scene-metier",
+      "pieges": [
+        "mains en trop"
+      ],
+      "consigne": "Over-the-shoulder view of anonymous hands freshly powder-coated matte black steel railing parts hanging on hooks in a clean finishing workshop, soft even light, a few parts in anthracite and white, no person, only hands and forearms visible, face out of frame, tools without any brand marking, careful and precise work. Horizontal composition, aspect ratio 4:3, main subject well inside the central area with generous margins on every side, so the image can be cropped. Photorealistic editorial still life for a high-end craft workshop, clean, bright, architectural craftsmanship; honest raw materials; calm and precise mood, palette of lime-washed off-white walls, natural oak, blackened raw steel, rusty Corten accents, grey Ardennes stone, soft natural daylight from a side window, warm and even, no harsh flash, tactile solid oak, walnut, Douglas fir, raw blackened steel, Corten steel, powder-coated steel, Ardennes stone, set in a small joinery and metalwork workshop in the Belgian Ardennes, modest size, nothing like a factory on neutral, soft raking light that reveals the texture of the material, gentle shadows, shallow depth of field, subtle film grain, calm and tactile, modern minimal composition with generous negative space. No finished piece, no artwork, no product presented as the craftsman's own work, no branded machine, no tattoo designs, no people's faces. Only two hands, both belonging to one single person and clearly attached to the same forearms, no other hand anywhere in the frame. No text, no letters, no numbers, no logos, no brand names, no signage, no watermark, no signature, no recognizable person, no visible face, no real or famous people, not a specific real building or landmark."
+    },
+    {
+      "nom": "grok/atelier-rabot",
+      "fichier": "atelier-rabot.jpg",
+      "page": "atelier",
+      "emplacement": "Méthode, étape 6 : fabrication à l'atelier",
+      "role": "galerie",
+      "format": "4:3",
+      "grok": "1168×784",
+      "priorite": "conseillée",
+      "gabarit": "scene-metier",
+      "pieges": [
+        "mains en trop"
+      ],
+      "consigne": "Over-the-shoulder view of anonymous hands of a joiner planing a thick solid oak board on a workbench, long curly wood shavings, warm natural light from a high workshop window, only hands and forearms visible, only hands and forearms visible, face out of frame, tools without any brand marking, careful and precise work. Horizontal composition, aspect ratio 4:3, main subject well inside the central area with generous margins on every side, so the image can be cropped. Photorealistic editorial still life for a high-end craft workshop, clean, bright, architectural craftsmanship; honest raw materials; calm and precise mood, palette of lime-washed off-white walls, natural oak, blackened raw steel, rusty Corten accents, grey Ardennes stone, soft natural daylight from a side window, warm and even, no harsh flash, tactile solid oak, walnut, Douglas fir, raw blackened steel, Corten steel, powder-coated steel, Ardennes stone, set in a small joinery and metalwork workshop in the Belgian Ardennes, modest size, nothing like a factory on neutral, soft raking light that reveals the texture of the material, gentle shadows, shallow depth of field, subtle film grain, calm and tactile, modern minimal composition with generous negative space. No finished piece, no artwork, no product presented as the craftsman's own work, no branded machine, no tattoo designs, no people's faces. Only two hands, both belonging to one single person and clearly attached to the same forearms, no other hand anywhere in the frame. No text, no letters, no numbers, no logos, no brand names, no signage, no watermark, no signature, no recognizable person, no visible face, no real or famous people, not a specific real building or landmark."
+    },
+    {
+      "nom": "grok/page-404",
+      "fichier": "page-404.jpg",
+      "page": "404",
+      "emplacement": "Ouverture de la page 404 (ordinateur)",
+      "role": "404",
+      "format": "16:9",
+      "grok": "1168×784",
+      "priorite": "indispensable",
+      "gabarit": "404",
+      "pieges": [
+        "mains en trop",
+        "visages"
+      ],
+      "consigne": "The floor of a joinery and metalwork workshop at the end of the day: curly oak shavings, a few raw steel offcuts, a carpenter's pencil and a small hand plane lying on a concrete floor, low warm light, empty of people. Wide horizontal composition, aspect ratio 16:9, main subject well inside the central area with generous margins on every side, so the image can be cropped, generous empty space on the left third of the frame for a title. Photorealistic editorial still life for a high-end craft workshop, clean, bright, architectural craftsmanship; honest raw materials; calm and precise mood, palette of lime-washed off-white walls, natural oak, blackened raw steel, rusty Corten accents, grey Ardennes stone, soft natural daylight from a side window, warm and even, no harsh flash, tactile solid oak, walnut, Douglas fir, raw blackened steel, Corten steel, powder-coated steel, Ardennes stone, set in a small joinery and metalwork workshop in the Belgian Ardennes, modest size, nothing like a factory on neutral, soft raking light that reveals the texture of the material, gentle shadows, shallow depth of field, subtle film grain, calm and tactile, modern minimal composition with generous negative space. No finished piece, no artwork, no product presented as the craftsman's own work, no branded machine, no tattoo designs, no people's faces. Only two hands, both belonging to one single person and clearly attached to the same forearms, no other hand anywhere in the frame. Seen strictly from behind, face never visible, head turned away, or cropped at the shoulders. No text, no letters, no numbers, no logos, no brand names, no signage, no watermark, no signature, no recognizable person, no visible face, no real or famous people, not a specific real building or landmark."
+    },
+    {
+      "nom": "grok/page-404",
+      "fichier": "page-404-mobile.jpg",
+      "page": "404",
+      "emplacement": "Ouverture de la page 404 (téléphone)",
+      "role": "404",
+      "format": "9:16",
+      "grok": "784×1168",
+      "priorite": "indispensable",
+      "gabarit": "404",
+      "pieges": [
+        "mains en trop",
+        "visages"
+      ],
+      "consigne": "The floor of a joinery and metalwork workshop at the end of the day: curly oak shavings, a few raw steel offcuts, a carpenter's pencil and a small hand plane lying on a concrete floor, low warm light, empty of people. Vertical composition, aspect ratio 9:16, highest resolution available, at least 1080 pixels wide, main subject well inside the central area with generous margins on every side, so the image can be cropped, main subject in the lower half, quiet uncluttered area in the upper half for a title. Photorealistic editorial still life for a high-end craft workshop, clean, bright, architectural craftsmanship; honest raw materials; calm and precise mood, palette of lime-washed off-white walls, natural oak, blackened raw steel, rusty Corten accents, grey Ardennes stone, soft natural daylight from a side window, warm and even, no harsh flash, tactile solid oak, walnut, Douglas fir, raw blackened steel, Corten steel, powder-coated steel, Ardennes stone, set in a small joinery and metalwork workshop in the Belgian Ardennes, modest size, nothing like a factory on neutral, soft raking light that reveals the texture of the material, gentle shadows, shallow depth of field, subtle film grain, calm and tactile, modern minimal composition with generous negative space. No finished piece, no artwork, no product presented as the craftsman's own work, no branded machine, no tattoo designs, no people's faces. Only two hands, both belonging to one single person and clearly attached to the same forearms, no other hand anywhere in the frame. Seen strictly from behind, face never visible, head turned away, or cropped at the shoulders. No text, no letters, no numbers, no logos, no brand names, no signage, no watermark, no signature, no recognizable person, no visible face, no real or famous people, not a specific real building or landmark."
+    }
+  ]
+}

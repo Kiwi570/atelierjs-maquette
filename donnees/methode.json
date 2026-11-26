@@ -1,0 +1,9 @@
+[
+  { "titre": "Inspiration", "texte": "Galeries d'images et croquis pour cerner vos envies.", "image": "grok/methode-croquis" },
+  { "titre": "Modélisation", "texte": "Le projet est dessiné en 2D et modélisé en 3D.", "image": "methode-3d" },
+  { "titre": "Visualisation", "texte": "Vous voyez vos pièces sur mesure dans votre futur intérieur, avant qu'elles existent.", "image": "methode-visualisation" },
+  { "titre": "Échantillons", "texte": "Choix des matériaux, notamment nobles : le bois et le métal.", "image": "grok/methode-echantillons" },
+  { "titre": "Finitions", "texte": "Choix des couleurs et des finitions.", "image": "grok/methode-finitions" },
+  { "titre": "Fabrication", "texte": "Tout est fabriqué dans nos ateliers. Vous pouvez venir voir l'avancement avant la pose.", "image": "grok/atelier-rabot" },
+  { "titre": "Pose", "texte": "Les pièces sont posées sur chantier.", "image": "methode-pose" }
+]

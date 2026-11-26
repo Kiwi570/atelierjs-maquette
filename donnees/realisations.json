@@ -1,0 +1,523 @@
+[
+ {
+  "id": "escaliers-vesqueville",
+  "famille": "escaliers",
+  "titre": "Vesqueville",
+  "lieu": "Vesqueville (Saint-Hubert)",
+  "legende": "Chêne massif et acier thermolaqué noir mat : limon excentré, palier de départ en chêne et mezzanine en tôle perforée, dans une ancienne ferme ardennaise.",
+  "page": "https://www.atelierjs.be/escalier-vesqueville",
+  "photos": [
+   "projets/escaliers-vesqueville-1",
+   "projets/escaliers-vesqueville-2",
+   "projets/escaliers-vesqueville-3",
+   "projets/escaliers-vesqueville-4",
+   "projets/escaliers-vesqueville-5"
+  ]
+ },
+ {
+  "id": "escaliers-mirwart",
+  "famille": "escaliers",
+  "titre": "Mirwart",
+  "lieu": "Mirwart (Saint-Hubert)",
+  "legende": "Un escalier épuré, réalisé avec de vieilles poutres en chêne récupérées sur le chantier.",
+  "page": "https://www.atelierjs.be/escalier-mirwart",
+  "photos": [
+   "projets/escaliers-mirwart-1",
+   "projets/escaliers-mirwart-2",
+   "projets/escaliers-mirwart-3",
+   "projets/escaliers-mirwart-4",
+   "projets/escaliers-mirwart-5"
+  ]
+ },
+ {
+  "id": "escaliers-lamoline",
+  "famille": "escaliers",
+  "titre": "Lamoline",
+  "lieu": "Lamoline",
+  "legende": "Marches en chêne et garde-corps en acier noir à lignes croisées.",
+  "page": "https://www.atelierjs.be/escalier-lamoline",
+  "photos": [
+   "projets/escaliers-lamoline-1",
+   "projets/escaliers-lamoline-2",
+   "projets/escaliers-lamoline-3",
+   "projets/escaliers-lamoline-4",
+   "projets/escaliers-lamoline-5"
+  ]
+ },
+ {
+  "id": "escaliers-viville",
+  "famille": "escaliers",
+  "titre": "Viville",
+  "lieu": "Viville (Arlon)",
+  "legende": "Une maison au design épuré, un plafond en béton brut, des murs dissymétriques, et un escalier en tôle perforée et chêne.",
+  "page": "https://www.atelierjs.be/escalier-viville",
+  "photos": [
+   "projets/escaliers-viville-1",
+   "projets/escaliers-viville-2",
+   "projets/escaliers-viville-3",
+   "projets/escaliers-viville-4",
+   "projets/escaliers-viville-5"
+  ]
+ },
+ {
+  "id": "escaliers-strassen",
+  "famille": "escaliers",
+  "titre": "Strassen",
+  "lieu": "Strassen (Luxembourg)",
+  "legende": "Escalier « suspendu » en tôle d'acier pliée, thermolaquée blanc : un dessin minimaliste et épuré.",
+  "page": "https://www.atelierjs.be/escalier-strassen-luxembourg",
+  "photos": [
+   "projets/escaliers-strassen-1",
+   "projets/escaliers-strassen-2",
+   "projets/escaliers-strassen-3",
+   "projets/escaliers-strassen-4"
+  ]
+ },
+ {
+  "id": "escaliers-howald",
+  "famille": "escaliers",
+  "titre": "Howald",
+  "lieu": "Howald (Luxembourg)",
+  "legende": "Un escalier en béton habillé de céramique et de métal, avec un garde-corps en tôle brute.",
+  "page": "https://www.atelierjs.be/escalier-howald-luxembourg",
+  "photos": [
+   "projets/escaliers-howald-1",
+   "projets/escaliers-howald-2",
+   "projets/escaliers-howald-3"
+  ]
+ },
+ {
+  "id": "escaliers-esch-sur-alzette",
+  "famille": "escaliers",
+  "titre": "Esch-sur-Alzette",
+  "lieu": "Esch-sur-Alzette (Luxembourg)",
+  "legende": "Escalier balancé semi-suspendu en acier brut ciré, pour un immeuble à appartements du centre d'Esch-sur-Alzette.",
+  "page": "https://www.atelierjs.be/escalier-esch-sur-alzette",
+  "photos": [
+   "projets/escaliers-esch-sur-alzette-1",
+   "projets/escaliers-esch-sur-alzette-2",
+   "projets/escaliers-esch-sur-alzette-3",
+   "projets/escaliers-esch-sur-alzette-4",
+   "projets/escaliers-esch-sur-alzette-5"
+  ]
+ },
+ {
+  "id": "escaliers-thimister",
+  "famille": "escaliers",
+  "titre": "Thimister",
+  "lieu": "Thimister",
+  "legende": "En deux parties : un départ en chêne massif avec rangements intégrés, puis la tôle pliée et le garde-corps en acier thermolaqué blanc mat.",
+  "page": "https://www.atelierjs.be/escalier-thimister",
+  "photos": [
+   "projets/escaliers-thimister-1",
+   "projets/escaliers-thimister-2",
+   "projets/escaliers-thimister-3",
+   "projets/escaliers-thimister-4",
+   "projets/escaliers-thimister-5"
+  ]
+ },
+ {
+  "id": "escaliers-habergy",
+  "famille": "escaliers",
+  "titre": "Habergy",
+  "lieu": "Habergy (Messancy)",
+  "legende": "Escalier suspendu sur structure métallique brute, marches en chêne massif, pour une habitation et un bureau d'architecture.",
+  "page": "https://www.atelierjs.be/escalier-habergy",
+  "photos": [
+   "projets/escaliers-habergy-1",
+   "projets/escaliers-habergy-2",
+   "projets/escaliers-habergy-3",
+   "projets/escaliers-habergy-4",
+   "projets/escaliers-habergy-5"
+  ]
+ },
+ {
+  "id": "escaliers-awenne",
+  "famille": "escaliers",
+  "titre": "Awenne",
+  "lieu": "Awenne (Saint-Hubert)",
+  "legende": "Escalier en acier noir dans une rénovation aux poutres apparentes.",
+  "page": "https://www.atelierjs.be/escalier-awenne",
+  "photos": [
+   "projets/escaliers-awenne-1",
+   "projets/escaliers-awenne-2",
+   "projets/escaliers-awenne-3",
+   "projets/escaliers-awenne-4",
+   "projets/escaliers-awenne-5"
+  ]
+ },
+ {
+  "id": "portes-lorcy",
+  "famille": "portes",
+  "titre": "Lorcy",
+  "lieu": "Saint-Hubert",
+  "legende": "Porte coulissante de grandes dimensions en acier brut ciré et chêne massif brut de sciage.",
+  "page": "https://www.atelierjs.be/porte-lorcy",
+  "photos": [
+   "projets/portes-lorcy-1",
+   "projets/portes-lorcy-2",
+   "projets/portes-lorcy-3",
+   "projets/portes-lorcy-4"
+  ]
+ },
+ {
+  "id": "portes-hives",
+  "famille": "portes",
+  "titre": "Hives",
+  "lieu": "Hives (La Roche-en-Ardenne)",
+  "legende": "Portes invisibles Arlu, dont une revêtue de chêne massif, pour les chambres d'hôtes L'Ardenne Autrement.",
+  "page": "https://www.atelierjs.be/porte-hives-arlu-invisidoor",
+  "photos": [
+   "projets/portes-hives-1",
+   "projets/portes-hives-2",
+   "projets/portes-hives-3",
+   "projets/portes-hives-4"
+  ]
+ },
+ {
+  "id": "portes-howald",
+  "famille": "portes",
+  "titre": "Howald",
+  "lieu": "Howald (Luxembourg)",
+  "legende": "Portes Arlu Invisidoor toute hauteur, feuilles de porte stratifiées.",
+  "page": "https://www.atelierjs.be/portes-howald-luxembourg-arlu",
+  "photos": [
+   "projets/portes-howald-1",
+   "projets/portes-howald-2"
+  ]
+ },
+ {
+  "id": "portes-luxembourg",
+  "famille": "portes",
+  "titre": "Luxembourg",
+  "lieu": "Luxembourg",
+  "legende": "Porte coulissante à mécanisme invisible, poignée sur mesure en acier thermolaqué, façade stratifiée.",
+  "page": "https://www.atelierjs.be/porte-luxembourg-anohid",
+  "photos": [
+   "projets/portes-luxembourg-1",
+   "projets/portes-luxembourg-2"
+  ]
+ },
+ {
+  "id": "verrieres-vesqueville",
+  "famille": "verrieres",
+  "titre": "Vesqueville",
+  "lieu": "Vesqueville (Saint-Hubert)",
+  "legende": "Verrière et porte à pivot en acier brut, dans un mur de pierre.",
+  "page": "https://www.atelierjs.be/verrière-vesqueville",
+  "photos": [
+   "projets/verrieres-vesqueville-1",
+   "projets/verrieres-vesqueville-2",
+   "projets/verrieres-vesqueville-3",
+   "projets/verrieres-vesqueville-4",
+   "projets/verrieres-vesqueville-5"
+  ]
+ },
+ {
+  "id": "verrieres-hives",
+  "famille": "verrieres",
+  "titre": "Hives",
+  "lieu": "Hives (La Roche-en-Ardenne)",
+  "legende": "Verrière en acier et verre entre la cuisine et la table d'hôtes de L'Ardenne Autrement.",
+  "page": "https://www.atelierjs.be/verrieres-hives-l-ardenne-autrement",
+  "photos": [
+   "projets/verrieres-hives-1",
+   "projets/verrieres-hives-2",
+   "projets/verrieres-hives-3",
+   "projets/verrieres-hives-4",
+   "projets/verrieres-hives-5"
+  ]
+ },
+ {
+  "id": "verrieres-redoute",
+  "famille": "verrieres",
+  "titre": "Redouté",
+  "lieu": "Saint-Hubert",
+  "legende": "Rénovation en plein cœur de Saint-Hubert : verrières, escalier et cuisine. Photos : mathieup.com.",
+  "page": "https://www.atelierjs.be/verriere-redouté-sainthubert",
+  "photos": [
+   "projets/verrieres-redoute-1",
+   "projets/verrieres-redoute-2",
+   "projets/verrieres-redoute-3",
+   "projets/verrieres-redoute-4",
+   "projets/verrieres-redoute-5"
+  ]
+ },
+ {
+  "id": "verrieres-paliseul",
+  "famille": "verrieres",
+  "titre": "Paliseul",
+  "lieu": "Paliseul",
+  "legende": "Mobilier de commerce et verrières en acier thermolaqué, vitrage structuré.",
+  "page": "https://www.atelierjs.be/verrieres-paliseul-commerce",
+  "photos": [
+   "projets/verrieres-paliseul-1",
+   "projets/verrieres-paliseul-2",
+   "projets/verrieres-paliseul-3",
+   "projets/verrieres-paliseul-4",
+   "projets/verrieres-paliseul-5"
+  ]
+ },
+ {
+  "id": "verrieres-neufchateau",
+  "famille": "verrieres",
+  "titre": "Neufchâteau",
+  "lieu": "Neufchâteau",
+  "legende": "Mezzanine en acier brut, garde-corps en acier et verre, verrière sous l'escalier.",
+  "page": "https://www.atelierjs.be/verrieres-neufchateau",
+  "photos": [
+   "projets/verrieres-neufchateau-1",
+   "projets/verrieres-neufchateau-2",
+   "projets/verrieres-neufchateau-3",
+   "projets/verrieres-neufchateau-4",
+   "projets/verrieres-neufchateau-5"
+  ]
+ },
+ {
+  "id": "verrieres-howald",
+  "famille": "verrieres",
+  "titre": "Howald",
+  "lieu": "Howald (Luxembourg)",
+  "legende": "Verrière coulissante sur mesure en acier brut, vitrage fumé.",
+  "page": "https://www.atelierjs.be/verriere-luxembourg-coulissant",
+  "photos": [
+   "projets/verrieres-howald-1",
+   "projets/verrieres-howald-2",
+   "projets/verrieres-howald-3",
+   "projets/verrieres-howald-4"
+  ]
+ },
+ {
+  "id": "interieurs-saint-hubert",
+  "famille": "interieurs",
+  "titre": "Saint-Hubert",
+  "lieu": "Saint-Hubert",
+  "legende": "Cuisine en acier brut et chêne.",
+  "page": "https://www.atelierjs.be/hv-cuisine",
+  "photos": [
+   "projets/interieurs-saint-hubert-1",
+   "projets/interieurs-saint-hubert-2",
+   "projets/interieurs-saint-hubert-3",
+   "projets/interieurs-saint-hubert-4",
+   "projets/interieurs-saint-hubert-5"
+  ]
+ },
+ {
+  "id": "interieurs-nestor-martin",
+  "famille": "interieurs",
+  "titre": "Nestor Martin",
+  "lieu": "Saint-Hubert",
+  "legende": "Cuisine sous verrière, entre briques, acier et bois.",
+  "page": "https://www.atelierjs.be/intérieurs-sainthubert-cuisine",
+  "photos": [
+   "projets/interieurs-nestor-martin-1",
+   "projets/interieurs-nestor-martin-2",
+   "projets/interieurs-nestor-martin-3",
+   "projets/interieurs-nestor-martin-4",
+   "projets/interieurs-nestor-martin-5"
+  ]
+ },
+ {
+  "id": "interieurs-hives",
+  "famille": "interieurs",
+  "titre": "Hives",
+  "lieu": "Hives (La Roche-en-Ardenne)",
+  "legende": "Chambres d'hôtes L'Ardenne Autrement : salles de bain en acier thermolaqué noir, éviers sur mesure, têtes de lit rétroéclairées en bois.",
+  "page": "https://www.atelierjs.be/intérieurs-hives-gite-lardenneautrement",
+  "photos": [
+   "projets/interieurs-hives-1",
+   "projets/interieurs-hives-2",
+   "projets/interieurs-hives-3",
+   "projets/interieurs-hives-4",
+   "projets/interieurs-hives-5"
+  ]
+ },
+ {
+  "id": "interieurs-vesqueville",
+  "famille": "interieurs",
+  "titre": "Vesqueville",
+  "lieu": "Vesqueville (Saint-Hubert)",
+  "legende": "Bibliothèque modulable pour un passionné de BD, avec banquettes et tiroirs dissimulés.",
+  "page": "https://www.atelierjs.be/bibliothèque-saint-hubert-vesqueville",
+  "photos": [
+   "projets/interieurs-vesqueville-1",
+   "projets/interieurs-vesqueville-2",
+   "projets/interieurs-vesqueville-3",
+   "projets/interieurs-vesqueville-4",
+   "projets/interieurs-vesqueville-5"
+  ]
+ },
+ {
+  "id": "interieurs-la-roche",
+  "famille": "interieurs",
+  "titre": "La Roche",
+  "lieu": "La Roche-en-Ardenne",
+  "legende": "Bardage de salle de bain en noyer massif et mobilier sur mesure rétroéclairé.",
+  "page": "https://www.atelierjs.be/la-roche-en-ardenne-mobiliersurmesure",
+  "photos": [
+   "projets/interieurs-la-roche-1",
+   "projets/interieurs-la-roche-2",
+   "projets/interieurs-la-roche-3",
+   "projets/interieurs-la-roche-4",
+   "projets/interieurs-la-roche-5"
+  ]
+ },
+ {
+  "id": "interieurs-henzie",
+  "famille": "interieurs",
+  "titre": "Henzie",
+  "lieu": "Saint-Hubert",
+  "legende": "Meuble en acier brut ciré entre le hall et la salle de musique, avec tiroirs et banquette pour le public.",
+  "page": "https://www.atelierjs.be/intérieur-henzie-lorcy-sainthubert",
+  "photos": [
+   "projets/interieurs-henzie-1",
+   "projets/interieurs-henzie-2",
+   "projets/interieurs-henzie-3",
+   "projets/interieurs-henzie-4",
+   "projets/interieurs-henzie-5"
+  ]
+ },
+ {
+  "id": "interieurs-saint-leger",
+  "famille": "interieurs",
+  "titre": "Saint-Léger",
+  "lieu": "Saint-Léger",
+  "legende": "Meuble éviers réalisé dans une ancienne poutre en chêne massif.",
+  "page": "https://www.atelierjs.be/interieur-saint-leger",
+  "photos": [
+   "projets/interieurs-saint-leger-1",
+   "projets/interieurs-saint-leger-2",
+   "projets/interieurs-saint-leger-3",
+   "projets/interieurs-saint-leger-4",
+   "projets/interieurs-saint-leger-5"
+  ]
+ },
+ {
+  "id": "interieurs-wierde",
+  "famille": "interieurs",
+  "titre": "Wierde",
+  "lieu": "Wierde (Namur)",
+  "legende": "Aménagement complet d'un espace de bureau (banque AXA) : meuble de séparation à dossiers suspendus, niches rétroéclairées.",
+  "page": "https://www.atelierjs.be/wierde-banque-axa",
+  "photos": [
+   "projets/interieurs-wierde-1",
+   "projets/interieurs-wierde-2",
+   "projets/interieurs-wierde-3",
+   "projets/interieurs-wierde-4",
+   "projets/interieurs-wierde-5"
+  ]
+ },
+ {
+  "id": "exterieurs-saint-hubert",
+  "famille": "exterieurs",
+  "titre": "Saint-Hubert",
+  "lieu": "Saint-Hubert",
+  "legende": "Portail motorisé double ouvrant en acier Corten et chêne massif brut de sciage, accordé au style de la maison.",
+  "page": "https://www.atelierjs.be/portailcorten-portailmotorisé",
+  "photos": [
+   "projets/exterieurs-saint-hubert-1",
+   "projets/exterieurs-saint-hubert-2",
+   "projets/exterieurs-saint-hubert-3",
+   "projets/exterieurs-saint-hubert-4",
+   "projets/exterieurs-saint-hubert-5"
+  ]
+ },
+ {
+  "id": "exterieurs-nollevaux",
+  "famille": "exterieurs",
+  "titre": "Nollevaux",
+  "lieu": "Nollevaux (Paliseul)",
+  "legende": "Terrasse périphérique en acier thermolaqué et chêne massif autoclavé, avec porche d'entrée et garde-corps, d'abord mise en situation en 3D.",
+  "page": "https://www.atelierjs.be/terrasse-nollevaux",
+  "photos": [
+   "projets/exterieurs-nollevaux-1",
+   "projets/exterieurs-nollevaux-2",
+   "projets/exterieurs-nollevaux-3",
+   "projets/exterieurs-nollevaux-4",
+   "projets/exterieurs-nollevaux-5"
+  ]
+ },
+ {
+  "id": "exterieurs-nassogne",
+  "famille": "exterieurs",
+  "titre": "Nassogne",
+  "lieu": "Nassogne",
+  "legende": "Car-port en chêne massif assemblé à l'ancienne : tenons, mortaises et chevillage.",
+  "page": "https://www.atelierjs.be/car-port-nassogne",
+  "photos": [
+   "projets/exterieurs-nassogne-1",
+   "projets/exterieurs-nassogne-2",
+   "projets/exterieurs-nassogne-3",
+   "projets/exterieurs-nassogne-4"
+  ]
+ },
+ {
+  "id": "exterieurs-doradour",
+  "famille": "exterieurs",
+  "titre": "Doradour",
+  "lieu": "",
+  "legende": "Portail motorisé en acier métallisé et thermolaqué, boîte aux lettres intégrée et clavier à code.",
+  "page": "https://www.atelierjs.be/portail-motorisé",
+  "photos": [
+   "projets/exterieurs-doradour-1",
+   "projets/exterieurs-doradour-2",
+   "projets/exterieurs-doradour-3",
+   "projets/exterieurs-doradour-4",
+   "projets/exterieurs-doradour-5"
+  ]
+ },
+ {
+  "id": "objets-cave-a-vins",
+  "famille": "objets",
+  "titre": "Cave à vins",
+  "lieu": "Hives (La Roche-en-Ardenne)",
+  "legende": "Cave à vins pour la table d'hôtes L'Ardenne Autrement.",
+  "page": "https://www.atelierjs.be/objets-cave-a-vins",
+  "photos": [
+   "projets/objets-cave-a-vins-1",
+   "projets/objets-cave-a-vins-2",
+   "projets/objets-cave-a-vins-3",
+   "projets/objets-cave-a-vins-4",
+   "projets/objets-cave-a-vins-5"
+  ]
+ },
+ {
+  "id": "objets-table-douglas",
+  "famille": "objets",
+  "titre": "Table Douglas",
+  "lieu": "",
+  "legende": "Grande table en douglas massif.",
+  "page": "https://www.atelierjs.be/objets-table-douglas",
+  "photos": [
+   "projets/objets-table-douglas-1",
+   "projets/objets-table-douglas-2",
+   "projets/objets-table-douglas-3",
+   "projets/objets-table-douglas-4",
+   "projets/objets-table-douglas-5"
+  ]
+ },
+ {
+  "id": "objets-meuble-tv",
+  "famille": "objets",
+  "titre": "Meuble TV",
+  "lieu": "",
+  "legende": "Meuble TV sur mesure en acier brut.",
+  "page": "https://www.atelierjs.be/meuble-tv",
+  "photos": [
+   "projets/objets-meuble-tv-1",
+   "projets/objets-meuble-tv-2"
+  ]
+ },
+ {
+  "id": "objets-table-et-buffet-en-noyer",
+  "famille": "objets",
+  "titre": "Table et buffet en noyer",
+  "lieu": "",
+  "legende": "Table et buffet en noyer.",
+  "page": "https://www.atelierjs.be/objets-table-buffet-noyer",
+  "photos": [
+   "projets/objets-table-et-buffet-en-noyer-1",
+   "projets/objets-table-et-buffet-en-noyer-2"
+  ]
+ }
+]

@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="fr" data-v="1" data-curseur>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Contact : Atelier JS</title>
+<meta name="description" content="Parlez de votre projet avec Julien Schautteet ou Sébastien Poncelet, Atelier JS, rue de la Teinture 47, Saint-Hubert.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="canonical" href="https://atelierjs-maquette.vercel.app/contact">
+<style>:root{--fond:#F2F0EB;--texte:#17181A;--voile-fond:#17181A;--ouverture-fond:#17181A;--menu-fond:#F2F0EB}:root { --entete-h: 72px; --barres-h: 0px; } html { background: var(--fond); color: var(--texte); scrollbar-gutter: stable; } body { margin: 0; background: var(--fond); } html.js:not(.secours):not([data-arrivee="retour"]) [data-anime] { opacity: 0; } html.js:not(.secours):not([data-arrivee="retour"]) [data-anime].vu { opacity: 1; } [data-voile] { position: fixed; inset: 0; z-index: 900; background: var(--voile-fond); transform: translateY(100%); visibility: hidden; pointer-events: none; } html[data-arrivee="voile"]:not(.voile-leve):not(.secours) [data-voile] { transform: none; visibility: visible; } html.secours [data-voile] { visibility: hidden !important; } .ouverture-panneau { position: fixed; inset: 0; z-index: 850; display: none; place-content: center; justify-items: center; background: var(--ouverture-fond, var(--voile-fond)); color: var(--fond); text-align: center; } html.js[data-arrivee="intro"]:not(.secours):not(.intro-finie) .ouverture-panneau { display: grid; } html.defilement-bloque, html.defilement-bloque body, html.js[data-arrivee="intro"]:not(.secours):not(.intro-finie), html.js[data-arrivee="intro"]:not(.secours):not(.intro-finie) body, html[data-arrivee="voile"]:not(.voile-leve):not(.secours), html[data-arrivee="voile"]:not(.voile-leve):not(.secours) body { overflow: hidden; } html.js[data-arrivee="intro"]:not(.secours):not(.intro-finie) { background-color: var(--ouverture-fond, var(--voile-fond)); } html[data-arrivee="voile"]:not(.voile-leve):not(.secours) { background-color: var(--voile-fond); }</style>
+<script>(function () {
+var d = document.documentElement, ss = null, ls = null;
+try { ss = window.sessionStorage; ls = window.localStorage; } catch (e) {}
+d.classList.add('js');
+var nav = performance.getEntriesByType ? performance.getEntriesByType('navigation')[0] : null;
+var type = nav ? nav.type : 'navigate';
+var depart = null;
+try { depart = JSON.parse(ss.getItem('socle:depart') || 'null'); ss.removeItem('socle:depart'); } catch (e) {}
+if (depart && !(Date.now() - depart.t < 15000)) depart = null;
+var mode = type === 'back_forward' ? 'retour' : type === 'reload' ? 'intro' : depart ? 'voile' : 'intro';
+d.setAttribute('data-arrivee', mode);
+if (mode === 'voile' && depart.couleur) d.style.setProperty('--voile-fond', depart.couleur);
+if (type === 'reload' && 'scrollRestoration' in history) {
+history.scrollRestoration = 'manual';
+}
+try {
+var choisie = ls && ls.getItem('socle:langue');
+var langue = (d.lang || '').slice(0, 2);
+if (choisie && choisie !== langue && type === 'navigate' && !depart) {
+var alt = document.querySelector('link[rel="alternate"][hreflang="' + choisie + '"]');
+if (alt) location.replace(new URL(alt.href).pathname + location.search + location.hash);
+}
+} catch (e) {}
+setTimeout(function () { if (!d.classList.contains('demarre')) d.classList.add('secours'); }, 2000);
+})();</script>
+<link rel="preload" href="/assets/polices/archivo-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/socle.css?v=1">
+<link rel="stylesheet" href="/assets/css/site.css?v=1">
+<link rel="modulepreload" href="/assets/js/site.js?v=1">
+<link rel="modulepreload" href="/assets/js/socle/index.js?v=1">
+<script src="/assets/vendor/gsap.min.js" defer></script>
+<script src="/assets/vendor/ScrollTrigger.min.js" defer></script>
+<script src="/assets/vendor/SplitText.min.js" defer></script>
+<script type="module" src="/assets/js/site.js?v=1"></script>
+<meta name="theme-color" content="#F2F0EB">
+<link rel="icon" href="/assets/images/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Atelier JS">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Contact : Atelier JS">
+<meta property="og:description" content="Parlez de votre projet avec Julien Schautteet ou Sébastien Poncelet, Atelier JS, rue de la Teinture 47, Saint-Hubert.">
+<meta property="og:url" content="https://atelierjs-maquette.vercel.app/contact">
+<meta property="og:image" content="https://atelierjs-maquette.vercel.app/assets/partage/contact-fr.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Contact Atelier JS : grande porte coulissante en chêne et acier">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"HomeAndConstructionBusiness","name":"Atelier JS","url":"https://atelierjs-maquette.vercel.app/","telephone":"+3261255289","email":"info@atelierjs.be","address":{"@type":"PostalAddress","streetAddress":"Rue de la Teinture 47","postalCode":"6870","addressLocality":"Saint-Hubert","addressCountry":"BE"},"description":"Atelier de menuiserie et de ferronnerie à Saint-Hubert : escaliers, portes, verrières, aménagements intérieurs et extérieurs sur mesure, en bois, acier et pierre.","employee":[{"@type":"Person","name":"Julien Schautteet"},{"@type":"Person","name":"Sébastien Poncelet"}]}</script>
+</head>
+<body id="haut">
+<div data-voile data-forme="rideau" aria-hidden="true"><div class="voile-contenu"><img src="/assets/images/logo-blanc-240.png" alt="" width="132" height="25"><span class="voile-trait"></span><span data-voile-libelle>Contact</span></div></div>
+<div class="ouverture-panneau" data-ouverture aria-hidden="true">
+  <svg class="intro-trait" data-ouverture-objet data-effet="trait" viewBox="-4 -4 420 140" width="420" height="140" fill="none" stroke-linecap="round" stroke-linejoin="round"><path class="intro-lettre" transform="translate(0 0)" d="M0 80 L18 0 L36 80 M7 52 L29 52"/><path class="intro-lettre" transform="translate(52 0)" d="M0 0 L36 0 M18 0 L18 80"/><path class="intro-lettre" transform="translate(104 0)" d="M30 0 L0 0 L0 80 L30 80 M0 40 L24 40"/><path class="intro-lettre" transform="translate(150 0)" d="M0 0 L0 80 L28 80"/><path class="intro-lettre" transform="translate(194 0)" d="M0 0 L0 80"/><path class="intro-lettre" transform="translate(210 0)" d="M30 0 L0 0 L0 80 L30 80 M0 40 L24 40"/><path class="intro-lettre" transform="translate(256 0)" d="M0 80 L0 0 L18 0 C34 0 34 40 18 40 L0 40 M16 40 L32 80"/><path class="intro-lettre" transform="translate(336 0)" d="M26 0 L26 58 C26 84 0 84 0 62"/><path class="intro-lettre" transform="translate(380 0)" d="M31 12 C28 3 22 0 16 0 C6 0 1 6 1 19 C1 42 31 36 31 60 C31 74 24 80 16 80 C8 80 2 76 0 66"/><path class="intro-marches" d="M0 132 H60 V124 H120 V116 H180 V108 H240 V100 H300 V92 H412"/></svg>
+  <p class="ouverture-ligne">Bois · acier · pierre</p>
+</div>
+<a class="evitement" href="#contenu">Aller au contenu</a>
+<header data-entete>
+  <div class="entete-rangee">
+    <a class="entete-logo" href="/" data-libelle="Accueil" aria-label="Atelier JS, accueil">
+      <img src="/assets/images/logo-sombre-240.png" srcset="/assets/images/logo-sombre-240.png 240w, /assets/images/logo-sombre-480.png 480w" sizes="122px" alt="" width="122" height="23">
+    </a>
+    <nav data-nav aria-label="Navigation principale">
+      <ul><li><a href="/realisations" data-libelle="Réalisations">Réalisations</a></li><li><a href="/savoir-faire" data-libelle="Savoir-faire">Savoir-faire</a></li><li><a href="/atelier" data-libelle="L&#39;atelier">L&#39;atelier</a></li><li><a href="/contact" data-libelle="Contact" aria-current="page">Contact</a></li></ul>
+    </nav>
+    <div class="entete-actions">
+      <a class="bouton" href="/contact#demande" data-libelle="Contact">Parler de votre projet</a>
+      <button type="button" data-menu-bouton aria-controls="menu" aria-expanded="false" data-libelle-ouvrir="Menu" data-libelle-fermer="Fermer"><span data-libelle-bouton>Menu</span></button>
+      <a class="menu-sansjs" href="#menu" data-menu-lien>Menu</a>
+    </div>
+  </div>
+</header>
+<script>/* Avant le premier affichage : rangées de la navigation (même règle que ajusterNav dans assets/js/socle/entete.js)
+   et hauteur réelle de l'en-tête, pour que rien ne saute quand le JavaScript du site prend la main. */
+(function () {
+  var h = document.documentElement, u = document.querySelector('[data-nav] ul'), e = document.querySelector('[data-entete]');
+  if (u) {
+    var deborde = function () { return u.scrollWidth > u.clientWidth + 1; }, c = deborde();
+    if (c && window.matchMedia('(min-width: 900px)').matches) {
+      h.classList.add('nav-deux-rangees'); c = deborde();
+      if (c) { h.classList.add('nav-deux-lignes'); var a = u.querySelector('a'); c = !a || u.getBoundingClientRect().height > a.getBoundingClientRect().height * 2.5; }
+      if (c) h.classList.remove('nav-deux-rangees', 'nav-deux-lignes');
+    }
+    if (c) h.classList.add('nav-compacte');
+  }
+  if (e) h.style.setProperty('--entete-h', Math.round(e.getBoundingClientRect().height) + 'px');
+})();</script>
+<span id="menu-ferme" aria-hidden="true"></span>
+<div id="menu" data-menu role="dialog" aria-modal="true" aria-label="Menu">
+  <p class="menu-sansjs-fermer"><a href="#menu-ferme">Fermer</a></p>
+  <ul><li style="--i:0"><a href="/" class="menu-lien" data-libelle="Accueil">Accueil</a></li><li style="--i:1"><a href="/realisations" class="menu-lien" data-libelle="Réalisations">Réalisations</a></li><li style="--i:2"><a href="/savoir-faire" class="menu-lien" data-libelle="Savoir-faire">Savoir-faire</a></li><li style="--i:3"><a href="/atelier" class="menu-lien" data-libelle="L&#39;atelier">L&#39;atelier</a></li><li style="--i:4"><a href="/contact" class="menu-lien" data-libelle="Contact" aria-current="page">Contact</a></li></ul>
+  <p class="menu-actions"><a class="bouton" href="/contact#demande" data-libelle="Contact">Parler de votre projet</a> <a class="bouton bouton--contour" href="tel:+3261255289">Appeler 061 255 289</a></p>
+  <p class="menu-adresse">Rue de la Teinture 47, 6870 Saint-Hubert</p>
+</div>
+<main id="contenu" tabindex="-1">
+<section class="po po--porte ecran" id="debut">
+  <div class="porte-scene" data-iris-centre>
+    <div class="porte-contacts">
+      <p class="surtitre po-anime">Contact</p>
+      <h1 class="po-titre" data-anime="gsap"><span class="ouv-l"><span class="po-ligne">Parlons de</span></span><span class="ouv-l"><span class="po-ligne accent">votre projet</span></span></h1>
+      <p class="po-anime masque-ecran-bas">Un escalier, une verrière, une cuisine ou un aménagement complet : appelez-nous ou décrivez votre projet, nous revenons vers vous.</p>
+      <p class="po-actions po-anime">
+        <a class="bouton" href="#demande" data-action-principale data-sans-transition>Demande de projet</a>
+        <a class="po-info po-tel" href="tel:+3261255289" data-info-cle>Standard : 061 255 289</a>
+      </p>
+      <ul class="cartes-contact po-anime">
+        <li><strong>Julien Schautteet</strong><a href="tel:+32497297519">0497 297 519</a><span class="selectionnable">julien@atelierjs.be</span></li><li><strong>Sébastien Poncelet</strong><a href="tel:+32470108425">0470 108 425</a><span class="selectionnable">sebastien@atelierjs.be</span></li>
+        <li><strong>Standard</strong><a href="tel:+3261255289">061 255 289</a><span class="selectionnable">info@atelierjs.be</span></li>
+      </ul>
+    </div>
+    <div class="porte-vantail" data-effet="porte">
+      <figure class="media porte-media" style="--cadrage:50% 50%">
+  <picture><source media="(max-width: 760px) and (orientation: portrait)" srcset="/assets/images/contact-ouverture-mobile-640.webp 640w, /assets/images/contact-ouverture-mobile-1080.webp 1080w" sizes="(max-width: 760px) 100vw, 40vw">
+    <img src="/assets/images/contact-ouverture-1280.webp" srcset="/assets/images/contact-ouverture-640.webp 640w, /assets/images/contact-ouverture-960.webp 960w, /assets/images/contact-ouverture-1280.webp 1280w" sizes="(max-width: 760px) 100vw, 40vw" alt="Grande porte coulissante en chêne massif et acier brut" width="1280" height="1706" fetchpriority="high" loading="eager" decoding="async">
+  </picture>
+</figure>
+      <span class="porte-rail" aria-hidden="true"></span>
+    </div>
+  </div>
+</section>
+<section class="demande conteneur" id="demande">
+  <div class="demande-tete">
+    <p class="surtitre">Demande de projet</p>
+    <h2 class="titre-section" data-anime="lignes">Décrivez votre projet en quatre étapes</h2>
+    <p data-anime>Quatre étapes courtes : le projet, le lieu, quelques mots, vos coordonnées. Environ deux minutes.</p>
+  </div>
+  <div class="demande-grille">
+    <form class="etapes-form" data-formulaire data-etapes novalidate>
+      <p class="etapes-progres" aria-live="polite"><span data-etape-texte data-modele="Étape {i} sur {n}">Étape 1 sur 4</span><span class="etapes-barre" aria-hidden="true"><span></span></span></p>
+      <fieldset class="etape" data-etape="1">
+        <legend>De quoi s&#39;agit-il ?</legend>
+        <div class="choix-grille">
+          <label class="choix"><input type="radio" name="projet" value="Escaliers" required><span>Escaliers</span></label><label class="choix"><input type="radio" name="projet" value="Portes"><span>Portes</span></label><label class="choix"><input type="radio" name="projet" value="Verrières"><span>Verrières</span></label><label class="choix"><input type="radio" name="projet" value="Intérieurs"><span>Intérieurs</span></label><label class="choix"><input type="radio" name="projet" value="Extérieurs"><span>Extérieurs</span></label><label class="choix"><input type="radio" name="projet" value="Objets"><span>Objets</span></label>
+          <label class="choix"><input type="radio" name="projet" value="Autre"><span>Autre</span></label>
+        </div>
+        <p class="champ-erreur" data-erreur-groupe hidden>Choisissez une réponse.</p>
+      </fieldset>
+      <fieldset class="etape" data-etape="2" hidden>
+        <legend>Le lieu</legend>
+        <div class="champ"><label for="f-commune">Commune du chantier</label><input id="f-commune" name="commune" type="text" autocomplete="address-level2" required aria-describedby="f-commune-aide"><p id="f-commune-aide" class="champ-aide">Par exemple : Saint-Hubert, Libramont, Strassen…</p></div>
+        <p class="sous-legende">Type de chantier</p>
+        <div class="choix-grille choix-grille--2"><label class="choix"><input type="radio" name="type" value="Construction neuve"><span>Construction neuve</span></label><label class="choix"><input type="radio" name="type" value="Rénovation"><span>Rénovation</span></label></div>
+        <p class="sous-legende">Un architecte suit-il le projet ?</p>
+        <div class="choix-grille choix-grille--3"><label class="choix"><input type="radio" name="architecte" value="Oui"><span>Oui</span></label><label class="choix"><input type="radio" name="architecte" value="Non"><span>Non</span></label><label class="choix"><input type="radio" name="architecte" value="Pas encore"><span>Pas encore</span></label></div>
+      </fieldset>
+      <fieldset class="etape" data-etape="3" hidden>
+        <legend>En quelques mots</legend>
+        <div class="champ"><label for="f-description">Votre projet</label><textarea id="f-description" name="description" rows="5" required aria-describedby="f-description-aide"></textarea><p id="f-description-aide" class="champ-aide">Dimensions, matières qui vous plaisent, échéance…</p></div>
+        <label class="case"><input type="checkbox" name="plans" value="oui"><span>J&#39;ai des plans ou des photos à vous montrer</span></label>
+      </fieldset>
+      <fieldset class="etape" data-etape="4" hidden>
+        <legend>Vos coordonnées</legend>
+        <div class="champ"><label for="f-nom">Nom</label><input id="f-nom" name="nom" type="text" autocomplete="name" required></div>
+        <div class="champ-ligne">
+          <div class="champ"><label for="f-tel">Téléphone</label><input id="f-tel" name="telephone" type="tel" autocomplete="tel" inputmode="tel" required></div>
+          <div class="champ"><label for="f-email">E-mail</label><input id="f-email" name="email" type="email" autocomplete="email" required></div>
+        </div>
+        <label class="case"><input type="checkbox" name="rappel" value="oui"><span>Je préfère être rappelé</span></label>
+        <p class="mention-donnees">Vos coordonnées ne servent qu&#39;à répondre à votre demande. Politique de confidentialité · à compléter.</p>
+      </fieldset>
+      <p class="etapes-actions">
+        <button type="button" class="bouton bouton--contour" data-precedent hidden>Précédent</button>
+        <button type="button" class="bouton" data-suivant>Suivant <svg class="fleche" viewBox="0 0 24 12" aria-hidden="true"><path d="M0 6 H22 M17 1 L22 6 L17 11" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
+        <button type="submit" class="bouton" data-envoyer hidden>Envoyer la demande</button>
+      </p>
+      <p data-message-envoi data-texte="Maquette : la demande est simulée, rien n&#39;a été envoyé. Sur le vrai site, Julien ou Sébastien vous recontacterait." tabindex="-1" hidden>Maquette : la demande est simulée, rien n&#39;a été envoyé. Sur le vrai site, Julien ou Sébastien vous recontacterait.</p>
+    </form>
+    <aside class="recap" aria-label="Votre demande">
+      <p class="recap-titre">Votre demande</p>
+      <div data-recap data-vide="Se remplit au fil des étapes."><p class="recap-vide">Se remplit au fil des étapes.</p></div>
+    </aside>
+    <div class="demande-photo"><figure class="media recap-media" data-anime="rideau" style="--cadrage:50% 50%">
+  <picture>
+    <img src="/assets/images/famille-escaliers-1200.webp" srcset="/assets/images/famille-escaliers-480.webp 480w, /assets/images/famille-escaliers-800.webp 800w, /assets/images/famille-escaliers-1200.webp 1200w" sizes="(max-width: 900px) 100vw, 26vw" alt="" width="1200" height="1500" loading="lazy" decoding="async">
+  </picture>
+</figure></div>
+  </div>
+</section>
+<section class="acces bande-acier" id="acces">
+  <div class="conteneur acces-grille">
+    <div>
+      <p class="surtitre">Accès</p>
+      <h2 class="titre-section" data-anime="lignes">Venir à l&#39;atelier</h2>
+      <p data-anime>Rue de la Teinture 47, 6870 Saint-Hubert. Aucun horaire n&#39;est publié : un appel avant de passer.</p>
+      <p data-anime><a href="/#carte" class="lien-fleche" data-libelle="Accueil">Voir les réalisations par village <svg class="fleche" viewBox="0 0 24 12" aria-hidden="true"><path d="M0 6 H22 M17 1 L22 6 L17 11" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a></p>
+    </div>
+    <figure class="acces-carte">
+  <svg viewBox="0 0 600 440" role="img" aria-label="Saint-Hubert, au centre de nos chantiers" data-fx="trace" fill="none">
+    <circle class="ac-anneau" cx="300" cy="215" r="90"/><text class="ac-km" x="306" y="119">10 km</text><circle class="ac-anneau" cx="300" cy="215" r="180"/><text class="ac-km" x="306" y="29">20 km</text>
+    <path data-fx-trait d="M300 215 L318 243"/><path data-fx-trait d="M300 215 L228 185"/><path data-fx-trait d="M300 215 L250 145"/><path data-fx-trait d="M300 215 L280 113"/><path data-fx-trait d="M300 215 L431 89"/><path data-fx-trait d="M300 215 L430 58"/><path data-fx-trait d="M300 215 L146 339"/><path data-fx-trait d="M300 215 L340 401"/>
+    <circle class="ac-point" cx="318" cy="243" r="6"/><text class="ac-nom" x="328" y="248" text-anchor="start">Vesqueville · 4 km</text><circle class="ac-point" cx="228" cy="185" r="6"/><text class="ac-nom" x="218" y="190" text-anchor="end">Mirwart · 9 km</text><circle class="ac-point" cx="250" cy="145" r="6"/><text class="ac-nom" x="240" y="150" text-anchor="end">Awenne · 9 km</text><circle class="ac-point" cx="280" cy="113" r="6"/><text class="ac-nom" x="270" y="118" text-anchor="end">Nassogne · 12 km</text><circle class="ac-point" cx="431" cy="89" r="6"/><text class="ac-nom" x="441" y="94" text-anchor="start">Hives · 20 km</text><circle class="ac-point" cx="430" cy="58" r="6"/><text class="ac-nom" x="420" y="63" text-anchor="end">La Roche-en-Ardenne · 23 km</text><circle class="ac-point" cx="146" cy="339" r="6"/><text class="ac-nom" x="156" y="344" text-anchor="start">Paliseul · 22 km</text><circle class="ac-point" cx="340" cy="401" r="6"/><text class="ac-nom" x="350" y="406" text-anchor="start">Neufchâteau · 21 km</text>
+    <rect class="ac-atelier" x="290" y="205" width="20" height="20"/>
+    <text class="ac-nom ac-nom--atelier" x="286" y="249" text-anchor="end">L&#39;atelier · Saint-Hubert</text>
+  </svg>
+  <figcaption>Rue de la Teinture 47, 6870 Saint-Hubert</figcaption>
+</figure>
+  </div>
+</section>
+</main>
+<footer class="pied" id="pied">
+  <div class="conteneur pied-grille">
+    <div class="pied-marque">
+      <img src="/assets/images/logo-blanc-240.png" srcset="/assets/images/logo-blanc-240.png 240w, /assets/images/logo-blanc-480.png 480w" sizes="168px" alt="Atelier JS" width="168" height="32" loading="lazy">
+      <p class="pied-ligne">Bois · acier · pierre</p>
+      <p>Rue de la Teinture 47, 6870 Saint-Hubert</p>
+    </div>
+    <div>
+      <p class="pied-titre">L&#39;atelier</p>
+      <ul class="pied-contacts">
+        <li><span>Standard</span> <a href="tel:+3261255289">061 255 289</a> <span class="selectionnable">info@atelierjs.be</span></li>
+        <li><span>Julien Schautteet</span> <a href="tel:+32497297519">0497 297 519</a> <span class="selectionnable">julien@atelierjs.be</span></li><li><span>Sébastien Poncelet</span> <a href="tel:+32470108425">0470 108 425</a> <span class="selectionnable">sebastien@atelierjs.be</span></li>
+      </ul>
+    </div>
+    <nav aria-label="Sommaire">
+      <p class="pied-titre">Sommaire</p>
+      <ul><li><a href="/" data-libelle="Accueil">Accueil</a></li><li><a href="/realisations" data-libelle="Réalisations">Réalisations</a></li><li><a href="/savoir-faire" data-libelle="Savoir-faire">Savoir-faire</a></li><li><a href="/atelier" data-libelle="L&#39;atelier">L&#39;atelier</a></li><li><a href="/contact" data-libelle="Contact" aria-current="page">Contact</a></li></ul>
+    </nav>
+    <div>
+      <p class="pied-titre">Réseaux</p>
+      <ul><li><a href="https://www.instagram.com/menuiserie.atelierjs/" target="_blank" rel="noopener" aria-label="Instagram (s&#39;ouvre dans un nouvel onglet)">Instagram</a></li><li><a href="https://www.facebook.com/menuiserie.atelierjs/" target="_blank" rel="noopener" aria-label="Facebook (s&#39;ouvre dans un nouvel onglet)">Facebook</a></li><li><a href="https://www.linkedin.com/company/atelierjs/" target="_blank" rel="noopener" aria-label="LinkedIn (s&#39;ouvre dans un nouvel onglet)">LinkedIn</a></li>
+        <li><a href="#haut" data-sans-transition>Retour en haut</a></li></ul>
+    </div>
+  </div>
+  <div class="conteneur pied-bas">
+    <p>Mentions légales · à compléter</p>
+    <p>Politique de confidentialité · à compléter</p>
+    <p>Maquette de présentation : les formulaires sont simulés, rien n&#39;est envoyé.</p>
+    <p>© Atelier JS</p>
+  </div>
+</footer>
+<div data-barre-fixe>
+  <a class="bouton bouton--contour" href="tel:+3261255289">Appeler</a>
+  <a class="bouton" href="/contact#demande" data-libelle="Contact">Parler de votre projet</a>
+</div>
+</body>
+</html>

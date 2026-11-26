@@ -1,0 +1,180 @@
+{
+  "avertissements": [],
+  "cartes": [
+    {
+      "page": "accueil",
+      "langue": "fr",
+      "fichier": "assets/partage/accueil-fr.jpg",
+      "gabarit": "droite",
+      "image": "accueil-ouverture-1280.webp",
+      "poids": 77867,
+      "sujet": {
+        "x": 600,
+        "y": 0,
+        "l": 600,
+        "h": 624
+      },
+      "textes": [
+        {
+          "x": 64,
+          "y": 56,
+          "l": 280,
+          "h": 34
+        },
+        {
+          "x": 64,
+          "y": 223,
+          "l": 480,
+          "h": 193
+        },
+        {
+          "x": 64,
+          "y": 549,
+          "l": 480,
+          "h": 29
+        }
+      ],
+      "recouvrement": 0
+    },
+    {
+      "page": "atelier",
+      "langue": "fr",
+      "fichier": "assets/partage/atelier-fr.jpg",
+      "gabarit": "droite",
+      "image": "atelier-menuiserie-1280.webp",
+      "poids": 74559,
+      "sujet": {
+        "x": 600,
+        "y": 0,
+        "l": 600,
+        "h": 630
+      },
+      "textes": [
+        {
+          "x": 64,
+          "y": 56,
+          "l": 280,
+          "h": 34
+        },
+        {
+          "x": 64,
+          "y": 223,
+          "l": 480,
+          "h": 193
+        },
+        {
+          "x": 64,
+          "y": 549,
+          "l": 480,
+          "h": 29
+        }
+      ],
+      "recouvrement": 0
+    },
+    {
+      "page": "contact",
+      "langue": "fr",
+      "fichier": "assets/partage/contact-fr.jpg",
+      "gabarit": "droite",
+      "image": "contact-ouverture-1280.webp",
+      "poids": 77476,
+      "sujet": {
+        "x": 631,
+        "y": 15,
+        "l": 569,
+        "h": 615
+      },
+      "textes": [
+        {
+          "x": 64,
+          "y": 56,
+          "l": 280,
+          "h": 34
+        },
+        {
+          "x": 64,
+          "y": 255,
+          "l": 480,
+          "h": 129
+        },
+        {
+          "x": 64,
+          "y": 549,
+          "l": 480,
+          "h": 29
+        }
+      ],
+      "recouvrement": 0
+    },
+    {
+      "page": "realisations",
+      "langue": "fr",
+      "fichier": "assets/partage/realisations-fr.jpg",
+      "gabarit": "droite",
+      "image": "famille-verrieres-1200.webp",
+      "poids": 98884,
+      "sujet": {
+        "x": 600,
+        "y": 0,
+        "l": 600,
+        "h": 630
+      },
+      "textes": [
+        {
+          "x": 64,
+          "y": 56,
+          "l": 280,
+          "h": 34
+        },
+        {
+          "x": 64,
+          "y": 191,
+          "l": 480,
+          "h": 258
+        },
+        {
+          "x": 64,
+          "y": 549,
+          "l": 480,
+          "h": 29
+        }
+      ],
+      "recouvrement": 0
+    },
+    {
+      "page": "savoir-faire",
+      "langue": "fr",
+      "fichier": "assets/partage/savoir-faire-fr.jpg",
+      "gabarit": "droite",
+      "image": "sf-ouverture-1440.webp",
+      "poids": 96568,
+      "sujet": {
+        "x": 600,
+        "y": 0,
+        "l": 600,
+        "h": 597
+      },
+      "textes": [
+        {
+          "x": 64,
+          "y": 56,
+          "l": 280,
+          "h": 34
+        },
+        {
+          "x": 64,
+          "y": 191,
+          "l": 480,
+          "h": 258
+        },
+        {
+          "x": 64,
+          "y": 549,
+          "l": 480,
+          "h": 29
+        }
+      ],
+      "recouvrement": 0
+    }
+  ]
+}

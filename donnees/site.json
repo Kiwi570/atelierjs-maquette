@@ -1,0 +1,70 @@
+{
+  "nom": "Atelier JS",
+  "adresse": "https://atelierjs-maquette.vercel.app",
+  "siteActuel": "www.atelierjs.be",
+  "version": 1,
+  "langues": [
+    "fr"
+  ],
+  "navigation": [
+    "accueil",
+    "realisations",
+    "savoir-faire",
+    "atelier",
+    "contact"
+  ],
+  "actionEntete": {
+    "page": "contact",
+    "ancre": "demande"
+  },
+  "couleurs": {
+    "fond": "#F2F0EB",
+    "texte": "#17181A",
+    "voile": "#17181A",
+    "ouverture": "#17181A",
+    "menu": "#F2F0EB",
+    "theme": "#F2F0EB"
+  },
+  "formeVoile": "rideau",
+  "contact": {
+    "telephone": "061 255 289",
+    "telephoneLien": "+3261255289",
+    "email": "info@atelierjs.be",
+    "adresse": "Rue de la Teinture 47, 6870 Saint-Hubert"
+  },
+  "equipe": [
+    {
+      "nom": "Julien Schautteet",
+      "telephone": "0497 297 519",
+      "telephoneLien": "+32497297519",
+      "email": "julien@atelierjs.be",
+      "portrait": "portrait-julien"
+    },
+    {
+      "nom": "Sébastien Poncelet",
+      "telephone": "0470 108 425",
+      "telephoneLien": "+32470108425",
+      "email": "sebastien@atelierjs.be",
+      "portrait": "portrait-sebastien"
+    }
+  ],
+  "reseaux": [
+    {
+      "nom": "Instagram",
+      "url": "https://www.instagram.com/menuiserie.atelierjs/"
+    },
+    {
+      "nom": "Facebook",
+      "url": "https://www.facebook.com/menuiserie.atelierjs/"
+    },
+    {
+      "nom": "LinkedIn",
+      "url": "https://www.linkedin.com/company/atelierjs/"
+    }
+  ],
+  "polices": [
+    "/assets/polices/archivo-var.woff2"
+  ],
+  "imagePartage": "accueil-ouverture-1280.webp",
+  "curseur": true
+}

@@ -1,0 +1,20 @@
+… mesures
+  17/234
+  42/234
+  70/234
+  91/234
+  119/234
+  143/234
+  165/234
+  183/234
+  203/234
+  226/234
+  fait en 314 s
+… mesures:balayage
+  fait en 47 s
+… ecran
+  fait en 44 s
+
+Échecs : 5 · À regarder : 11 · Non lancé : 0
+Relancer seulement ce qui a échoué : node _audit/audit.mjs --complet --pages=/,/atelier,/realisations --seulement=fichiers,mesures
+Rapport : /home/claude/atelierjs-maquette/_audit/rapport/rapport.md (passe 20261126-140234-complet-partiel)

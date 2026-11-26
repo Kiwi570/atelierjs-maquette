@@ -1,0 +1,8 @@
+[
+  { "cle": "escaliers", "nom": "Escaliers", "ligne": "Bois et métal, garde-corps, claustras, mains courantes", "image": "famille-escaliers" },
+  { "cle": "portes", "nom": "Portes", "ligne": "Coulissantes, invisibles, toute hauteur", "image": "famille-portes" },
+  { "cle": "verrieres", "nom": "Verrières", "ligne": "Acier sur mesure, vitrage clair, fumé ou structuré", "image": "famille-verrieres" },
+  { "cle": "interieurs", "nom": "Intérieurs", "ligne": "Cuisines, salles de bain, bibliothèques, bureaux", "image": "famille-interieurs" },
+  { "cle": "exterieurs", "nom": "Extérieurs", "ligne": "Terrasses, car-ports, portails", "image": "famille-exterieurs" },
+  { "cle": "objets", "nom": "Objets", "ligne": "Tables, buffet, cave à vins, meuble TV", "image": "famille-objets" }
+]

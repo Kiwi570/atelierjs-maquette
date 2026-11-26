@@ -1,0 +1,11 @@
+{
+  "@context": "https://schema.org",
+  "@type": "HomeAndConstructionBusiness",
+  "name": "Atelier JS",
+  "url": "https://atelierjs-maquette.vercel.app/",
+  "telephone": "+3261255289",
+  "email": "info@atelierjs.be",
+  "address": { "@type": "PostalAddress", "streetAddress": "Rue de la Teinture 47", "postalCode": "6870", "addressLocality": "Saint-Hubert", "addressCountry": "BE" },
+  "description": "Atelier de menuiserie et de ferronnerie à Saint-Hubert : escaliers, portes, verrières, aménagements intérieurs et extérieurs sur mesure, en bois, acier et pierre.",
+  "employee": [{ "@type": "Person", "name": "Julien Schautteet" }, { "@type": "Person", "name": "Sébastien Poncelet" }]
+}

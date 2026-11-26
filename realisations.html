@@ -1,0 +1,691 @@
+<!doctype html>
+<html lang="fr" data-v="1" data-curseur>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Réalisations : Atelier JS</title>
+<meta name="description" content="36 réalisations d&#39;Atelier JS, d&#39;Ardenne au Grand-Duché : escaliers, portes, verrières, intérieurs, extérieurs et objets.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="canonical" href="https://atelierjs-maquette.vercel.app/realisations">
+<style>:root{--fond:#F2F0EB;--texte:#17181A;--voile-fond:#17181A;--ouverture-fond:#17181A;--menu-fond:#F2F0EB}:root { --entete-h: 72px; --barres-h: 0px; } html { background: var(--fond); color: var(--texte); scrollbar-gutter: stable; } body { margin: 0; background: var(--fond); } html.js:not(.secours):not([data-arrivee="retour"]) [data-anime] { opacity: 0; } html.js:not(.secours):not([data-arrivee="retour"]) [data-anime].vu { opacity: 1; } [data-voile] { position: fixed; inset: 0; z-index: 900; background: var(--voile-fond); transform: translateY(100%); visibility: hidden; pointer-events: none; } html[data-arrivee="voile"]:not(.voile-leve):not(.secours) [data-voile] { transform: none; visibility: visible; } html.secours [data-voile] { visibility: hidden !important; } .ouverture-panneau { position: fixed; inset: 0; z-index: 850; display: none; place-content: center; justify-items: center; background: var(--ouverture-fond, var(--voile-fond)); color: var(--fond); text-align: center; } html.js[data-arrivee="intro"]:not(.secours):not(.intro-finie) .ouverture-panneau { display: grid; } html.defilement-bloque, html.defilement-bloque body, html.js[data-arrivee="intro"]:not(.secours):not(.intro-finie), html.js[data-arrivee="intro"]:not(.secours):not(.intro-finie) body, html[data-arrivee="voile"]:not(.voile-leve):not(.secours), html[data-arrivee="voile"]:not(.voile-leve):not(.secours) body { overflow: hidden; } html.js[data-arrivee="intro"]:not(.secours):not(.intro-finie) { background-color: var(--ouverture-fond, var(--voile-fond)); } html[data-arrivee="voile"]:not(.voile-leve):not(.secours) { background-color: var(--voile-fond); }</style>
+<script>(function () {
+var d = document.documentElement, ss = null, ls = null;
+try { ss = window.sessionStorage; ls = window.localStorage; } catch (e) {}
+d.classList.add('js');
+var nav = performance.getEntriesByType ? performance.getEntriesByType('navigation')[0] : null;
+var type = nav ? nav.type : 'navigate';
+var depart = null;
+try { depart = JSON.parse(ss.getItem('socle:depart') || 'null'); ss.removeItem('socle:depart'); } catch (e) {}
+if (depart && !(Date.now() - depart.t < 15000)) depart = null;
+var mode = type === 'back_forward' ? 'retour' : type === 'reload' ? 'intro' : depart ? 'voile' : 'intro';
+d.setAttribute('data-arrivee', mode);
+if (mode === 'voile' && depart.couleur) d.style.setProperty('--voile-fond', depart.couleur);
+if (type === 'reload' && 'scrollRestoration' in history) {
+history.scrollRestoration = 'manual';
+}
+try {
+var choisie = ls && ls.getItem('socle:langue');
+var langue = (d.lang || '').slice(0, 2);
+if (choisie && choisie !== langue && type === 'navigate' && !depart) {
+var alt = document.querySelector('link[rel="alternate"][hreflang="' + choisie + '"]');
+if (alt) location.replace(new URL(alt.href).pathname + location.search + location.hash);
+}
+} catch (e) {}
+setTimeout(function () { if (!d.classList.contains('demarre')) d.classList.add('secours'); }, 2000);
+})();</script>
+<link rel="preload" href="/assets/polices/archivo-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/socle.css?v=1">
+<link rel="stylesheet" href="/assets/css/site.css?v=1">
+<link rel="modulepreload" href="/assets/js/site.js?v=1">
+<link rel="modulepreload" href="/assets/js/socle/index.js?v=1">
+<script src="/assets/vendor/gsap.min.js" defer></script>
+<script src="/assets/vendor/ScrollTrigger.min.js" defer></script>
+<script src="/assets/vendor/SplitText.min.js" defer></script>
+<script type="module" src="/assets/js/site.js?v=1"></script>
+<meta name="theme-color" content="#F2F0EB">
+<link rel="icon" href="/assets/images/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Atelier JS">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Réalisations : Atelier JS">
+<meta property="og:description" content="36 réalisations d&#39;Atelier JS, d&#39;Ardenne au Grand-Duché : escaliers, portes, verrières, intérieurs, extérieurs et objets.">
+<meta property="og:url" content="https://atelierjs-maquette.vercel.app/realisations">
+<meta property="og:image" content="https://atelierjs-maquette.vercel.app/assets/partage/realisations-fr.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Réalisations d&#39;Atelier JS : verrière en acier brut dans un mur de pierre">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"HomeAndConstructionBusiness","name":"Atelier JS","url":"https://atelierjs-maquette.vercel.app/","telephone":"+3261255289","email":"info@atelierjs.be","address":{"@type":"PostalAddress","streetAddress":"Rue de la Teinture 47","postalCode":"6870","addressLocality":"Saint-Hubert","addressCountry":"BE"},"description":"Atelier de menuiserie et de ferronnerie à Saint-Hubert : escaliers, portes, verrières, aménagements intérieurs et extérieurs sur mesure, en bois, acier et pierre.","employee":[{"@type":"Person","name":"Julien Schautteet"},{"@type":"Person","name":"Sébastien Poncelet"}]}</script>
+</head>
+<body id="haut">
+<div data-voile data-forme="rideau" aria-hidden="true"><div class="voile-contenu"><img src="/assets/images/logo-blanc-240.png" alt="" width="132" height="25"><span class="voile-trait"></span><span data-voile-libelle>Réalisations</span></div></div>
+<div class="ouverture-panneau" data-ouverture aria-hidden="true">
+  <svg class="intro-trait" data-ouverture-objet data-effet="trait" viewBox="-4 -4 420 140" width="420" height="140" fill="none" stroke-linecap="round" stroke-linejoin="round"><path class="intro-lettre" transform="translate(0 0)" d="M0 80 L18 0 L36 80 M7 52 L29 52"/><path class="intro-lettre" transform="translate(52 0)" d="M0 0 L36 0 M18 0 L18 80"/><path class="intro-lettre" transform="translate(104 0)" d="M30 0 L0 0 L0 80 L30 80 M0 40 L24 40"/><path class="intro-lettre" transform="translate(150 0)" d="M0 0 L0 80 L28 80"/><path class="intro-lettre" transform="translate(194 0)" d="M0 0 L0 80"/><path class="intro-lettre" transform="translate(210 0)" d="M30 0 L0 0 L0 80 L30 80 M0 40 L24 40"/><path class="intro-lettre" transform="translate(256 0)" d="M0 80 L0 0 L18 0 C34 0 34 40 18 40 L0 40 M16 40 L32 80"/><path class="intro-lettre" transform="translate(336 0)" d="M26 0 L26 58 C26 84 0 84 0 62"/><path class="intro-lettre" transform="translate(380 0)" d="M31 12 C28 3 22 0 16 0 C6 0 1 6 1 19 C1 42 31 36 31 60 C31 74 24 80 16 80 C8 80 2 76 0 66"/><path class="intro-marches" d="M0 132 H60 V124 H120 V116 H180 V108 H240 V100 H300 V92 H412"/></svg>
+  <p class="ouverture-ligne">Bois · acier · pierre</p>
+</div>
+<a class="evitement" href="#contenu">Aller au contenu</a>
+<header data-entete>
+  <div class="entete-rangee">
+    <a class="entete-logo" href="/" data-libelle="Accueil" aria-label="Atelier JS, accueil">
+      <img src="/assets/images/logo-sombre-240.png" srcset="/assets/images/logo-sombre-240.png 240w, /assets/images/logo-sombre-480.png 480w" sizes="122px" alt="" width="122" height="23">
+    </a>
+    <nav data-nav aria-label="Navigation principale">
+      <ul><li><a href="/realisations" data-libelle="Réalisations" aria-current="page">Réalisations</a></li><li><a href="/savoir-faire" data-libelle="Savoir-faire">Savoir-faire</a></li><li><a href="/atelier" data-libelle="L&#39;atelier">L&#39;atelier</a></li><li><a href="/contact" data-libelle="Contact">Contact</a></li></ul>
+    </nav>
+    <div class="entete-actions">
+      <a class="bouton" href="/contact#demande" data-libelle="Contact">Parler de votre projet</a>
+      <button type="button" data-menu-bouton aria-controls="menu" aria-expanded="false" data-libelle-ouvrir="Menu" data-libelle-fermer="Fermer"><span data-libelle-bouton>Menu</span></button>
+      <a class="menu-sansjs" href="#menu" data-menu-lien>Menu</a>
+    </div>
+  </div>
+</header>
+<script>/* Avant le premier affichage : rangées de la navigation (même règle que ajusterNav dans assets/js/socle/entete.js)
+   et hauteur réelle de l'en-tête, pour que rien ne saute quand le JavaScript du site prend la main. */
+(function () {
+  var h = document.documentElement, u = document.querySelector('[data-nav] ul'), e = document.querySelector('[data-entete]');
+  if (u) {
+    var deborde = function () { return u.scrollWidth > u.clientWidth + 1; }, c = deborde();
+    if (c && window.matchMedia('(min-width: 900px)').matches) {
+      h.classList.add('nav-deux-rangees'); c = deborde();
+      if (c) { h.classList.add('nav-deux-lignes'); var a = u.querySelector('a'); c = !a || u.getBoundingClientRect().height > a.getBoundingClientRect().height * 2.5; }
+      if (c) h.classList.remove('nav-deux-rangees', 'nav-deux-lignes');
+    }
+    if (c) h.classList.add('nav-compacte');
+  }
+  if (e) h.style.setProperty('--entete-h', Math.round(e.getBoundingClientRect().height) + 'px');
+})();</script>
+<span id="menu-ferme" aria-hidden="true"></span>
+<div id="menu" data-menu role="dialog" aria-modal="true" aria-label="Menu">
+  <p class="menu-sansjs-fermer"><a href="#menu-ferme">Fermer</a></p>
+  <ul><li style="--i:0"><a href="/" class="menu-lien" data-libelle="Accueil">Accueil</a></li><li style="--i:1"><a href="/realisations" class="menu-lien" data-libelle="Réalisations" aria-current="page">Réalisations</a></li><li style="--i:2"><a href="/savoir-faire" class="menu-lien" data-libelle="Savoir-faire">Savoir-faire</a></li><li style="--i:3"><a href="/atelier" class="menu-lien" data-libelle="L&#39;atelier">L&#39;atelier</a></li><li style="--i:4"><a href="/contact" class="menu-lien" data-libelle="Contact">Contact</a></li></ul>
+  <p class="menu-actions"><a class="bouton" href="/contact#demande" data-libelle="Contact">Parler de votre projet</a> <a class="bouton bouton--contour" href="tel:+3261255289">Appeler 061 255 289</a></p>
+  <p class="menu-adresse">Rue de la Teinture 47, 6870 Saint-Hubert</p>
+</div>
+<main id="contenu" tabindex="-1">
+<section class="po po--realisations ecran" id="debut">
+  <div class="conteneur po-tete">
+    <p class="surtitre po-anime">Réalisations</p>
+    <h1 class="po-titre po-titre--large" data-anime="gsap"><span class="ouv-l"><span class="po-ligne">36 réalisations,</span></span><span class="ouv-l"><span class="po-ligne accent">d&#39;Ardenne au Grand-Duché</span></span></h1>
+    <div class="po-cote po-anime">
+      <p class="masque-ecran-bas">Escaliers, portes, verrières, intérieurs, extérieurs et objets : chaque projet porte le nom du lieu où il a été posé.</p>
+      <p class="po-actions">
+        <a class="bouton" href="#liste" data-action-principale data-sans-transition>Filtrer par famille</a>
+        <span class="po-info" data-info-cle>Photos de chantier, tous projets réels</span>
+      </p>
+    </div>
+  </div>
+  <div class="rangee" data-iris-centre data-galerie>
+    <ul class="rangee-piste" data-fx="vitesse" data-fx-force="2" aria-label="Rangée de photos de réalisations">
+      <li class="rangee-carte"><a href="#escaliers-mirwart" data-sans-transition data-ouvrir="escaliers-mirwart" aria-label="Voir les photos de Mirwart">
+        <figure class="media rangee-media" style="--cadrage:50% 50%">
+  <picture>
+    <img src="/assets/images/projets/escaliers-mirwart-1-1200.webp" srcset="/assets/images/projets/escaliers-mirwart-1-480.webp 480w, /assets/images/projets/escaliers-mirwart-1-800.webp 800w, /assets/images/projets/escaliers-mirwart-1-1200.webp 1200w" sizes="(max-width: 760px) 62vw, 28vw" alt="" width="1200" height="900" loading="lazy" decoding="async">
+  </picture>
+</figure>
+        <span class="rangee-nom">Mirwart<span>Escaliers</span></span></a></li><li class="rangee-carte"><a href="#verrieres-vesqueville" data-sans-transition data-ouvrir="verrieres-vesqueville" aria-label="Voir les photos de Vesqueville">
+        <figure class="media rangee-media" style="--cadrage:50% 50%">
+  <picture>
+    <img src="/assets/images/projets/verrieres-vesqueville-1-1200.webp" srcset="/assets/images/projets/verrieres-vesqueville-1-480.webp 480w, /assets/images/projets/verrieres-vesqueville-1-800.webp 800w, /assets/images/projets/verrieres-vesqueville-1-1200.webp 1200w" sizes="(max-width: 760px) 62vw, 28vw" alt="" width="1200" height="900" loading="lazy" decoding="async">
+  </picture>
+</figure>
+        <span class="rangee-nom">Vesqueville<span>Verrières</span></span></a></li><li class="rangee-carte"><a href="#interieurs-nestor-martin" data-sans-transition data-ouvrir="interieurs-nestor-martin" aria-label="Voir les photos de Nestor Martin">
+        <figure class="media rangee-media" style="--cadrage:50% 50%">
+  <picture>
+    <img src="/assets/images/projets/interieurs-nestor-martin-1-1200.webp" srcset="/assets/images/projets/interieurs-nestor-martin-1-480.webp 480w, /assets/images/projets/interieurs-nestor-martin-1-800.webp 800w, /assets/images/projets/interieurs-nestor-martin-1-1200.webp 1200w" sizes="(max-width: 760px) 62vw, 28vw" alt="" width="1200" height="900" loading="lazy" decoding="async">
+  </picture>
+</figure>
+        <span class="rangee-nom">Nestor Martin<span>Intérieurs</span></span></a></li><li class="rangee-carte"><a href="#exterieurs-nassogne" data-sans-transition data-ouvrir="exterieurs-nassogne" aria-label="Voir les photos de Nassogne">
+        <figure class="media rangee-media" style="--cadrage:50% 50%">
+  <picture>
+    <img src="/assets/images/projets/exterieurs-nassogne-1-1200.webp" srcset="/assets/images/projets/exterieurs-nassogne-1-480.webp 480w, /assets/images/projets/exterieurs-nassogne-1-800.webp 800w, /assets/images/projets/exterieurs-nassogne-1-1200.webp 1200w" sizes="(max-width: 760px) 62vw, 28vw" alt="" width="1200" height="900" loading="lazy" decoding="async">
+  </picture>
+</figure>
+        <span class="rangee-nom">Nassogne<span>Extérieurs</span></span></a></li><li class="rangee-carte"><a href="#escaliers-viville" data-sans-transition data-ouvrir="escaliers-viville" aria-label="Voir les photos de Viville">
+        <figure class="media rangee-media" style="--cadrage:50% 50%">
+  <picture>
+    <img src="/assets/images/projets/escaliers-viville-1-1200.webp" srcset="/assets/images/projets/escaliers-viville-1-480.webp 480w, /assets/images/projets/escaliers-viville-1-800.webp 800w, /assets/images/projets/escaliers-viville-1-1200.webp 1200w" sizes="(max-width: 760px) 62vw, 28vw" alt="" width="1200" height="900" loading="lazy" decoding="async">
+  </picture>
+</figure>
+        <span class="rangee-nom">Viville<span>Escaliers</span></span></a></li><li class="rangee-carte"><a href="#interieurs-hives" data-sans-transition data-ouvrir="interieurs-hives" aria-label="Voir les photos de Hives">
+        <figure class="media rangee-media" style="--cadrage:50% 50%">
+  <picture>
+    <img src="/assets/images/projets/interieurs-hives-1-1200.webp" srcset="/assets/images/projets/interieurs-hives-1-480.webp 480w, /assets/images/projets/interieurs-hives-1-800.webp 800w, /assets/images/projets/interieurs-hives-1-1200.webp 1200w" sizes="(max-width: 760px) 62vw, 28vw" alt="" width="1200" height="900" loading="lazy" decoding="async">
+  </picture>
+</figure>
+        <span class="rangee-nom">Hives<span>Intérieurs</span></span></a></li><li class="rangee-carte"><a href="#portes-lorcy" data-sans-transition data-ouvrir="portes-lorcy" aria-label="Voir les photos de Lorcy">
+        <figure class="media rangee-media" style="--cadrage:50% 50%">
+  <picture>
+    <img src="/assets/images/projets/portes-lorcy-1-1200.webp" srcset="/assets/images/projets/portes-lorcy-1-480.webp 480w, /assets/images/projets/portes-lorcy-1-800.webp 800w, /assets/images/projets/portes-lorcy-1-1200.webp 1200w" sizes="(max-width: 760px) 62vw, 28vw" alt="" width="1200" height="900" loading="lazy" decoding="async">
+  </picture>
+</figure>
+        <span class="rangee-nom">Lorcy<span>Portes</span></span></a></li><li class="rangee-carte"><a href="#verrieres-paliseul" data-sans-transition data-ouvrir="verrieres-paliseul" aria-label="Voir les photos de Paliseul">
+        <figure class="media rangee-media" style="--cadrage:50% 50%">
+  <picture>
+    <img src="/assets/images/projets/verrieres-paliseul-1-1200.webp" srcset="/assets/images/projets/verrieres-paliseul-1-480.webp 480w, /assets/images/projets/verrieres-paliseul-1-800.webp 800w, /assets/images/projets/verrieres-paliseul-1-1200.webp 1200w" sizes="(max-width: 760px) 62vw, 28vw" alt="" width="1200" height="900" loading="lazy" decoding="async">
+  </picture>
+</figure>
+        <span class="rangee-nom">Paliseul<span>Verrières</span></span></a></li><li class="rangee-carte"><a href="#objets-cave-a-vins" data-sans-transition data-ouvrir="objets-cave-a-vins" aria-label="Voir les photos de Cave à vins">
+        <figure class="media rangee-media" style="--cadrage:50% 50%">
+  <picture>
+    <img src="/assets/images/projets/objets-cave-a-vins-1-1200.webp" srcset="/assets/images/projets/objets-cave-a-vins-1-480.webp 480w, /assets/images/projets/objets-cave-a-vins-1-800.webp 800w, /assets/images/projets/objets-cave-a-vins-1-1200.webp 1200w" sizes="(max-width: 760px) 62vw, 28vw" alt="" width="1200" height="900" loading="lazy" decoding="async">
+  </picture>
+</figure>
+        <span class="rangee-nom">Cave à vins<span>Objets</span></span></a></li><li class="rangee-carte"><a href="#escaliers-strassen" data-sans-transition data-ouvrir="escaliers-strassen" aria-label="Voir les photos de Strassen">
+        <figure class="media rangee-media" style="--cadrage:50% 50%">
+  <picture>
+    <img src="/assets/images/projets/escaliers-strassen-1-1200.webp" srcset="/assets/images/projets/escaliers-strassen-1-480.webp 480w, /assets/images/projets/escaliers-strassen-1-800.webp 800w, /assets/images/projets/escaliers-strassen-1-1200.webp 1200w" sizes="(max-width: 760px) 62vw, 28vw" alt="" width="1200" height="900" loading="lazy" decoding="async">
+  </picture>
+</figure>
+        <span class="rangee-nom">Strassen<span>Escaliers</span></span></a></li>
+    </ul>
+  </div>
+</section>
+<section class="liste conteneur" id="liste">
+  <div class="filtres" role="group" aria-label="Filtrer par famille" data-anime>
+    <button type="button" class="filtre" data-filtre="" aria-pressed="true">Tout <span>36</span></button>
+    <button type="button" class="filtre" data-filtre="escaliers" aria-pressed="false">Escaliers <span>10</span></button><button type="button" class="filtre" data-filtre="portes" aria-pressed="false">Portes <span>4</span></button><button type="button" class="filtre" data-filtre="verrieres" aria-pressed="false">Verrières <span>6</span></button><button type="button" class="filtre" data-filtre="interieurs" aria-pressed="false">Intérieurs <span>8</span></button><button type="button" class="filtre" data-filtre="exterieurs" aria-pressed="false">Extérieurs <span>4</span></button><button type="button" class="filtre" data-filtre="objets" aria-pressed="false">Objets <span>4</span></button>
+  </div>
+  <p class="liste-compte" aria-live="polite" data-compte data-modele="{n} réalisations" data-modele-un="1 réalisation">36 réalisations</p>
+  <ul class="grille-projets" data-grille-projets>
+    <li class="projet" id="escaliers-vesqueville" data-famille="escaliers">
+      <button type="button" class="projet-bouton" data-ouvrir="escaliers-vesqueville" aria-label="Voir les photos de Vesqueville">
+        <figure class="media projet-media" data-anime="rideau" style="--delai:0s" style="--cadrage:50% 50%">
+  <picture>
+    <img src="/assets/images/projets/escaliers-vesqueville-1-1200.webp" srcset="/assets/images/projets/escaliers-vesqueville-1-480.webp 480w, /assets/images/projets/escaliers-vesqueville-1-800.webp 800w, /assets/images/projets/escaliers-vesqueville-1-1200.webp 1200w" sizes="(max-width: 560px) 100vw, (max-width: 1000px) 50vw, 33vw" alt="Vesqueville, Vesqueville (Saint-Hubert) : escalier en chêne massif/acier thermolaqué noir mat. Limon excentré, palier de départ en chêne, mezzanine en tôle perforée, garde-corps" width="1200" height="900" loading="lazy" decoding="async">
+  </picture>
+</figure>
+        <span class="projet-photos">5 photos</span>
+      </button>
+      <p class="projet-famille">Escaliers · Vesqueville (Saint-Hubert)</p>
+      <h2 class="projet-titre">Vesqueville</h2>
+      <p class="projet-legende">Chêne massif et acier thermolaqué noir mat : limon excentré, palier de départ en chêne et mezzanine en tôle perforée, dans une ancienne ferme ardennaise.</p>
+    </li><li class="projet" id="escaliers-mirwart" data-famille="escaliers">
+      <button type="button" class="projet-bouton" data-ouvrir="escaliers-mirwart" aria-label="Voir les photos de Mirwart">
+        <figure class="media projet-media" data-anime="rideau" style="--delai:0.1s" style="--cadrage:50% 50%">
+  <picture>
+    <img src="/assets/images/projets/escaliers-mirwart-1-1200.webp" srcset="/assets/images/projets/escaliers-mirwart-1-480.webp 480w, /assets/images/projets/escaliers-mirwart-1-800.webp 800w, /assets/images/projets/escaliers-mirwart-1-1200.webp 1200w" sizes="(max-width: 560px) 100vw, (max-width: 1000px) 50vw, 33vw" alt="Mirwart, Mirwart (Saint-Hubert) : escalier au design épuré réalisé à base de poutres en chêne massif récupérée sur le chantier" width="1200" height="900" loading="lazy" decoding="async">
+  </picture>
+</figure>
+        <span class="projet-photos">5 photos</span>
+      </button>
+      <p class="projet-famille">Escaliers · Mirwart (Saint-Hubert)</p>
+      <h2 class="projet-titre">Mirwart</h2>
+      <p class="projet-legende">Un escalier épuré, réalisé avec de vieilles poutres en chêne récupérées sur le chantier.</p>
+    </li><li class="projet" id="escaliers-lamoline" data-famille="escaliers">
+      <button type="button" class="projet-bouton" data-ouvrir="escaliers-lamoline" aria-label="Voir les photos de Lamoline">
+        <figure class="media projet-media" data-anime="rideau" style="--delai:0.2s" style="--cadrage:50% 50%">
+  <picture>
+    <img src="/assets/images/projets/escaliers-lamoline-1-1200.webp" srcset="/assets/images/projets/escaliers-lamoline-1-480.webp 480w, /assets/images/projets/escaliers-lamoline-1-800.webp 800w, /assets/images/projets/escaliers-lamoline-1-1200.webp 1200w" sizes="(max-width: 560px) 100vw, (max-width: 1000px) 50vw, 33vw" alt="Lamoline : réalisation Atelier JS" width="1200" height="900" loading="lazy" decoding="async">
+  </picture>
+</figure>
+        <span class="projet-photos">5 photos</span>
+      </button>
+      <p class="projet-famille">Escaliers</p>
+      <h2 class="projet-titre">Lamoline</h2>
+      <p class="projet-legende">Marches en chêne et garde-corps en acier noir à lignes croisées.</p>
+    </li><li class="projet" id="escaliers-viville" data-famille="escaliers">
+      <button type="button" class="projet-bouton" data-ouvrir="escaliers-viville" aria-label="Voir les photos de Viville">
+        <figure class="media projet-media" data-anime="rideau" style="--delai:0s" style="--cadrage:50% 50%">
+  <picture>
+    <img src="/assets/images/projets/escaliers-viville-1-1200.webp" srcset="/assets/images/projets/escaliers-viville-1-480.webp 480w, /assets/images/projets/escaliers-viville-1-800.webp 800w, /assets/images/projets/escaliers-viville-1-1200.webp 1200w" sizes="(max-width: 560px) 100vw, (max-width: 1000px) 50vw, 33vw" alt="Viville, Viville (Arlon) : réalisation Atelier JS" width="1200" height="900" loading="lazy" decoding="async">
+  </picture>
+</figure>
+        <span class="projet-photos">5 photos</span>
+      </button>
+      <p class="projet-famille">Escaliers · Viville (Arlon)</p>
+      <h2 class="projet-titre">Viville</h2>
+      <p class="projet-legende">Une maison au design épuré, un plafond en béton brut, des murs dissymétriques, et un escalier en tôle perforée et chêne.</p>
+    </li><li class="projet" id="escaliers-strassen" data-famille="escaliers">
+      <button type="button" class="projet-bouton" data-ouvrir="escaliers-strassen" aria-label="Voir les photos de Strassen">
+        <figure class="media projet-media" data-anime="rideau" style="--delai:0.1s" style="--cadrage:50% 50%">
+  <picture>
+    <img src="/assets/images/projets/escaliers-strassen-1-1200.webp" srcset="/assets/images/projets/escaliers-strassen-1-480.webp 480w, /assets/images/projets/escaliers-strassen-1-800.webp 800w, /assets/images/projets/escaliers-strassen-1-1200.webp 1200w" sizes="(max-width: 560px) 100vw, (max-width: 1000px) 50vw, 33vw" alt="Strassen, Strassen (Luxembourg) : design minimaliste et épuré pour cet escalier en tôle pliée thermolaqué blanc" width="1200" height="900" loading="lazy" decoding="async">
+  </picture>
+</figure>
+        <span class="projet-photos">4 photos</span>
+      </button>
+      <p class="projet-famille">Escaliers · Strassen (Luxembourg)</p>
+      <h2 class="projet-titre">Strassen</h2>
+      <p class="projet-legende">Escalier « suspendu » en tôle d&#39;acier pliée, thermolaquée blanc : un dessin minimaliste et épuré.</p>
+    </li><li class="projet" id="escaliers-howald" data-famille="escaliers">
+      <button type="button" class="projet-bouton" data-ouvrir="escaliers-howald" aria-label="Voir les photos de Howald">
+        <figure class="media projet-media" data-anime="rideau" style="--delai:0.2s" style="--cadrage:50% 50%">
+  <picture>
+    <img src="/assets/images/projets/escaliers-howald-1-1200.webp" srcset="/assets/images/projets/escaliers-howald-1-480.webp 480w, /assets/images/projets/escaliers-howald-1-800.webp 800w, /assets/images/projets/escaliers-howald-1-1200.webp 1200w" sizes="(max-width: 560px) 100vw, (max-width: 1000px) 50vw, 33vw" alt="Howald, Howald (Luxembourg) : quand on recouvre un escalier en béton avec de la céramique et du métal et qu&#39;on y ajoute un garde corps en tôle brut, ça donne ça! D&#39;autres" width="1200" height="900" loading="lazy" decoding="async">
+  </picture>
+</figure>
+        <span class="projet-photos">3 photos</span>
+      </button>
+      <p class="projet-famille">Escaliers · Howald (Luxembourg)</p>
+      <h2 class="projet-titre">Howald</h2>
+      <p class="projet-legende">Un escalier en béton habillé de céramique et de métal, avec un garde-corps en tôle brute.</p>
+    </li><li class="projet" id="escaliers-esch-sur-alzette" data-famille="escaliers">
+      <button type="button" class="projet-bouton" data-ouvrir="escaliers-esch-sur-alzette" aria-label="Voir les photos de Esch-sur-Alzette">
+        <figure class="media projet-media" data-anime="rideau" style="--delai:0s" style="--cadrage:50% 50%">
+  <picture>
+    <img src="/assets/images/projets/escaliers-esch-sur-alzette-1-1200.webp" srcset="/assets/images/projets/escaliers-esch-sur-alzette-1-480.webp 480w, /assets/images/projets/escaliers-esch-sur-alzette-1-800.webp 800w, /assets/images/projets/escaliers-esch-sur-alzette-1-1200.webp 1200w" sizes="(max-width: 560px) 100vw, (max-width: 1000px) 50vw, 33vw" alt="Esch-sur-Alzette, Esch-sur-Alzette (Luxembourg) : escalier balancé semi-suspendu en acier brut et ciré. Légèreté, finesse et simplicité!" width="1200" height="900" loading="lazy" decoding="async">
+  </picture>
+</figure>
+        <span class="projet-photos">5 photos</span>
+      </button>
+      <p class="projet-famille">Escaliers · Esch-sur-Alzette (Luxembourg)</p>
+      <h2 class="projet-titre">Esch-sur-Alzette</h2>
+      <p class="projet-legende">Escalier balancé semi-suspendu en acier brut ciré, pour un immeuble à appartements du centre d&#39;Esch-sur-Alzette.</p>
+    </li><li class="projet" id="escaliers-thimister" data-famille="escaliers">
+      <button type="button" class="projet-bouton" data-ouvrir="escaliers-thimister" aria-label="Voir les photos de Thimister">
+        <figure class="media projet-media" data-anime="rideau" style="--delai:0.1s" style="--cadrage:50% 50%">
+  <picture>
+    <img src="/assets/images/projets/escaliers-thimister-1-1200.webp" srcset="/assets/images/projets/escaliers-thimister-1-480.webp 480w, /assets/images/projets/escaliers-thimister-1-800.webp 800w, /assets/images/projets/escaliers-thimister-1-1200.webp 1200w" sizes="(max-width: 560px) 100vw, (max-width: 1000px) 50vw, 33vw" alt="Thimister : escalier en tôle pliée et garde corps en acier thermolaqué blanc mat. Départ d&#39;escalier en chêne massif avec rangements intégrés" width="1200" height="900" loading="lazy" decoding="async">
+  </picture>
+</figure>
+        <span class="projet-photos">5 photos</span>
+      </button>
+      <p class="projet-famille">Escaliers</p>
+      <h2 class="projet-titre">Thimister</h2>
+      <p class="projet-legende">En deux parties : un départ en chêne massif avec rangements intégrés, puis la tôle pliée et le garde-corps en acier thermolaqué blanc mat.</p>
+    </li><li class="projet" id="escaliers-habergy" data-famille="escaliers">
+      <button type="button" class="projet-bouton" data-ouvrir="escaliers-habergy" aria-label="Voir les photos de Habergy">
+        <figure class="media projet-media" data-anime="rideau" style="--delai:0.2s" style="--cadrage:50% 50%">
+  <picture>
+    <img src="/assets/images/projets/escaliers-habergy-1-1200.webp" srcset="/assets/images/projets/escaliers-habergy-1-480.webp 480w, /assets/images/projets/escaliers-habergy-1-800.webp 800w, /assets/images/projets/escaliers-habergy-1-1200.webp 1200w" sizes="(max-width: 560px) 100vw, (max-width: 1000px) 50vw, 33vw" alt="Habergy, Habergy (Messancy) : escalier suspendu en structure métallique brut, remplissage des marches en chêne massif" width="1200" height="900" loading="lazy" decoding="async">
+  </picture>
+</figure>
+        <span class="projet-photos">5 photos</span>
+      </button>
+      <p class="projet-famille">Escaliers · Habergy (Messancy)</p>
+      <h2 class="projet-titre">Habergy</h2>
+      <p class="projet-legende">Escalier suspendu sur structure métallique brute, marches en chêne massif, pour une habitation et un bureau d&#39;architecture.</p>
+    </li><li class="projet" id="escaliers-awenne" data-famille="escaliers">
+      <button type="button" class="projet-bouton" data-ouvrir="escaliers-awenne" aria-label="Voir les photos de Awenne">
+        <figure class="media projet-media" data-anime="rideau" style="--delai:0s" style="--cadrage:50% 50%">
+  <picture>
+    <img src="/assets/images/projets/escaliers-awenne-1-1200.webp" srcset="/assets/images/projets/escaliers-awenne-1-480.webp 480w, /assets/images/projets/escaliers-awenne-1-800.webp 800w, /assets/images/projets/escaliers-awenne-1-1200.webp 1200w" sizes="(max-width: 560px) 100vw, (max-width: 1000px) 50vw, 33vw" alt="Awenne, Awenne (Saint-Hubert) : réalisation Atelier JS" width="1200" height="900" loading="lazy" decoding="async">
+  </picture>
+</figure>
+        <span class="projet-photos">5 photos</span>
+      </button>
+      <p class="projet-famille">Escaliers · Awenne (Saint-Hubert)</p>
+      <h2 class="projet-titre">Awenne</h2>
+      <p class="projet-legende">Escalier en acier noir dans une rénovation aux poutres apparentes.</p>
+    </li><li class="projet" id="portes-lorcy" data-famille="portes">
+      <button type="button" class="projet-bouton" data-ouvrir="portes-lorcy" aria-label="Voir les photos de Lorcy">
+        <figure class="media projet-media" data-anime="rideau" style="--delai:0.1s" style="--cadrage:50% 50%">
+  <picture>
+    <img src="/assets/images/projets/portes-lorcy-1-1200.webp" srcset="/assets/images/projets/portes-lorcy-1-480.webp 480w, /assets/images/projets/portes-lorcy-1-800.webp 800w, /assets/images/projets/portes-lorcy-1-1200.webp 1200w" sizes="(max-width: 560px) 100vw, (max-width: 1000px) 50vw, 33vw" alt="Lorcy, Saint-Hubert : porte coulissante en acier brut ciré et en chêne massif brut de sciage" width="1200" height="900" loading="lazy" decoding="async">
+  </picture>
+</figure>
+        <span class="projet-photos">4 photos</span>
+      </button>
+      <p class="projet-famille">Portes · Saint-Hubert</p>
+      <h2 class="projet-titre">Lorcy</h2>
+      <p class="projet-legende">Porte coulissante de grandes dimensions en acier brut ciré et chêne massif brut de sciage.</p>
+    </li><li class="projet" id="portes-hives" data-famille="portes">
+      <button type="button" class="projet-bouton" data-ouvrir="portes-hives" aria-label="Voir les photos de Hives">
+        <figure class="media projet-media" data-anime="rideau" style="--delai:0.2s" style="--cadrage:50% 50%">
+  <picture>
+    <img src="/assets/images/projets/portes-hives-1-1200.webp" srcset="/assets/images/projets/portes-hives-1-480.webp 480w, /assets/images/projets/portes-hives-1-800.webp 800w, /assets/images/projets/portes-hives-1-1200.webp 1200w" sizes="(max-width: 560px) 100vw, (max-width: 1000px) 50vw, 33vw" alt="Hives, Hives (La Roche-en-Ardenne) : porte invisible Arlu Hives La Roche-en-Ardenne L&#39;Ardenne Autrement chambres d&#39;Hôtes" width="1200" height="900" loading="lazy" decoding="async">
+  </picture>
+</figure>
+        <span class="projet-photos">4 photos</span>
+      </button>
+      <p class="projet-famille">Portes · Hives (La Roche-en-Ardenne)</p>
+      <h2 class="projet-titre">Hives</h2>
+      <p class="projet-legende">Portes invisibles Arlu, dont une revêtue de chêne massif, pour les chambres d&#39;hôtes L&#39;Ardenne Autrement.</p>
+    </li><li class="projet" id="portes-howald" data-famille="portes">
+      <button type="button" class="projet-bouton" data-ouvrir="portes-howald" aria-label="Voir les photos de Howald">
+        <figure class="media projet-media" data-anime="rideau" style="--delai:0s" style="--cadrage:50% 50%">
+  <picture>
+    <img src="/assets/images/projets/portes-howald-1-1200.webp" srcset="/assets/images/projets/portes-howald-1-480.webp 480w, /assets/images/projets/portes-howald-1-800.webp 800w, /assets/images/projets/portes-howald-1-1200.webp 1200w" sizes="(max-width: 560px) 100vw, (max-width: 1000px) 50vw, 33vw" alt="Howald, Howald (Luxembourg) : portes Arlu toute hauteur Invisidoor design atelier js Mobilier sur mesure portes intérieures" width="1200" height="900" loading="lazy" decoding="async">
+  </picture>
+</figure>
+        <span class="projet-photos">2 photos</span>
+      </button>
+      <p class="projet-famille">Portes · Howald (Luxembourg)</p>
+      <h2 class="projet-titre">Howald</h2>
+      <p class="projet-legende">Portes Arlu Invisidoor toute hauteur, feuilles de porte stratifiées.</p>
+    </li><li class="projet" id="portes-luxembourg" data-famille="portes">
+      <button type="button" class="projet-bouton" data-ouvrir="portes-luxembourg" aria-label="Voir les photos de Luxembourg">
+        <figure class="media projet-media" data-anime="rideau" style="--delai:0.1s" style="--cadrage:50% 50%">
+  <picture>
+    <img src="/assets/images/projets/portes-luxembourg-1-1200.webp" srcset="/assets/images/projets/portes-luxembourg-1-480.webp 480w, /assets/images/projets/portes-luxembourg-1-800.webp 800w, /assets/images/projets/portes-luxembourg-1-1200.webp 1200w" sizes="(max-width: 560px) 100vw, (max-width: 1000px) 50vw, 33vw" alt="Luxembourg : porte coulissante mécanismes invisibles Anohid porte intérieure Mobilier design sur mesure Atelier JS" width="1200" height="900" loading="lazy" decoding="async">
+  </picture>
+</figure>
+        <span class="projet-photos">2 photos</span>
+      </button>
+      <p class="projet-famille">Portes</p>
+      <h2 class="projet-titre">Luxembourg</h2>
+      <p class="projet-legende">Porte coulissante à mécanisme invisible, poignée sur mesure en acier thermolaqué, façade stratifiée.</p>
+    </li><li class="projet" id="verrieres-vesqueville" data-famille="verrieres">
+      <button type="button" class="projet-bouton" data-ouvrir="verrieres-vesqueville" aria-label="Voir les photos de Vesqueville">
+        <figure class="media projet-media" data-anime="rideau" style="--delai:0.2s" style="--cadrage:50% 50%">
+  <picture>
+    <img src="/assets/images/projets/verrieres-vesqueville-1-1200.webp" srcset="/assets/images/projets/verrieres-vesqueville-1-480.webp 480w, /assets/images/projets/verrieres-vesqueville-1-800.webp 800w, /assets/images/projets/verrieres-vesqueville-1-1200.webp 1200w" sizes="(max-width: 560px) 100vw, (max-width: 1000px) 50vw, 33vw" alt="Vesqueville, Vesqueville (Saint-Hubert) : verrière en acier brut" width="1200" height="900" loading="lazy" decoding="async">
+  </picture>
+</figure>
+        <span class="projet-photos">5 photos</span>
+      </button>
+      <p class="projet-famille">Verrières · Vesqueville (Saint-Hubert)</p>
+      <h2 class="projet-titre">Vesqueville</h2>
+      <p class="projet-legende">Verrière et porte à pivot en acier brut, dans un mur de pierre.</p>
+    </li><li class="projet" id="verrieres-hives" data-famille="verrieres">
+      <button type="button" class="projet-bouton" data-ouvrir="verrieres-hives" aria-label="Voir les photos de Hives">
+        <figure class="media projet-media" data-anime="rideau" style="--delai:0s" style="--cadrage:50% 50%">
+  <picture>
+    <img src="/assets/images/projets/verrieres-hives-1-1200.webp" srcset="/assets/images/projets/verrieres-hives-1-480.webp 480w, /assets/images/projets/verrieres-hives-1-800.webp 800w, /assets/images/projets/verrieres-hives-1-1200.webp 1200w" sizes="(max-width: 560px) 100vw, (max-width: 1000px) 50vw, 33vw" alt="Hives, Hives (La Roche-en-Ardenne) : verrière design acier verre Atelier JS L&#39;ardenne autrement gîte chambres d&#39;hôtes tables d&#39;hôtes" width="1200" height="900" loading="lazy" decoding="async">
+  </picture>
+</figure>
+        <span class="projet-photos">5 photos</span>
+      </button>
+      <p class="projet-famille">Verrières · Hives (La Roche-en-Ardenne)</p>
+      <h2 class="projet-titre">Hives</h2>
+      <p class="projet-legende">Verrière en acier et verre entre la cuisine et la table d&#39;hôtes de L&#39;Ardenne Autrement.</p>
+    </li><li class="projet" id="verrieres-redoute" data-famille="verrieres">
+      <button type="button" class="projet-bouton" data-ouvrir="verrieres-redoute" aria-label="Voir les photos de Redouté">
+        <figure class="media projet-media" data-anime="rideau" style="--delai:0.1s" style="--cadrage:50% 50%">
+  <picture>
+    <img src="/assets/images/projets/verrieres-redoute-1-1200.webp" srcset="/assets/images/projets/verrieres-redoute-1-480.webp 480w, /assets/images/projets/verrieres-redoute-1-800.webp 800w, /assets/images/projets/verrieres-redoute-1-1200.webp 1200w" sizes="(max-width: 560px) 100vw, (max-width: 1000px) 50vw, 33vw" alt="Redouté, Saint-Hubert : réalisation Atelier JS" width="1200" height="900" loading="lazy" decoding="async">
+  </picture>
+</figure>
+        <span class="projet-photos">5 photos</span>
+      </button>
+      <p class="projet-famille">Verrières · Saint-Hubert</p>
+      <h2 class="projet-titre">Redouté</h2>
+      <p class="projet-legende">Rénovation en plein cœur de Saint-Hubert : verrières, escalier et cuisine. Photos : mathieup.com.</p>
+    </li><li class="projet" id="verrieres-paliseul" data-famille="verrieres">
+      <button type="button" class="projet-bouton" data-ouvrir="verrieres-paliseul" aria-label="Voir les photos de Paliseul">
+        <figure class="media projet-media" data-anime="rideau" style="--delai:0.2s" style="--cadrage:50% 50%">
+  <picture>
+    <img src="/assets/images/projets/verrieres-paliseul-1-1200.webp" srcset="/assets/images/projets/verrieres-paliseul-1-480.webp 480w, /assets/images/projets/verrieres-paliseul-1-800.webp 800w, /assets/images/projets/verrieres-paliseul-1-1200.webp 1200w" sizes="(max-width: 560px) 100vw, (max-width: 1000px) 50vw, 33vw" alt="Paliseul : mobilier de commerce Verrières en acier thermolaqué Vitrage sturcturé mobilier sur mesure design atelier js" width="1200" height="900" loading="lazy" decoding="async">
+  </picture>
+</figure>
+        <span class="projet-photos">5 photos</span>
+      </button>
+      <p class="projet-famille">Verrières</p>
+      <h2 class="projet-titre">Paliseul</h2>
+      <p class="projet-legende">Mobilier de commerce et verrières en acier thermolaqué, vitrage structuré.</p>
+    </li><li class="projet" id="verrieres-neufchateau" data-famille="verrieres">
+      <button type="button" class="projet-bouton" data-ouvrir="verrieres-neufchateau" aria-label="Voir les photos de Neufchâteau">
+        <figure class="media projet-media" data-anime="rideau" style="--delai:0s" style="--cadrage:50% 50%">
+  <picture>
+    <img src="/assets/images/projets/verrieres-neufchateau-1-1200.webp" srcset="/assets/images/projets/verrieres-neufchateau-1-480.webp 480w, /assets/images/projets/verrieres-neufchateau-1-800.webp 800w, /assets/images/projets/verrieres-neufchateau-1-1200.webp 1200w" sizes="(max-width: 560px) 100vw, (max-width: 1000px) 50vw, 33vw" alt="Neufchâteau : mezzanine en acier brut avec garde-corps en acier/verre" width="1200" height="900" loading="lazy" decoding="async">
+  </picture>
+</figure>
+        <span class="projet-photos">5 photos</span>
+      </button>
+      <p class="projet-famille">Verrières</p>
+      <h2 class="projet-titre">Neufchâteau</h2>
+      <p class="projet-legende">Mezzanine en acier brut, garde-corps en acier et verre, verrière sous l&#39;escalier.</p>
+    </li><li class="projet" id="verrieres-howald" data-famille="verrieres">
+      <button type="button" class="projet-bouton" data-ouvrir="verrieres-howald" aria-label="Voir les photos de Howald">
+        <figure class="media projet-media" data-anime="rideau" style="--delai:0.1s" style="--cadrage:50% 50%">
+  <picture>
+    <img src="/assets/images/projets/verrieres-howald-1-1200.webp" srcset="/assets/images/projets/verrieres-howald-1-480.webp 480w, /assets/images/projets/verrieres-howald-1-800.webp 800w, /assets/images/projets/verrieres-howald-1-1200.webp 1200w" sizes="(max-width: 560px) 100vw, (max-width: 1000px) 50vw, 33vw" alt="Howald, Howald (Luxembourg) : verrière sur mesure Vitrage fumé Acier brut Verrière design Mobilier design sur mesure Atelier JS" width="1200" height="900" loading="lazy" decoding="async">
+  </picture>
+</figure>
+        <span class="projet-photos">4 photos</span>
+      </button>
+      <p class="projet-famille">Verrières · Howald (Luxembourg)</p>
+      <h2 class="projet-titre">Howald</h2>
+      <p class="projet-legende">Verrière coulissante sur mesure en acier brut, vitrage fumé.</p>
+    </li><li class="projet" id="interieurs-saint-hubert" data-famille="interieurs">
+      <button type="button" class="projet-bouton" data-ouvrir="interieurs-saint-hubert" aria-label="Voir les photos de Saint-Hubert">
+        <figure class="media projet-media" data-anime="rideau" style="--delai:0.2s" style="--cadrage:50% 50%">
+  <picture>
+    <img src="/assets/images/projets/interieurs-saint-hubert-1-1200.webp" srcset="/assets/images/projets/interieurs-saint-hubert-1-480.webp 480w, /assets/images/projets/interieurs-saint-hubert-1-800.webp 800w, /assets/images/projets/interieurs-saint-hubert-1-1200.webp 1200w" sizes="(max-width: 560px) 100vw, (max-width: 1000px) 50vw, 33vw" alt="Saint-Hubert : réalisation Atelier JS" width="1200" height="900" loading="lazy" decoding="async">
+  </picture>
+</figure>
+        <span class="projet-photos">5 photos</span>
+      </button>
+      <p class="projet-famille">Intérieurs</p>
+      <h2 class="projet-titre">Saint-Hubert</h2>
+      <p class="projet-legende">Cuisine en acier brut et chêne.</p>
+    </li><li class="projet" id="interieurs-nestor-martin" data-famille="interieurs">
+      <button type="button" class="projet-bouton" data-ouvrir="interieurs-nestor-martin" aria-label="Voir les photos de Nestor Martin">
+        <figure class="media projet-media" data-anime="rideau" style="--delai:0s" style="--cadrage:50% 50%">
+  <picture>
+    <img src="/assets/images/projets/interieurs-nestor-martin-1-1200.webp" srcset="/assets/images/projets/interieurs-nestor-martin-1-480.webp 480w, /assets/images/projets/interieurs-nestor-martin-1-800.webp 800w, /assets/images/projets/interieurs-nestor-martin-1-1200.webp 1200w" sizes="(max-width: 560px) 100vw, (max-width: 1000px) 50vw, 33vw" alt="Nestor Martin, Saint-Hubert : réalisation Atelier JS" width="1200" height="900" loading="lazy" decoding="async">
+  </picture>
+</figure>
+        <span class="projet-photos">5 photos</span>
+      </button>
+      <p class="projet-famille">Intérieurs · Saint-Hubert</p>
+      <h2 class="projet-titre">Nestor Martin</h2>
+      <p class="projet-legende">Cuisine sous verrière, entre briques, acier et bois.</p>
+    </li><li class="projet" id="interieurs-hives" data-famille="interieurs">
+      <button type="button" class="projet-bouton" data-ouvrir="interieurs-hives" aria-label="Voir les photos de Hives">
+        <figure class="media projet-media" data-anime="rideau" style="--delai:0.1s" style="--cadrage:50% 50%">
+  <picture>
+    <img src="/assets/images/projets/interieurs-hives-1-1200.webp" srcset="/assets/images/projets/interieurs-hives-1-480.webp 480w, /assets/images/projets/interieurs-hives-1-800.webp 800w, /assets/images/projets/interieurs-hives-1-1200.webp 1200w" sizes="(max-width: 560px) 100vw, (max-width: 1000px) 50vw, 33vw" alt="Hives, Hives (La Roche-en-Ardenne) : mobilier de salle de bain en acier thermolaqué noir, éviers sur mesure, accessoires et miroir rétroéclairé. HIVES (La Roche-en-Ardenne) Gîte" width="1200" height="900" loading="lazy" decoding="async">
+  </picture>
+</figure>
+        <span class="projet-photos">5 photos</span>
+      </button>
+      <p class="projet-famille">Intérieurs · Hives (La Roche-en-Ardenne)</p>
+      <h2 class="projet-titre">Hives</h2>
+      <p class="projet-legende">Chambres d&#39;hôtes L&#39;Ardenne Autrement : salles de bain en acier thermolaqué noir, éviers sur mesure, têtes de lit rétroéclairées en bois.</p>
+    </li><li class="projet" id="interieurs-vesqueville" data-famille="interieurs">
+      <button type="button" class="projet-bouton" data-ouvrir="interieurs-vesqueville" aria-label="Voir les photos de Vesqueville">
+        <figure class="media projet-media" data-anime="rideau" style="--delai:0.2s" style="--cadrage:50% 50%">
+  <picture>
+    <img src="/assets/images/projets/interieurs-vesqueville-1-1200.webp" srcset="/assets/images/projets/interieurs-vesqueville-1-480.webp 480w, /assets/images/projets/interieurs-vesqueville-1-800.webp 800w, /assets/images/projets/interieurs-vesqueville-1-1200.webp 1200w" sizes="(max-width: 560px) 100vw, (max-width: 1000px) 50vw, 33vw" alt="Vesqueville, Vesqueville (Saint-Hubert) : bibliothèque dédiée aux BD avec banquettes et tiroirs dissimulés en partie inférieure" width="1200" height="900" loading="lazy" decoding="async">
+  </picture>
+</figure>
+        <span class="projet-photos">5 photos</span>
+      </button>
+      <p class="projet-famille">Intérieurs · Vesqueville (Saint-Hubert)</p>
+      <h2 class="projet-titre">Vesqueville</h2>
+      <p class="projet-legende">Bibliothèque modulable pour un passionné de BD, avec banquettes et tiroirs dissimulés.</p>
+    </li><li class="projet" id="interieurs-la-roche" data-famille="interieurs">
+      <button type="button" class="projet-bouton" data-ouvrir="interieurs-la-roche" aria-label="Voir les photos de La Roche">
+        <figure class="media projet-media" data-anime="rideau" style="--delai:0s" style="--cadrage:50% 50%">
+  <picture>
+    <img src="/assets/images/projets/interieurs-la-roche-1-1200.webp" srcset="/assets/images/projets/interieurs-la-roche-1-480.webp 480w, /assets/images/projets/interieurs-la-roche-1-800.webp 800w, /assets/images/projets/interieurs-la-roche-1-1200.webp 1200w" sizes="(max-width: 560px) 100vw, (max-width: 1000px) 50vw, 33vw" alt="La Roche, La Roche-en-Ardenne : bardage de salle de bain en noyer massif, mobilier sur mesure rétroéclairé" width="1200" height="900" loading="lazy" decoding="async">
+  </picture>
+</figure>
+        <span class="projet-photos">5 photos</span>
+      </button>
+      <p class="projet-famille">Intérieurs · La Roche-en-Ardenne</p>
+      <h2 class="projet-titre">La Roche</h2>
+      <p class="projet-legende">Bardage de salle de bain en noyer massif et mobilier sur mesure rétroéclairé.</p>
+    </li><li class="projet" id="interieurs-henzie" data-famille="interieurs">
+      <button type="button" class="projet-bouton" data-ouvrir="interieurs-henzie" aria-label="Voir les photos de Henzie">
+        <figure class="media projet-media" data-anime="rideau" style="--delai:0.1s" style="--cadrage:50% 50%">
+  <picture>
+    <img src="/assets/images/projets/interieurs-henzie-1-1200.webp" srcset="/assets/images/projets/interieurs-henzie-1-480.webp 480w, /assets/images/projets/interieurs-henzie-1-800.webp 800w, /assets/images/projets/interieurs-henzie-1-1200.webp 1200w" sizes="(max-width: 560px) 100vw, (max-width: 1000px) 50vw, 33vw" alt="Henzie, Saint-Hubert : meuble en acier brut ciré comportant des tiroirs de rangement et une banquette pour le public" width="1200" height="900" loading="lazy" decoding="async">
+  </picture>
+</figure>
+        <span class="projet-photos">5 photos</span>
+      </button>
+      <p class="projet-famille">Intérieurs · Saint-Hubert</p>
+      <h2 class="projet-titre">Henzie</h2>
+      <p class="projet-legende">Meuble en acier brut ciré entre le hall et la salle de musique, avec tiroirs et banquette pour le public.</p>
+    </li><li class="projet" id="interieurs-saint-leger" data-famille="interieurs">
+      <button type="button" class="projet-bouton" data-ouvrir="interieurs-saint-leger" aria-label="Voir les photos de Saint-Léger">
+        <figure class="media projet-media" data-anime="rideau" style="--delai:0.2s" style="--cadrage:50% 50%">
+  <picture>
+    <img src="/assets/images/projets/interieurs-saint-leger-1-1200.webp" srcset="/assets/images/projets/interieurs-saint-leger-1-480.webp 480w, /assets/images/projets/interieurs-saint-leger-1-800.webp 800w, /assets/images/projets/interieurs-saint-leger-1-1200.webp 1200w" sizes="(max-width: 560px) 100vw, (max-width: 1000px) 50vw, 33vw" alt="Saint-Léger : meuble éviers réalisé avec une ancienne poutre en chêne massif" width="1200" height="900" loading="lazy" decoding="async">
+  </picture>
+</figure>
+        <span class="projet-photos">5 photos</span>
+      </button>
+      <p class="projet-famille">Intérieurs</p>
+      <h2 class="projet-titre">Saint-Léger</h2>
+      <p class="projet-legende">Meuble éviers réalisé dans une ancienne poutre en chêne massif.</p>
+    </li><li class="projet" id="interieurs-wierde" data-famille="interieurs">
+      <button type="button" class="projet-bouton" data-ouvrir="interieurs-wierde" aria-label="Voir les photos de Wierde">
+        <figure class="media projet-media" data-anime="rideau" style="--delai:0s" style="--cadrage:50% 50%">
+  <picture>
+    <img src="/assets/images/projets/interieurs-wierde-1-1200.webp" srcset="/assets/images/projets/interieurs-wierde-1-480.webp 480w, /assets/images/projets/interieurs-wierde-1-800.webp 800w, /assets/images/projets/interieurs-wierde-1-1200.webp 1200w" sizes="(max-width: 560px) 100vw, (max-width: 1000px) 50vw, 33vw" alt="Wierde, Wierde (Namur) : meuble de séparation avec dossiers suspendus, niches rétroéclairées, intégration du local imprimante" width="1200" height="900" loading="lazy" decoding="async">
+  </picture>
+</figure>
+        <span class="projet-photos">5 photos</span>
+      </button>
+      <p class="projet-famille">Intérieurs · Wierde (Namur)</p>
+      <h2 class="projet-titre">Wierde</h2>
+      <p class="projet-legende">Aménagement complet d&#39;un espace de bureau (banque AXA) : meuble de séparation à dossiers suspendus, niches rétroéclairées.</p>
+    </li><li class="projet" id="exterieurs-saint-hubert" data-famille="exterieurs">
+      <button type="button" class="projet-bouton" data-ouvrir="exterieurs-saint-hubert" aria-label="Voir les photos de Saint-Hubert">
+        <figure class="media projet-media" data-anime="rideau" style="--delai:0.1s" style="--cadrage:50% 50%">
+  <picture>
+    <img src="/assets/images/projets/exterieurs-saint-hubert-1-1200.webp" srcset="/assets/images/projets/exterieurs-saint-hubert-1-480.webp 480w, /assets/images/projets/exterieurs-saint-hubert-1-800.webp 800w, /assets/images/projets/exterieurs-saint-hubert-1-1200.webp 1200w" sizes="(max-width: 560px) 100vw, (max-width: 1000px) 50vw, 33vw" alt="Saint-Hubert : portail motorisé double ouvrant en acier corten et en chêne massif brut de sciage" width="1200" height="900" loading="lazy" decoding="async">
+  </picture>
+</figure>
+        <span class="projet-photos">5 photos</span>
+      </button>
+      <p class="projet-famille">Extérieurs</p>
+      <h2 class="projet-titre">Saint-Hubert</h2>
+      <p class="projet-legende">Portail motorisé double ouvrant en acier Corten et chêne massif brut de sciage, accordé au style de la maison.</p>
+    </li><li class="projet" id="exterieurs-nollevaux" data-famille="exterieurs">
+      <button type="button" class="projet-bouton" data-ouvrir="exterieurs-nollevaux" aria-label="Voir les photos de Nollevaux">
+        <figure class="media projet-media" data-anime="rideau" style="--delai:0.2s" style="--cadrage:50% 50%">
+  <picture>
+    <img src="/assets/images/projets/exterieurs-nollevaux-1-1200.webp" srcset="/assets/images/projets/exterieurs-nollevaux-1-480.webp 480w, /assets/images/projets/exterieurs-nollevaux-1-800.webp 800w, /assets/images/projets/exterieurs-nollevaux-1-1200.webp 1200w" sizes="(max-width: 560px) 100vw, (max-width: 1000px) 50vw, 33vw" alt="Nollevaux, Nollevaux (Paliseul) : mise en situation avant/après conception d&#39;une terrasse, porche d&#39;entrée et garde corps en acier métallisé et thermolaqué/chêne autoclavé. D" width="1200" height="900" loading="lazy" decoding="async">
+  </picture>
+</figure>
+        <span class="projet-photos">5 photos</span>
+      </button>
+      <p class="projet-famille">Extérieurs · Nollevaux (Paliseul)</p>
+      <h2 class="projet-titre">Nollevaux</h2>
+      <p class="projet-legende">Terrasse périphérique en acier thermolaqué et chêne massif autoclavé, avec porche d&#39;entrée et garde-corps, d&#39;abord mise en situation en 3D.</p>
+    </li><li class="projet" id="exterieurs-nassogne" data-famille="exterieurs">
+      <button type="button" class="projet-bouton" data-ouvrir="exterieurs-nassogne" aria-label="Voir les photos de Nassogne">
+        <figure class="media projet-media" data-anime="rideau" style="--delai:0s" style="--cadrage:50% 50%">
+  <picture>
+    <img src="/assets/images/projets/exterieurs-nassogne-1-1200.webp" srcset="/assets/images/projets/exterieurs-nassogne-1-480.webp 480w, /assets/images/projets/exterieurs-nassogne-1-800.webp 800w, /assets/images/projets/exterieurs-nassogne-1-1200.webp 1200w" sizes="(max-width: 560px) 100vw, (max-width: 1000px) 50vw, 33vw" alt="Nassogne : car-port en chêne massif, assemblages à l&#39;ancienne (tenons et mortaises, chevillage en bois)" width="1200" height="900" loading="lazy" decoding="async">
+  </picture>
+</figure>
+        <span class="projet-photos">4 photos</span>
+      </button>
+      <p class="projet-famille">Extérieurs</p>
+      <h2 class="projet-titre">Nassogne</h2>
+      <p class="projet-legende">Car-port en chêne massif assemblé à l&#39;ancienne : tenons, mortaises et chevillage.</p>
+    </li><li class="projet" id="exterieurs-doradour" data-famille="exterieurs">
+      <button type="button" class="projet-bouton" data-ouvrir="exterieurs-doradour" aria-label="Voir les photos de Doradour">
+        <figure class="media projet-media" data-anime="rideau" style="--delai:0.1s" style="--cadrage:50% 50%">
+  <picture>
+    <img src="/assets/images/projets/exterieurs-doradour-1-1200.webp" srcset="/assets/images/projets/exterieurs-doradour-1-480.webp 480w, /assets/images/projets/exterieurs-doradour-1-800.webp 800w, /assets/images/projets/exterieurs-doradour-1-1200.webp 1200w" sizes="(max-width: 560px) 100vw, (max-width: 1000px) 50vw, 33vw" alt="Doradour : portail sur mesure motorisé Acier thermolaqué métallisé Boite aux lettres sur mesure" width="1200" height="900" loading="lazy" decoding="async">
+  </picture>
+</figure>
+        <span class="projet-photos">5 photos</span>
+      </button>
+      <p class="projet-famille">Extérieurs</p>
+      <h2 class="projet-titre">Doradour</h2>
+      <p class="projet-legende">Portail motorisé en acier métallisé et thermolaqué, boîte aux lettres intégrée et clavier à code.</p>
+    </li><li class="projet" id="objets-cave-a-vins" data-famille="objets">
+      <button type="button" class="projet-bouton" data-ouvrir="objets-cave-a-vins" aria-label="Voir les photos de Cave à vins">
+        <figure class="media projet-media" data-anime="rideau" style="--delai:0.2s" style="--cadrage:50% 50%">
+  <picture>
+    <img src="/assets/images/projets/objets-cave-a-vins-1-1200.webp" srcset="/assets/images/projets/objets-cave-a-vins-1-480.webp 480w, /assets/images/projets/objets-cave-a-vins-1-800.webp 800w, /assets/images/projets/objets-cave-a-vins-1-1200.webp 1200w" sizes="(max-width: 560px) 100vw, (max-width: 1000px) 50vw, 33vw" alt="Cave à vins, Hives (La Roche-en-Ardenne) : caves à vins, table d&#39;hôtes l&#39;Ardenne Autrement La Roche-en-Ardenne gîte" width="1200" height="900" loading="lazy" decoding="async">
+  </picture>
+</figure>
+        <span class="projet-photos">5 photos</span>
+      </button>
+      <p class="projet-famille">Objets · Hives (La Roche-en-Ardenne)</p>
+      <h2 class="projet-titre">Cave à vins</h2>
+      <p class="projet-legende">Cave à vins pour la table d&#39;hôtes L&#39;Ardenne Autrement.</p>
+    </li><li class="projet" id="objets-table-douglas" data-famille="objets">
+      <button type="button" class="projet-bouton" data-ouvrir="objets-table-douglas" aria-label="Voir les photos de Table Douglas">
+        <figure class="media projet-media" data-anime="rideau" style="--delai:0s" style="--cadrage:50% 50%">
+  <picture>
+    <img src="/assets/images/projets/objets-table-douglas-1-1200.webp" srcset="/assets/images/projets/objets-table-douglas-1-480.webp 480w, /assets/images/projets/objets-table-douglas-1-800.webp 800w, /assets/images/projets/objets-table-douglas-1-1200.webp 1200w" sizes="(max-width: 560px) 100vw, (max-width: 1000px) 50vw, 33vw" alt="Table Douglas : réalisation Atelier JS" width="1200" height="900" loading="lazy" decoding="async">
+  </picture>
+</figure>
+        <span class="projet-photos">5 photos</span>
+      </button>
+      <p class="projet-famille">Objets</p>
+      <h2 class="projet-titre">Table Douglas</h2>
+      <p class="projet-legende">Grande table en douglas massif.</p>
+    </li><li class="projet" id="objets-meuble-tv" data-famille="objets">
+      <button type="button" class="projet-bouton" data-ouvrir="objets-meuble-tv" aria-label="Voir les photos de Meuble TV">
+        <figure class="media projet-media" data-anime="rideau" style="--delai:0.1s" style="--cadrage:50% 50%">
+  <picture>
+    <img src="/assets/images/projets/objets-meuble-tv-1-1200.webp" srcset="/assets/images/projets/objets-meuble-tv-1-480.webp 480w, /assets/images/projets/objets-meuble-tv-1-800.webp 800w, /assets/images/projets/objets-meuble-tv-1-1200.webp 1200w" sizes="(max-width: 560px) 100vw, (max-width: 1000px) 50vw, 33vw" alt="Meuble TV : mobilier sur mesure Meuble TV Acier brut Mobilier design Atelier JS Ferronnerie Menuiserie" width="1200" height="900" loading="lazy" decoding="async">
+  </picture>
+</figure>
+        <span class="projet-photos">2 photos</span>
+      </button>
+      <p class="projet-famille">Objets</p>
+      <h2 class="projet-titre">Meuble TV</h2>
+      <p class="projet-legende">Meuble TV sur mesure en acier brut.</p>
+    </li><li class="projet" id="objets-table-et-buffet-en-noyer" data-famille="objets">
+      <button type="button" class="projet-bouton" data-ouvrir="objets-table-et-buffet-en-noyer" aria-label="Voir les photos de Table et buffet en noyer">
+        <figure class="media projet-media" data-anime="rideau" style="--delai:0.2s" style="--cadrage:50% 50%">
+  <picture>
+    <img src="/assets/images/projets/objets-table-et-buffet-en-noyer-1-1200.webp" srcset="/assets/images/projets/objets-table-et-buffet-en-noyer-1-480.webp 480w, /assets/images/projets/objets-table-et-buffet-en-noyer-1-800.webp 800w, /assets/images/projets/objets-table-et-buffet-en-noyer-1-1200.webp 1200w" sizes="(max-width: 560px) 100vw, (max-width: 1000px) 50vw, 33vw" alt="Table et buffet en noyer : réalisation Atelier JS" width="1200" height="900" loading="lazy" decoding="async">
+  </picture>
+</figure>
+        <span class="projet-photos">2 photos</span>
+      </button>
+      <p class="projet-famille">Objets</p>
+      <h2 class="projet-titre">Table et buffet en noyer</h2>
+      <p class="projet-legende">Table et buffet en noyer.</p>
+    </li>
+  </ul>
+</section>
+<div class="visionneuse" data-visionneuse data-recouvrement hidden role="dialog" aria-modal="true" aria-label="Photos de la réalisation">
+  <div class="vis-scene">
+    <figure class="vis-figure"><figcaption class="vis-legende"><strong class="vis-titre"></strong> <span class="vis-texte"></span></figcaption></figure>
+  </div>
+  <p class="vis-compte" aria-live="polite" data-modele="Photo {i} sur {n}"></p>
+  <button type="button" class="vis-bouton vis-prec" aria-label="Photo précédente"><svg class="fleche" viewBox="0 0 24 12" aria-hidden="true"><path d="M0 6 H22 M17 1 L22 6 L17 11" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
+  <button type="button" class="vis-bouton vis-suiv" aria-label="Photo suivante"><svg class="fleche" viewBox="0 0 24 12" aria-hidden="true"><path d="M0 6 H22 M17 1 L22 6 L17 11" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
+  <button type="button" class="vis-fermer">Fermer</button>
+  <p class="vis-aide">Flèches du clavier ou glissement pour changer de photo, Échap pour fermer.</p>
+</div>
+<script type="application/json" id="galeries">{"galeries":{"escaliers-vesqueville":[{"src":"/assets/images/projets/escaliers-vesqueville-1-1200.webp","srcset":"/assets/images/projets/escaliers-vesqueville-1-480.webp 480w, /assets/images/projets/escaliers-vesqueville-1-800.webp 800w, /assets/images/projets/escaliers-vesqueville-1-1200.webp 1200w","petit":"/assets/images/projets/escaliers-vesqueville-1-480.webp","w":1200,"h":900,"alt":"Vesqueville, Vesqueville (Saint-Hubert) : escalier en chêne massif/acier thermolaqué noir mat. Limon excentré, palier de départ en chêne, mezzanine en tôle perforée, garde-corps"},{"src":"/assets/images/projets/escaliers-vesqueville-2-1400.webp","srcset":"/assets/images/projets/escaliers-vesqueville-2-800.webp 800w, /assets/images/projets/escaliers-vesqueville-2-1400.webp 1400w","petit":"/assets/images/projets/escaliers-vesqueville-2-800.webp","w":1400,"h":1867,"alt":"Vesqueville, Vesqueville (Saint-Hubert) : escalier en chêne massif/acier thermolaqué noir mat. Limon excentré, palier de départ en chêne, mezzanine en tôle perforée, garde-corps"},{"src":"/assets/images/projets/escaliers-vesqueville-3-1400.webp","srcset":"/assets/images/projets/escaliers-vesqueville-3-800.webp 800w, /assets/images/projets/escaliers-vesqueville-3-1400.webp 1400w","petit":"/assets/images/projets/escaliers-vesqueville-3-800.webp","w":1400,"h":1050,"alt":"Vesqueville, Vesqueville (Saint-Hubert) : escalier en chêne massif/acier thermolaqué noir mat. Limon excentré, palier de départ en chêne, mezzanine en tôle perforée, garde-corps"},{"src":"/assets/images/projets/escaliers-vesqueville-4-1400.webp","srcset":"/assets/images/projets/escaliers-vesqueville-4-800.webp 800w, /assets/images/projets/escaliers-vesqueville-4-1400.webp 1400w","petit":"/assets/images/projets/escaliers-vesqueville-4-800.webp","w":1400,"h":1867,"alt":"Vesqueville, Vesqueville (Saint-Hubert) : escalier en chêne massif/acier thermolaqué noir mat. Limon excentré, palier de départ en chêne, mezzanine en tôle perforée, garde-corps"},{"src":"/assets/images/projets/escaliers-vesqueville-5-1400.webp","srcset":"/assets/images/projets/escaliers-vesqueville-5-800.webp 800w, /assets/images/projets/escaliers-vesqueville-5-1400.webp 1400w","petit":"/assets/images/projets/escaliers-vesqueville-5-800.webp","w":1400,"h":1867,"alt":"Vesqueville, Vesqueville (Saint-Hubert) : escalier en chêne massif/acier thermolaqué noir mat. Limon excentré, palier de départ en chêne, mezzanine en tôle perforée, garde-corps"}],"escaliers-mirwart":[{"src":"/assets/images/projets/escaliers-mirwart-1-1200.webp","srcset":"/assets/images/projets/escaliers-mirwart-1-480.webp 480w, /assets/images/projets/escaliers-mirwart-1-800.webp 800w, /assets/images/projets/escaliers-mirwart-1-1200.webp 1200w","petit":"/assets/images/projets/escaliers-mirwart-1-480.webp","w":1200,"h":900,"alt":"Mirwart, Mirwart (Saint-Hubert) : escalier au design épuré réalisé à base de poutres en chêne massif récupérée sur le chantier"},{"src":"/assets/images/projets/escaliers-mirwart-2-1400.webp","srcset":"/assets/images/projets/escaliers-mirwart-2-800.webp 800w, /assets/images/projets/escaliers-mirwart-2-1400.webp 1400w","petit":"/assets/images/projets/escaliers-mirwart-2-800.webp","w":1400,"h":2101,"alt":"Mirwart, Mirwart (Saint-Hubert) : escalier au design épuré réalisé à base de poutres en chêne massif récupérée sur le chantier"},{"src":"/assets/images/projets/escaliers-mirwart-3-1400.webp","srcset":"/assets/images/projets/escaliers-mirwart-3-800.webp 800w, /assets/images/projets/escaliers-mirwart-3-1400.webp 1400w","petit":"/assets/images/projets/escaliers-mirwart-3-800.webp","w":1400,"h":2101,"alt":"Mirwart, Mirwart (Saint-Hubert) : escalier au design épuré réalisé à base de poutres en chêne massif récupérée sur le chantier"},{"src":"/assets/images/projets/escaliers-mirwart-4-1400.webp","srcset":"/assets/images/projets/escaliers-mirwart-4-800.webp 800w, /assets/images/projets/escaliers-mirwart-4-1400.webp 1400w","petit":"/assets/images/projets/escaliers-mirwart-4-800.webp","w":1400,"h":2101,"alt":"Mirwart, Mirwart (Saint-Hubert) : escalier au design épuré réalisé à base de poutres en chêne massif récupérée sur le chantier"},{"src":"/assets/images/projets/escaliers-mirwart-5-1400.webp","srcset":"/assets/images/projets/escaliers-mirwart-5-800.webp 800w, /assets/images/projets/escaliers-mirwart-5-1400.webp 1400w","petit":"/assets/images/projets/escaliers-mirwart-5-800.webp","w":1400,"h":933,"alt":"Mirwart, Mirwart (Saint-Hubert) : escalier au design épuré réalisé à base de poutres en chêne massif récupérée sur le chantier"}],"escaliers-lamoline":[{"src":"/assets/images/projets/escaliers-lamoline-1-1200.webp","srcset":"/assets/images/projets/escaliers-lamoline-1-480.webp 480w, /assets/images/projets/escaliers-lamoline-1-800.webp 800w, /assets/images/projets/escaliers-lamoline-1-1200.webp 1200w","petit":"/assets/images/projets/escaliers-lamoline-1-480.webp","w":1200,"h":900,"alt":"Lamoline : réalisation Atelier JS"},{"src":"/assets/images/projets/escaliers-lamoline-2-1400.webp","srcset":"/assets/images/projets/escaliers-lamoline-2-800.webp 800w, /assets/images/projets/escaliers-lamoline-2-1400.webp 1400w","petit":"/assets/images/projets/escaliers-lamoline-2-800.webp","w":1400,"h":1050,"alt":"Lamoline : réalisation Atelier JS"},{"src":"/assets/images/projets/escaliers-lamoline-3-1400.webp","srcset":"/assets/images/projets/escaliers-lamoline-3-800.webp 800w, /assets/images/projets/escaliers-lamoline-3-1400.webp 1400w","petit":"/assets/images/projets/escaliers-lamoline-3-800.webp","w":1400,"h":1867,"alt":"Lamoline : réalisation Atelier JS"},{"src":"/assets/images/projets/escaliers-lamoline-4-1400.webp","srcset":"/assets/images/projets/escaliers-lamoline-4-800.webp 800w, /assets/images/projets/escaliers-lamoline-4-1400.webp 1400w","petit":"/assets/images/projets/escaliers-lamoline-4-800.webp","w":1400,"h":1867,"alt":"Lamoline : réalisation Atelier JS"},{"src":"/assets/images/projets/escaliers-lamoline-5-1400.webp","srcset":"/assets/images/projets/escaliers-lamoline-5-800.webp 800w, /assets/images/projets/escaliers-lamoline-5-1400.webp 1400w","petit":"/assets/images/projets/escaliers-lamoline-5-800.webp","w":1400,"h":1867,"alt":"Lamoline : réalisation Atelier JS"}],"escaliers-viville":[{"src":"/assets/images/projets/escaliers-viville-1-1200.webp","srcset":"/assets/images/projets/escaliers-viville-1-480.webp 480w, /assets/images/projets/escaliers-viville-1-800.webp 800w, /assets/images/projets/escaliers-viville-1-1200.webp 1200w","petit":"/assets/images/projets/escaliers-viville-1-480.webp","w":1200,"h":900,"alt":"Viville, Viville (Arlon) : réalisation Atelier JS"},{"src":"/assets/images/projets/escaliers-viville-2-1400.webp","srcset":"/assets/images/projets/escaliers-viville-2-800.webp 800w, /assets/images/projets/escaliers-viville-2-1400.webp 1400w","petit":"/assets/images/projets/escaliers-viville-2-800.webp","w":1400,"h":933,"alt":"Viville, Viville (Arlon) : réalisation Atelier JS"},{"src":"/assets/images/projets/escaliers-viville-3-1400.webp","srcset":"/assets/images/projets/escaliers-viville-3-800.webp 800w, /assets/images/projets/escaliers-viville-3-1400.webp 1400w","petit":"/assets/images/projets/escaliers-viville-3-800.webp","w":1400,"h":933,"alt":"Viville, Viville (Arlon) : réalisation Atelier JS"},{"src":"/assets/images/projets/escaliers-viville-4-1400.webp","srcset":"/assets/images/projets/escaliers-viville-4-800.webp 800w, /assets/images/projets/escaliers-viville-4-1400.webp 1400w","petit":"/assets/images/projets/escaliers-viville-4-800.webp","w":1400,"h":2101,"alt":"Viville, Viville (Arlon) : réalisation Atelier JS"},{"src":"/assets/images/projets/escaliers-viville-5-1400.webp","srcset":"/assets/images/projets/escaliers-viville-5-800.webp 800w, /assets/images/projets/escaliers-viville-5-1400.webp 1400w","petit":"/assets/images/projets/escaliers-viville-5-800.webp","w":1400,"h":2101,"alt":"Viville, Viville (Arlon) : réalisation Atelier JS"}],"escaliers-strassen":[{"src":"/assets/images/projets/escaliers-strassen-1-1200.webp","srcset":"/assets/images/projets/escaliers-strassen-1-480.webp 480w, /assets/images/projets/escaliers-strassen-1-800.webp 800w, /assets/images/projets/escaliers-strassen-1-1200.webp 1200w","petit":"/assets/images/projets/escaliers-strassen-1-480.webp","w":1200,"h":900,"alt":"Strassen, Strassen (Luxembourg) : design minimaliste et épuré pour cet escalier en tôle pliée thermolaqué blanc"},{"src":"/assets/images/projets/escaliers-strassen-2-1400.webp","srcset":"/assets/images/projets/escaliers-strassen-2-800.webp 800w, /assets/images/projets/escaliers-strassen-2-1400.webp 1400w","petit":"/assets/images/projets/escaliers-strassen-2-800.webp","w":1400,"h":1867,"alt":"Strassen, Strassen (Luxembourg) : design minimaliste et épuré pour cet escalier en tôle pliée thermolaqué blanc"},{"src":"/assets/images/projets/escaliers-strassen-3-1400.webp","srcset":"/assets/images/projets/escaliers-strassen-3-800.webp 800w, /assets/images/projets/escaliers-strassen-3-1400.webp 1400w","petit":"/assets/images/projets/escaliers-strassen-3-800.webp","w":1400,"h":1867,"alt":"Strassen, Strassen (Luxembourg) : design minimaliste et épuré pour cet escalier en tôle pliée thermolaqué blanc"},{"src":"/assets/images/projets/escaliers-strassen-4-1400.webp","srcset":"/assets/images/projets/escaliers-strassen-4-800.webp 800w, /assets/images/projets/escaliers-strassen-4-1400.webp 1400w","petit":"/assets/images/projets/escaliers-strassen-4-800.webp","w":1400,"h":1867,"alt":"Strassen, Strassen (Luxembourg) : design minimaliste et épuré pour cet escalier en tôle pliée thermolaqué blanc"}],"escaliers-howald":[{"src":"/assets/images/projets/escaliers-howald-1-1200.webp","srcset":"/assets/images/projets/escaliers-howald-1-480.webp 480w, /assets/images/projets/escaliers-howald-1-800.webp 800w, /assets/images/projets/escaliers-howald-1-1200.webp 1200w","petit":"/assets/images/projets/escaliers-howald-1-480.webp","w":1200,"h":900,"alt":"Howald, Howald (Luxembourg) : quand on recouvre un escalier en béton avec de la céramique et du métal et qu'on y ajoute un garde corps en tôle brut, ça donne ça! D'autres"},{"src":"/assets/images/projets/escaliers-howald-2-1400.webp","srcset":"/assets/images/projets/escaliers-howald-2-800.webp 800w, /assets/images/projets/escaliers-howald-2-1400.webp 1400w","petit":"/assets/images/projets/escaliers-howald-2-800.webp","w":1400,"h":2101,"alt":"Howald, Howald (Luxembourg) : quand on recouvre un escalier en béton avec de la céramique et du métal et qu'on y ajoute un garde corps en tôle brut, ça donne ça! D'autres"},{"src":"/assets/images/projets/escaliers-howald-3-1400.webp","srcset":"/assets/images/projets/escaliers-howald-3-800.webp 800w, /assets/images/projets/escaliers-howald-3-1400.webp 1400w","petit":"/assets/images/projets/escaliers-howald-3-800.webp","w":1400,"h":2101,"alt":"Howald, Howald (Luxembourg) : quand on recouvre un escalier en béton avec de la céramique et du métal et qu'on y ajoute un garde corps en tôle brut, ça donne ça! D'autres"}],"escaliers-esch-sur-alzette":[{"src":"/assets/images/projets/escaliers-esch-sur-alzette-1-1200.webp","srcset":"/assets/images/projets/escaliers-esch-sur-alzette-1-480.webp 480w, /assets/images/projets/escaliers-esch-sur-alzette-1-800.webp 800w, /assets/images/projets/escaliers-esch-sur-alzette-1-1200.webp 1200w","petit":"/assets/images/projets/escaliers-esch-sur-alzette-1-480.webp","w":1200,"h":900,"alt":"Esch-sur-Alzette, Esch-sur-Alzette (Luxembourg) : escalier balancé semi-suspendu en acier brut et ciré. Légèreté, finesse et simplicité!"},{"src":"/assets/images/projets/escaliers-esch-sur-alzette-2-1400.webp","srcset":"/assets/images/projets/escaliers-esch-sur-alzette-2-800.webp 800w, /assets/images/projets/escaliers-esch-sur-alzette-2-1400.webp 1400w","petit":"/assets/images/projets/escaliers-esch-sur-alzette-2-800.webp","w":1400,"h":1867,"alt":"Esch-sur-Alzette, Esch-sur-Alzette (Luxembourg) : escalier balancé semi-suspendu en acier brut et ciré. Légèreté, finesse et simplicité!"},{"src":"/assets/images/projets/escaliers-esch-sur-alzette-3-1400.webp","srcset":"/assets/images/projets/escaliers-esch-sur-alzette-3-800.webp 800w, /assets/images/projets/escaliers-esch-sur-alzette-3-1400.webp 1400w","petit":"/assets/images/projets/escaliers-esch-sur-alzette-3-800.webp","w":1400,"h":1867,"alt":"Esch-sur-Alzette, Esch-sur-Alzette (Luxembourg) : escalier balancé semi-suspendu en acier brut et ciré. Légèreté, finesse et simplicité!"},{"src":"/assets/images/projets/escaliers-esch-sur-alzette-4-1400.webp","srcset":"/assets/images/projets/escaliers-esch-sur-alzette-4-800.webp 800w, /assets/images/projets/escaliers-esch-sur-alzette-4-1400.webp 1400w","petit":"/assets/images/projets/escaliers-esch-sur-alzette-4-800.webp","w":1400,"h":1867,"alt":"Esch-sur-Alzette, Esch-sur-Alzette (Luxembourg) : escalier balancé semi-suspendu en acier brut et ciré. Légèreté, finesse et simplicité!"},{"src":"/assets/images/projets/escaliers-esch-sur-alzette-5-1400.webp","srcset":"/assets/images/projets/escaliers-esch-sur-alzette-5-800.webp 800w, /assets/images/projets/escaliers-esch-sur-alzette-5-1400.webp 1400w","petit":"/assets/images/projets/escaliers-esch-sur-alzette-5-800.webp","w":1400,"h":1867,"alt":"Esch-sur-Alzette, Esch-sur-Alzette (Luxembourg) : escalier balancé semi-suspendu en acier brut et ciré. Légèreté, finesse et simplicité!"}],"escaliers-thimister":[{"src":"/assets/images/projets/escaliers-thimister-1-1200.webp","srcset":"/assets/images/projets/escaliers-thimister-1-480.webp 480w, /assets/images/projets/escaliers-thimister-1-800.webp 800w, /assets/images/projets/escaliers-thimister-1-1200.webp 1200w","petit":"/assets/images/projets/escaliers-thimister-1-480.webp","w":1200,"h":900,"alt":"Thimister : escalier en tôle pliée et garde corps en acier thermolaqué blanc mat. Départ d'escalier en chêne massif avec rangements intégrés"},{"src":"/assets/images/projets/escaliers-thimister-2-1400.webp","srcset":"/assets/images/projets/escaliers-thimister-2-800.webp 800w, /assets/images/projets/escaliers-thimister-2-1400.webp 1400w","petit":"/assets/images/projets/escaliers-thimister-2-800.webp","w":1400,"h":1867,"alt":"Thimister : escalier en tôle pliée et garde corps en acier thermolaqué blanc mat. Départ d'escalier en chêne massif avec rangements intégrés"},{"src":"/assets/images/projets/escaliers-thimister-3-1400.webp","srcset":"/assets/images/projets/escaliers-thimister-3-800.webp 800w, /assets/images/projets/escaliers-thimister-3-1400.webp 1400w","petit":"/assets/images/projets/escaliers-thimister-3-800.webp","w":1400,"h":1867,"alt":"Thimister : escalier en tôle pliée et garde corps en acier thermolaqué blanc mat. Départ d'escalier en chêne massif avec rangements intégrés"},{"src":"/assets/images/projets/escaliers-thimister-4-1400.webp","srcset":"/assets/images/projets/escaliers-thimister-4-800.webp 800w, /assets/images/projets/escaliers-thimister-4-1400.webp 1400w","petit":"/assets/images/projets/escaliers-thimister-4-800.webp","w":1400,"h":1867,"alt":"Thimister : escalier en tôle pliée et garde corps en acier thermolaqué blanc mat. Départ d'escalier en chêne massif avec rangements intégrés"},{"src":"/assets/images/projets/escaliers-thimister-5-1400.webp","srcset":"/assets/images/projets/escaliers-thimister-5-800.webp 800w, /assets/images/projets/escaliers-thimister-5-1400.webp 1400w","petit":"/assets/images/projets/escaliers-thimister-5-800.webp","w":1400,"h":1867,"alt":"Thimister : escalier en tôle pliée et garde corps en acier thermolaqué blanc mat. Départ d'escalier en chêne massif avec rangements intégrés"}],"escaliers-habergy":[{"src":"/assets/images/projets/escaliers-habergy-1-1200.webp","srcset":"/assets/images/projets/escaliers-habergy-1-480.webp 480w, /assets/images/projets/escaliers-habergy-1-800.webp 800w, /assets/images/projets/escaliers-habergy-1-1200.webp 1200w","petit":"/assets/images/projets/escaliers-habergy-1-480.webp","w":1200,"h":900,"alt":"Habergy, Habergy (Messancy) : escalier suspendu en structure métallique brut, remplissage des marches en chêne massif"},{"src":"/assets/images/projets/escaliers-habergy-2-1400.webp","srcset":"/assets/images/projets/escaliers-habergy-2-800.webp 800w, /assets/images/projets/escaliers-habergy-2-1400.webp 1400w","petit":"/assets/images/projets/escaliers-habergy-2-800.webp","w":1400,"h":933,"alt":"Habergy, Habergy (Messancy) : escalier suspendu en structure métallique brut, remplissage des marches en chêne massif"},{"src":"/assets/images/projets/escaliers-habergy-3-800.webp","srcset":"/assets/images/projets/escaliers-habergy-3-800.webp 800w","petit":"/assets/images/projets/escaliers-habergy-3-800.webp","w":800,"h":1200,"alt":"Habergy, Habergy (Messancy) : escalier suspendu en structure métallique brut, remplissage des marches en chêne massif"},{"src":"/assets/images/projets/escaliers-habergy-4-800.webp","srcset":"/assets/images/projets/escaliers-habergy-4-800.webp 800w","petit":"/assets/images/projets/escaliers-habergy-4-800.webp","w":800,"h":1200,"alt":"Habergy, Habergy (Messancy) : escalier suspendu en structure métallique brut, remplissage des marches en chêne massif"},{"src":"/assets/images/projets/escaliers-habergy-5-1400.webp","srcset":"/assets/images/projets/escaliers-habergy-5-800.webp 800w, /assets/images/projets/escaliers-habergy-5-1400.webp 1400w","petit":"/assets/images/projets/escaliers-habergy-5-800.webp","w":1400,"h":933,"alt":"Habergy, Habergy (Messancy) : escalier suspendu en structure métallique brut, remplissage des marches en chêne massif"}],"escaliers-awenne":[{"src":"/assets/images/projets/escaliers-awenne-1-1200.webp","srcset":"/assets/images/projets/escaliers-awenne-1-480.webp 480w, /assets/images/projets/escaliers-awenne-1-800.webp 800w, /assets/images/projets/escaliers-awenne-1-1200.webp 1200w","petit":"/assets/images/projets/escaliers-awenne-1-480.webp","w":1200,"h":900,"alt":"Awenne, Awenne (Saint-Hubert) : réalisation Atelier JS"},{"src":"/assets/images/projets/escaliers-awenne-2-1400.webp","srcset":"/assets/images/projets/escaliers-awenne-2-800.webp 800w, /assets/images/projets/escaliers-awenne-2-1400.webp 1400w","petit":"/assets/images/projets/escaliers-awenne-2-800.webp","w":1400,"h":1867,"alt":"Awenne, Awenne (Saint-Hubert) : réalisation Atelier JS"},{"src":"/assets/images/projets/escaliers-awenne-3-1400.webp","srcset":"/assets/images/projets/escaliers-awenne-3-800.webp 800w, /assets/images/projets/escaliers-awenne-3-1400.webp 1400w","petit":"/assets/images/projets/escaliers-awenne-3-800.webp","w":1400,"h":1867,"alt":"Awenne, Awenne (Saint-Hubert) : réalisation Atelier JS"},{"src":"/assets/images/projets/escaliers-awenne-4-1400.webp","srcset":"/assets/images/projets/escaliers-awenne-4-800.webp 800w, /assets/images/projets/escaliers-awenne-4-1400.webp 1400w","petit":"/assets/images/projets/escaliers-awenne-4-800.webp","w":1400,"h":1867,"alt":"Awenne, Awenne (Saint-Hubert) : réalisation Atelier JS"},{"src":"/assets/images/projets/escaliers-awenne-5-1400.webp","srcset":"/assets/images/projets/escaliers-awenne-5-800.webp 800w, /assets/images/projets/escaliers-awenne-5-1400.webp 1400w","petit":"/assets/images/projets/escaliers-awenne-5-800.webp","w":1400,"h":1867,"alt":"Awenne, Awenne (Saint-Hubert) : réalisation Atelier JS"}],"portes-lorcy":[{"src":"/assets/images/projets/portes-lorcy-1-1200.webp","srcset":"/assets/images/projets/portes-lorcy-1-480.webp 480w, /assets/images/projets/portes-lorcy-1-800.webp 800w, /assets/images/projets/portes-lorcy-1-1200.webp 1200w","petit":"/assets/images/projets/portes-lorcy-1-480.webp","w":1200,"h":900,"alt":"Lorcy, Saint-Hubert : porte coulissante en acier brut ciré et en chêne massif brut de sciage"},{"src":"/assets/images/projets/portes-lorcy-2-1400.webp","srcset":"/assets/images/projets/portes-lorcy-2-800.webp 800w, /assets/images/projets/portes-lorcy-2-1400.webp 1400w","petit":"/assets/images/projets/portes-lorcy-2-800.webp","w":1400,"h":2101,"alt":"Lorcy, Saint-Hubert : porte coulissante en acier brut ciré et en chêne massif brut de sciage"},{"src":"/assets/images/projets/portes-lorcy-3-1400.webp","srcset":"/assets/images/projets/portes-lorcy-3-800.webp 800w, /assets/images/projets/portes-lorcy-3-1400.webp 1400w","petit":"/assets/images/projets/portes-lorcy-3-800.webp","w":1400,"h":933,"alt":"Lorcy, Saint-Hubert : porte coulissante en acier brut ciré et en chêne massif brut de sciage"},{"src":"/assets/images/projets/portes-lorcy-4-1400.webp","srcset":"/assets/images/projets/portes-lorcy-4-800.webp 800w, /assets/images/projets/portes-lorcy-4-1400.webp 1400w","petit":"/assets/images/projets/portes-lorcy-4-800.webp","w":1400,"h":2099,"alt":"Lorcy, Saint-Hubert : porte coulissante en acier brut ciré et en chêne massif brut de sciage"}],"portes-hives":[{"src":"/assets/images/projets/portes-hives-1-1200.webp","srcset":"/assets/images/projets/portes-hives-1-480.webp 480w, /assets/images/projets/portes-hives-1-800.webp 800w, /assets/images/projets/portes-hives-1-1200.webp 1200w","petit":"/assets/images/projets/portes-hives-1-480.webp","w":1200,"h":900,"alt":"Hives, Hives (La Roche-en-Ardenne) : porte invisible Arlu Hives La Roche-en-Ardenne L'Ardenne Autrement chambres d'Hôtes"},{"src":"/assets/images/projets/portes-hives-2-1400.webp","srcset":"/assets/images/projets/portes-hives-2-800.webp 800w, /assets/images/projets/portes-hives-2-1400.webp 1400w","petit":"/assets/images/projets/portes-hives-2-800.webp","w":1400,"h":2101,"alt":"Hives, Hives (La Roche-en-Ardenne) : porte invisible Arlu Hives La Roche-en-Ardenne L'Ardenne Autrement chambres d'Hôtes"},{"src":"/assets/images/projets/portes-hives-3-1400.webp","srcset":"/assets/images/projets/portes-hives-3-800.webp 800w, /assets/images/projets/portes-hives-3-1400.webp 1400w","petit":"/assets/images/projets/portes-hives-3-800.webp","w":1400,"h":933,"alt":"Hives, Hives (La Roche-en-Ardenne) : porte invisible Arlu Hives La Roche-en-Ardenne L'Ardenne Autrement chambres d'Hôtes"},{"src":"/assets/images/projets/portes-hives-4-1400.webp","srcset":"/assets/images/projets/portes-hives-4-800.webp 800w, /assets/images/projets/portes-hives-4-1400.webp 1400w","petit":"/assets/images/projets/portes-hives-4-800.webp","w":1400,"h":2101,"alt":"Hives, Hives (La Roche-en-Ardenne) : porte invisible Arlu Hives La Roche-en-Ardenne L'Ardenne Autrement chambres d'Hôtes"}],"portes-howald":[{"src":"/assets/images/projets/portes-howald-1-1200.webp","srcset":"/assets/images/projets/portes-howald-1-480.webp 480w, /assets/images/projets/portes-howald-1-800.webp 800w, /assets/images/projets/portes-howald-1-1200.webp 1200w","petit":"/assets/images/projets/portes-howald-1-480.webp","w":1200,"h":900,"alt":"Howald, Howald (Luxembourg) : portes Arlu toute hauteur Invisidoor design atelier js Mobilier sur mesure portes intérieures"},{"src":"/assets/images/projets/portes-howald-2-1400.webp","srcset":"/assets/images/projets/portes-howald-2-800.webp 800w, /assets/images/projets/portes-howald-2-1400.webp 1400w","petit":"/assets/images/projets/portes-howald-2-800.webp","w":1400,"h":2101,"alt":"Howald, Howald (Luxembourg) : portes Arlu toute hauteur Invisidoor design atelier js Mobilier sur mesure portes intérieures"}],"portes-luxembourg":[{"src":"/assets/images/projets/portes-luxembourg-1-1200.webp","srcset":"/assets/images/projets/portes-luxembourg-1-480.webp 480w, /assets/images/projets/portes-luxembourg-1-800.webp 800w, /assets/images/projets/portes-luxembourg-1-1200.webp 1200w","petit":"/assets/images/projets/portes-luxembourg-1-480.webp","w":1200,"h":900,"alt":"Luxembourg : porte coulissante mécanismes invisibles Anohid porte intérieure Mobilier design sur mesure Atelier JS"},{"src":"/assets/images/projets/portes-luxembourg-2-1400.webp","srcset":"/assets/images/projets/portes-luxembourg-2-800.webp 800w, /assets/images/projets/portes-luxembourg-2-1400.webp 1400w","petit":"/assets/images/projets/portes-luxembourg-2-800.webp","w":1400,"h":2101,"alt":"Luxembourg : porte coulissante mécanismes invisibles Anohid porte intérieure Mobilier design sur mesure Atelier JS"}],"verrieres-vesqueville":[{"src":"/assets/images/projets/verrieres-vesqueville-1-1200.webp","srcset":"/assets/images/projets/verrieres-vesqueville-1-480.webp 480w, /assets/images/projets/verrieres-vesqueville-1-800.webp 800w, /assets/images/projets/verrieres-vesqueville-1-1200.webp 1200w","petit":"/assets/images/projets/verrieres-vesqueville-1-480.webp","w":1200,"h":900,"alt":"Vesqueville, Vesqueville (Saint-Hubert) : verrière en acier brut"},{"src":"/assets/images/projets/verrieres-vesqueville-2-1400.webp","srcset":"/assets/images/projets/verrieres-vesqueville-2-800.webp 800w, /assets/images/projets/verrieres-vesqueville-2-1400.webp 1400w","petit":"/assets/images/projets/verrieres-vesqueville-2-800.webp","w":1400,"h":933,"alt":"Vesqueville, Vesqueville (Saint-Hubert) : verrière en acier brut"},{"src":"/assets/images/projets/verrieres-vesqueville-3-1400.webp","srcset":"/assets/images/projets/verrieres-vesqueville-3-800.webp 800w, /assets/images/projets/verrieres-vesqueville-3-1400.webp 1400w","petit":"/assets/images/projets/verrieres-vesqueville-3-800.webp","w":1400,"h":933,"alt":"Vesqueville, Vesqueville (Saint-Hubert) : verrière en acier brut"},{"src":"/assets/images/projets/verrieres-vesqueville-4-1400.webp","srcset":"/assets/images/projets/verrieres-vesqueville-4-800.webp 800w, /assets/images/projets/verrieres-vesqueville-4-1400.webp 1400w","petit":"/assets/images/projets/verrieres-vesqueville-4-800.webp","w":1400,"h":933,"alt":"Vesqueville, Vesqueville (Saint-Hubert) : verrière en acier brut"},{"src":"/assets/images/projets/verrieres-vesqueville-5-1400.webp","srcset":"/assets/images/projets/verrieres-vesqueville-5-800.webp 800w, /assets/images/projets/verrieres-vesqueville-5-1400.webp 1400w","petit":"/assets/images/projets/verrieres-vesqueville-5-800.webp","w":1400,"h":933,"alt":"Vesqueville, Vesqueville (Saint-Hubert) : verrière en acier brut"}],"verrieres-hives":[{"src":"/assets/images/projets/verrieres-hives-1-1200.webp","srcset":"/assets/images/projets/verrieres-hives-1-480.webp 480w, /assets/images/projets/verrieres-hives-1-800.webp 800w, /assets/images/projets/verrieres-hives-1-1200.webp 1200w","petit":"/assets/images/projets/verrieres-hives-1-480.webp","w":1200,"h":900,"alt":"Hives, Hives (La Roche-en-Ardenne) : verrière design acier verre Atelier JS L'ardenne autrement gîte chambres d'hôtes tables d'hôtes"},{"src":"/assets/images/projets/verrieres-hives-2-1400.webp","srcset":"/assets/images/projets/verrieres-hives-2-800.webp 800w, /assets/images/projets/verrieres-hives-2-1400.webp 1400w","petit":"/assets/images/projets/verrieres-hives-2-800.webp","w":1400,"h":933,"alt":"Hives, Hives (La Roche-en-Ardenne) : verrière design acier verre Atelier JS L'ardenne autrement gîte chambres d'hôtes tables d'hôtes"},{"src":"/assets/images/projets/verrieres-hives-3-1400.webp","srcset":"/assets/images/projets/verrieres-hives-3-800.webp 800w, /assets/images/projets/verrieres-hives-3-1400.webp 1400w","petit":"/assets/images/projets/verrieres-hives-3-800.webp","w":1400,"h":1050,"alt":"Hives, Hives (La Roche-en-Ardenne) : verrière design acier verre Atelier JS L'ardenne autrement gîte chambres d'hôtes tables d'hôtes"},{"src":"/assets/images/projets/verrieres-hives-4-1400.webp","srcset":"/assets/images/projets/verrieres-hives-4-800.webp 800w, /assets/images/projets/verrieres-hives-4-1400.webp 1400w","petit":"/assets/images/projets/verrieres-hives-4-800.webp","w":1400,"h":1050,"alt":"Hives, Hives (La Roche-en-Ardenne) : verrière design acier verre Atelier JS L'ardenne autrement gîte chambres d'hôtes tables d'hôtes"},{"src":"/assets/images/projets/verrieres-hives-5-1400.webp","srcset":"/assets/images/projets/verrieres-hives-5-800.webp 800w, /assets/images/projets/verrieres-hives-5-1400.webp 1400w","petit":"/assets/images/projets/verrieres-hives-5-800.webp","w":1400,"h":1867,"alt":"Hives, Hives (La Roche-en-Ardenne) : verrière design acier verre Atelier JS L'ardenne autrement gîte chambres d'hôtes tables d'hôtes"}],"verrieres-redoute":[{"src":"/assets/images/projets/verrieres-redoute-1-1200.webp","srcset":"/assets/images/projets/verrieres-redoute-1-480.webp 480w, /assets/images/projets/verrieres-redoute-1-800.webp 800w, /assets/images/projets/verrieres-redoute-1-1200.webp 1200w","petit":"/assets/images/projets/verrieres-redoute-1-480.webp","w":1200,"h":900,"alt":"Redouté, Saint-Hubert : réalisation Atelier JS"},{"src":"/assets/images/projets/verrieres-redoute-2-1400.webp","srcset":"/assets/images/projets/verrieres-redoute-2-800.webp 800w, /assets/images/projets/verrieres-redoute-2-1400.webp 1400w","petit":"/assets/images/projets/verrieres-redoute-2-800.webp","w":1400,"h":2101,"alt":"Redouté, Saint-Hubert : réalisation Atelier JS"},{"src":"/assets/images/projets/verrieres-redoute-3-1400.webp","srcset":"/assets/images/projets/verrieres-redoute-3-800.webp 800w, /assets/images/projets/verrieres-redoute-3-1400.webp 1400w","petit":"/assets/images/projets/verrieres-redoute-3-800.webp","w":1400,"h":2101,"alt":"Redouté, Saint-Hubert : réalisation Atelier JS"},{"src":"/assets/images/projets/verrieres-redoute-4-1400.webp","srcset":"/assets/images/projets/verrieres-redoute-4-800.webp 800w, /assets/images/projets/verrieres-redoute-4-1400.webp 1400w","petit":"/assets/images/projets/verrieres-redoute-4-800.webp","w":1400,"h":2101,"alt":"Redouté, Saint-Hubert : réalisation Atelier JS"},{"src":"/assets/images/projets/verrieres-redoute-5-1400.webp","srcset":"/assets/images/projets/verrieres-redoute-5-800.webp 800w, /assets/images/projets/verrieres-redoute-5-1400.webp 1400w","petit":"/assets/images/projets/verrieres-redoute-5-800.webp","w":1400,"h":2101,"alt":"Redouté, Saint-Hubert : réalisation Atelier JS"}],"verrieres-paliseul":[{"src":"/assets/images/projets/verrieres-paliseul-1-1200.webp","srcset":"/assets/images/projets/verrieres-paliseul-1-480.webp 480w, /assets/images/projets/verrieres-paliseul-1-800.webp 800w, /assets/images/projets/verrieres-paliseul-1-1200.webp 1200w","petit":"/assets/images/projets/verrieres-paliseul-1-480.webp","w":1200,"h":900,"alt":"Paliseul : mobilier de commerce Verrières en acier thermolaqué Vitrage sturcturé mobilier sur mesure design atelier js"},{"src":"/assets/images/projets/verrieres-paliseul-2-1400.webp","srcset":"/assets/images/projets/verrieres-paliseul-2-800.webp 800w, /assets/images/projets/verrieres-paliseul-2-1400.webp 1400w","petit":"/assets/images/projets/verrieres-paliseul-2-800.webp","w":1400,"h":1867,"alt":"Paliseul : mobilier de commerce Verrières en acier thermolaqué Vitrage sturcturé mobilier sur mesure design atelier js"},{"src":"/assets/images/projets/verrieres-paliseul-3-1400.webp","srcset":"/assets/images/projets/verrieres-paliseul-3-800.webp 800w, /assets/images/projets/verrieres-paliseul-3-1400.webp 1400w","petit":"/assets/images/projets/verrieres-paliseul-3-800.webp","w":1400,"h":1050,"alt":"Paliseul : mobilier de commerce Verrières en acier thermolaqué Vitrage sturcturé mobilier sur mesure design atelier js"},{"src":"/assets/images/projets/verrieres-paliseul-4-1400.webp","srcset":"/assets/images/projets/verrieres-paliseul-4-800.webp 800w, /assets/images/projets/verrieres-paliseul-4-1400.webp 1400w","petit":"/assets/images/projets/verrieres-paliseul-4-800.webp","w":1400,"h":1867,"alt":"Paliseul : mobilier de commerce Verrières en acier thermolaqué Vitrage sturcturé mobilier sur mesure design atelier js"},{"src":"/assets/images/projets/verrieres-paliseul-5-1400.webp","srcset":"/assets/images/projets/verrieres-paliseul-5-800.webp 800w, /assets/images/projets/verrieres-paliseul-5-1400.webp 1400w","petit":"/assets/images/projets/verrieres-paliseul-5-800.webp","w":1400,"h":788,"alt":"Paliseul : mobilier de commerce Verrières en acier thermolaqué Vitrage sturcturé mobilier sur mesure design atelier js"}],"verrieres-neufchateau":[{"src":"/assets/images/projets/verrieres-neufchateau-1-1200.webp","srcset":"/assets/images/projets/verrieres-neufchateau-1-480.webp 480w, /assets/images/projets/verrieres-neufchateau-1-800.webp 800w, /assets/images/projets/verrieres-neufchateau-1-1200.webp 1200w","petit":"/assets/images/projets/verrieres-neufchateau-1-480.webp","w":1200,"h":900,"alt":"Neufchâteau : mezzanine en acier brut avec garde-corps en acier/verre"},{"src":"/assets/images/projets/verrieres-neufchateau-2-1400.webp","srcset":"/assets/images/projets/verrieres-neufchateau-2-800.webp 800w, /assets/images/projets/verrieres-neufchateau-2-1400.webp 1400w","petit":"/assets/images/projets/verrieres-neufchateau-2-800.webp","w":1400,"h":2101,"alt":"Neufchâteau : mezzanine en acier brut avec garde-corps en acier/verre"},{"src":"/assets/images/projets/verrieres-neufchateau-3-1400.webp","srcset":"/assets/images/projets/verrieres-neufchateau-3-800.webp 800w, /assets/images/projets/verrieres-neufchateau-3-1400.webp 1400w","petit":"/assets/images/projets/verrieres-neufchateau-3-800.webp","w":1400,"h":933,"alt":"Neufchâteau : mezzanine en acier brut avec garde-corps en acier/verre"},{"src":"/assets/images/projets/verrieres-neufchateau-4-1400.webp","srcset":"/assets/images/projets/verrieres-neufchateau-4-800.webp 800w, /assets/images/projets/verrieres-neufchateau-4-1400.webp 1400w","petit":"/assets/images/projets/verrieres-neufchateau-4-800.webp","w":1400,"h":933,"alt":"Neufchâteau : mezzanine en acier brut avec garde-corps en acier/verre"},{"src":"/assets/images/projets/verrieres-neufchateau-5-1400.webp","srcset":"/assets/images/projets/verrieres-neufchateau-5-800.webp 800w, /assets/images/projets/verrieres-neufchateau-5-1400.webp 1400w","petit":"/assets/images/projets/verrieres-neufchateau-5-800.webp","w":1400,"h":933,"alt":"Neufchâteau : mezzanine en acier brut avec garde-corps en acier/verre"}],"verrieres-howald":[{"src":"/assets/images/projets/verrieres-howald-1-1200.webp","srcset":"/assets/images/projets/verrieres-howald-1-480.webp 480w, /assets/images/projets/verrieres-howald-1-800.webp 800w, /assets/images/projets/verrieres-howald-1-1200.webp 1200w","petit":"/assets/images/projets/verrieres-howald-1-480.webp","w":1200,"h":900,"alt":"Howald, Howald (Luxembourg) : verrière sur mesure Vitrage fumé Acier brut Verrière design Mobilier design sur mesure Atelier JS"},{"src":"/assets/images/projets/verrieres-howald-2-1400.webp","srcset":"/assets/images/projets/verrieres-howald-2-800.webp 800w, /assets/images/projets/verrieres-howald-2-1400.webp 1400w","petit":"/assets/images/projets/verrieres-howald-2-800.webp","w":1400,"h":2101,"alt":"Howald, Howald (Luxembourg) : verrière sur mesure Vitrage fumé Acier brut Verrière design Mobilier design sur mesure Atelier JS"},{"src":"/assets/images/projets/verrieres-howald-3-1400.webp","srcset":"/assets/images/projets/verrieres-howald-3-800.webp 800w, /assets/images/projets/verrieres-howald-3-1400.webp 1400w","petit":"/assets/images/projets/verrieres-howald-3-800.webp","w":1400,"h":2101,"alt":"Howald, Howald (Luxembourg) : verrière sur mesure Vitrage fumé Acier brut Verrière design Mobilier design sur mesure Atelier JS"},{"src":"/assets/images/projets/verrieres-howald-4-1400.webp","srcset":"/assets/images/projets/verrieres-howald-4-800.webp 800w, /assets/images/projets/verrieres-howald-4-1400.webp 1400w","petit":"/assets/images/projets/verrieres-howald-4-800.webp","w":1400,"h":2101,"alt":"Howald, Howald (Luxembourg) : verrière sur mesure Vitrage fumé Acier brut Verrière design Mobilier design sur mesure Atelier JS"}],"interieurs-saint-hubert":[{"src":"/assets/images/projets/interieurs-saint-hubert-1-1200.webp","srcset":"/assets/images/projets/interieurs-saint-hubert-1-480.webp 480w, /assets/images/projets/interieurs-saint-hubert-1-800.webp 800w, /assets/images/projets/interieurs-saint-hubert-1-1200.webp 1200w","petit":"/assets/images/projets/interieurs-saint-hubert-1-480.webp","w":1200,"h":900,"alt":"Saint-Hubert : réalisation Atelier JS"},{"src":"/assets/images/projets/interieurs-saint-hubert-2-1400.webp","srcset":"/assets/images/projets/interieurs-saint-hubert-2-800.webp 800w, /assets/images/projets/interieurs-saint-hubert-2-1400.webp 1400w","petit":"/assets/images/projets/interieurs-saint-hubert-2-800.webp","w":1400,"h":2101,"alt":"Saint-Hubert : réalisation Atelier JS"},{"src":"/assets/images/projets/interieurs-saint-hubert-3-1400.webp","srcset":"/assets/images/projets/interieurs-saint-hubert-3-800.webp 800w, /assets/images/projets/interieurs-saint-hubert-3-1400.webp 1400w","petit":"/assets/images/projets/interieurs-saint-hubert-3-800.webp","w":1400,"h":933,"alt":"Saint-Hubert : réalisation Atelier JS"},{"src":"/assets/images/projets/interieurs-saint-hubert-4-1400.webp","srcset":"/assets/images/projets/interieurs-saint-hubert-4-800.webp 800w, /assets/images/projets/interieurs-saint-hubert-4-1400.webp 1400w","petit":"/assets/images/projets/interieurs-saint-hubert-4-800.webp","w":1400,"h":933,"alt":"Saint-Hubert : réalisation Atelier JS"},{"src":"/assets/images/projets/interieurs-saint-hubert-5-1400.webp","srcset":"/assets/images/projets/interieurs-saint-hubert-5-800.webp 800w, /assets/images/projets/interieurs-saint-hubert-5-1400.webp 1400w","petit":"/assets/images/projets/interieurs-saint-hubert-5-800.webp","w":1400,"h":933,"alt":"Saint-Hubert : réalisation Atelier JS"}],"interieurs-nestor-martin":[{"src":"/assets/images/projets/interieurs-nestor-martin-1-1200.webp","srcset":"/assets/images/projets/interieurs-nestor-martin-1-480.webp 480w, /assets/images/projets/interieurs-nestor-martin-1-800.webp 800w, /assets/images/projets/interieurs-nestor-martin-1-1200.webp 1200w","petit":"/assets/images/projets/interieurs-nestor-martin-1-480.webp","w":1200,"h":900,"alt":"Nestor Martin, Saint-Hubert : réalisation Atelier JS"},{"src":"/assets/images/projets/interieurs-nestor-martin-2-1400.webp","srcset":"/assets/images/projets/interieurs-nestor-martin-2-800.webp 800w, /assets/images/projets/interieurs-nestor-martin-2-1400.webp 1400w","petit":"/assets/images/projets/interieurs-nestor-martin-2-800.webp","w":1400,"h":933,"alt":"Nestor Martin, Saint-Hubert : réalisation Atelier JS"},{"src":"/assets/images/projets/interieurs-nestor-martin-3-1400.webp","srcset":"/assets/images/projets/interieurs-nestor-martin-3-800.webp 800w, /assets/images/projets/interieurs-nestor-martin-3-1400.webp 1400w","petit":"/assets/images/projets/interieurs-nestor-martin-3-800.webp","w":1400,"h":933,"alt":"Nestor Martin, Saint-Hubert : réalisation Atelier JS"},{"src":"/assets/images/projets/interieurs-nestor-martin-4-1400.webp","srcset":"/assets/images/projets/interieurs-nestor-martin-4-800.webp 800w, /assets/images/projets/interieurs-nestor-martin-4-1400.webp 1400w","petit":"/assets/images/projets/interieurs-nestor-martin-4-800.webp","w":1400,"h":933,"alt":"Nestor Martin, Saint-Hubert : réalisation Atelier JS"},{"src":"/assets/images/projets/interieurs-nestor-martin-5-1400.webp","srcset":"/assets/images/projets/interieurs-nestor-martin-5-800.webp 800w, /assets/images/projets/interieurs-nestor-martin-5-1400.webp 1400w","petit":"/assets/images/projets/interieurs-nestor-martin-5-800.webp","w":1400,"h":933,"alt":"Nestor Martin, Saint-Hubert : réalisation Atelier JS"}],"interieurs-hives":[{"src":"/assets/images/projets/interieurs-hives-1-1200.webp","srcset":"/assets/images/projets/interieurs-hives-1-480.webp 480w, /assets/images/projets/interieurs-hives-1-800.webp 800w, /assets/images/projets/interieurs-hives-1-1200.webp 1200w","petit":"/assets/images/projets/interieurs-hives-1-480.webp","w":1200,"h":900,"alt":"Hives, Hives (La Roche-en-Ardenne) : mobilier de salle de bain en acier thermolaqué noir, éviers sur mesure, accessoires et miroir rétroéclairé. HIVES (La Roche-en-Ardenne) Gîte"},{"src":"/assets/images/projets/interieurs-hives-2-1400.webp","srcset":"/assets/images/projets/interieurs-hives-2-800.webp 800w, /assets/images/projets/interieurs-hives-2-1400.webp 1400w","petit":"/assets/images/projets/interieurs-hives-2-800.webp","w":1400,"h":935,"alt":"Hives, Hives (La Roche-en-Ardenne) : mobilier de salle de bain en acier thermolaqué noir, éviers sur mesure, accessoires et miroir rétroéclairé. HIVES (La Roche-en-Ardenne) Gîte"},{"src":"/assets/images/projets/interieurs-hives-3-1400.webp","srcset":"/assets/images/projets/interieurs-hives-3-800.webp 800w, /assets/images/projets/interieurs-hives-3-1400.webp 1400w","petit":"/assets/images/projets/interieurs-hives-3-800.webp","w":1400,"h":935,"alt":"Hives, Hives (La Roche-en-Ardenne) : mobilier de salle de bain en acier thermolaqué noir, éviers sur mesure, accessoires et miroir rétroéclairé. HIVES (La Roche-en-Ardenne) Gîte"},{"src":"/assets/images/projets/interieurs-hives-4-1400.webp","srcset":"/assets/images/projets/interieurs-hives-4-800.webp 800w, /assets/images/projets/interieurs-hives-4-1400.webp 1400w","petit":"/assets/images/projets/interieurs-hives-4-800.webp","w":1400,"h":935,"alt":"Hives, Hives (La Roche-en-Ardenne) : mobilier de salle de bain en acier thermolaqué noir, éviers sur mesure, accessoires et miroir rétroéclairé. HIVES (La Roche-en-Ardenne) Gîte"},{"src":"/assets/images/projets/interieurs-hives-5-1400.webp","srcset":"/assets/images/projets/interieurs-hives-5-800.webp 800w, /assets/images/projets/interieurs-hives-5-1400.webp 1400w","petit":"/assets/images/projets/interieurs-hives-5-800.webp","w":1400,"h":935,"alt":"Hives, Hives (La Roche-en-Ardenne) : mobilier de salle de bain en acier thermolaqué noir, éviers sur mesure, accessoires et miroir rétroéclairé. HIVES (La Roche-en-Ardenne) Gîte"}],"interieurs-vesqueville":[{"src":"/assets/images/projets/interieurs-vesqueville-1-1200.webp","srcset":"/assets/images/projets/interieurs-vesqueville-1-480.webp 480w, /assets/images/projets/interieurs-vesqueville-1-800.webp 800w, /assets/images/projets/interieurs-vesqueville-1-1200.webp 1200w","petit":"/assets/images/projets/interieurs-vesqueville-1-480.webp","w":1200,"h":900,"alt":"Vesqueville, Vesqueville (Saint-Hubert) : bibliothèque dédiée aux BD avec banquettes et tiroirs dissimulés en partie inférieure"},{"src":"/assets/images/projets/interieurs-vesqueville-2-1400.webp","srcset":"/assets/images/projets/interieurs-vesqueville-2-800.webp 800w, /assets/images/projets/interieurs-vesqueville-2-1400.webp 1400w","petit":"/assets/images/projets/interieurs-vesqueville-2-800.webp","w":1400,"h":1050,"alt":"Vesqueville, Vesqueville (Saint-Hubert) : bibliothèque dédiée aux BD avec banquettes et tiroirs dissimulés en partie inférieure"},{"src":"/assets/images/projets/interieurs-vesqueville-3-1400.webp","srcset":"/assets/images/projets/interieurs-vesqueville-3-800.webp 800w, /assets/images/projets/interieurs-vesqueville-3-1400.webp 1400w","petit":"/assets/images/projets/interieurs-vesqueville-3-800.webp","w":1400,"h":1867,"alt":"Vesqueville, Vesqueville (Saint-Hubert) : bibliothèque dédiée aux BD avec banquettes et tiroirs dissimulés en partie inférieure"},{"src":"/assets/images/projets/interieurs-vesqueville-4-1400.webp","srcset":"/assets/images/projets/interieurs-vesqueville-4-800.webp 800w, /assets/images/projets/interieurs-vesqueville-4-1400.webp 1400w","petit":"/assets/images/projets/interieurs-vesqueville-4-800.webp","w":1400,"h":1050,"alt":"Vesqueville, Vesqueville (Saint-Hubert) : bibliothèque dédiée aux BD avec banquettes et tiroirs dissimulés en partie inférieure"},{"src":"/assets/images/projets/interieurs-vesqueville-5-1400.webp","srcset":"/assets/images/projets/interieurs-vesqueville-5-800.webp 800w, /assets/images/projets/interieurs-vesqueville-5-1400.webp 1400w","petit":"/assets/images/projets/interieurs-vesqueville-5-800.webp","w":1400,"h":1050,"alt":"Vesqueville, Vesqueville (Saint-Hubert) : bibliothèque dédiée aux BD avec banquettes et tiroirs dissimulés en partie inférieure"}],"interieurs-la-roche":[{"src":"/assets/images/projets/interieurs-la-roche-1-1200.webp","srcset":"/assets/images/projets/interieurs-la-roche-1-480.webp 480w, /assets/images/projets/interieurs-la-roche-1-800.webp 800w, /assets/images/projets/interieurs-la-roche-1-1200.webp 1200w","petit":"/assets/images/projets/interieurs-la-roche-1-480.webp","w":1200,"h":900,"alt":"La Roche, La Roche-en-Ardenne : bardage de salle de bain en noyer massif, mobilier sur mesure rétroéclairé"},{"src":"/assets/images/projets/interieurs-la-roche-2-1400.webp","srcset":"/assets/images/projets/interieurs-la-roche-2-800.webp 800w, /assets/images/projets/interieurs-la-roche-2-1400.webp 1400w","petit":"/assets/images/projets/interieurs-la-roche-2-800.webp","w":1400,"h":933,"alt":"La Roche, La Roche-en-Ardenne : bardage de salle de bain en noyer massif, mobilier sur mesure rétroéclairé"},{"src":"/assets/images/projets/interieurs-la-roche-3-1400.webp","srcset":"/assets/images/projets/interieurs-la-roche-3-800.webp 800w, /assets/images/projets/interieurs-la-roche-3-1400.webp 1400w","petit":"/assets/images/projets/interieurs-la-roche-3-800.webp","w":1400,"h":933,"alt":"La Roche, La Roche-en-Ardenne : bardage de salle de bain en noyer massif, mobilier sur mesure rétroéclairé"},{"src":"/assets/images/projets/interieurs-la-roche-4-1400.webp","srcset":"/assets/images/projets/interieurs-la-roche-4-800.webp 800w, /assets/images/projets/interieurs-la-roche-4-1400.webp 1400w","petit":"/assets/images/projets/interieurs-la-roche-4-800.webp","w":1400,"h":933,"alt":"La Roche, La Roche-en-Ardenne : bardage de salle de bain en noyer massif, mobilier sur mesure rétroéclairé"},{"src":"/assets/images/projets/interieurs-la-roche-5-1400.webp","srcset":"/assets/images/projets/interieurs-la-roche-5-800.webp 800w, /assets/images/projets/interieurs-la-roche-5-1400.webp 1400w","petit":"/assets/images/projets/interieurs-la-roche-5-800.webp","w":1400,"h":2101,"alt":"La Roche, La Roche-en-Ardenne : bardage de salle de bain en noyer massif, mobilier sur mesure rétroéclairé"}],"interieurs-henzie":[{"src":"/assets/images/projets/interieurs-henzie-1-1200.webp","srcset":"/assets/images/projets/interieurs-henzie-1-480.webp 480w, /assets/images/projets/interieurs-henzie-1-800.webp 800w, /assets/images/projets/interieurs-henzie-1-1200.webp 1200w","petit":"/assets/images/projets/interieurs-henzie-1-480.webp","w":1200,"h":900,"alt":"Henzie, Saint-Hubert : meuble en acier brut ciré comportant des tiroirs de rangement et une banquette pour le public"},{"src":"/assets/images/projets/interieurs-henzie-2-1400.webp","srcset":"/assets/images/projets/interieurs-henzie-2-800.webp 800w, /assets/images/projets/interieurs-henzie-2-1400.webp 1400w","petit":"/assets/images/projets/interieurs-henzie-2-800.webp","w":1400,"h":933,"alt":"Henzie, Saint-Hubert : meuble en acier brut ciré comportant des tiroirs de rangement et une banquette pour le public"},{"src":"/assets/images/projets/interieurs-henzie-3-1400.webp","srcset":"/assets/images/projets/interieurs-henzie-3-800.webp 800w, /assets/images/projets/interieurs-henzie-3-1400.webp 1400w","petit":"/assets/images/projets/interieurs-henzie-3-800.webp","w":1400,"h":2101,"alt":"Henzie, Saint-Hubert : meuble en acier brut ciré comportant des tiroirs de rangement et une banquette pour le public"},{"src":"/assets/images/projets/interieurs-henzie-4-1400.webp","srcset":"/assets/images/projets/interieurs-henzie-4-800.webp 800w, /assets/images/projets/interieurs-henzie-4-1400.webp 1400w","petit":"/assets/images/projets/interieurs-henzie-4-800.webp","w":1400,"h":2101,"alt":"Henzie, Saint-Hubert : meuble en acier brut ciré comportant des tiroirs de rangement et une banquette pour le public"},{"src":"/assets/images/projets/interieurs-henzie-5-1400.webp","srcset":"/assets/images/projets/interieurs-henzie-5-800.webp 800w, /assets/images/projets/interieurs-henzie-5-1400.webp 1400w","petit":"/assets/images/projets/interieurs-henzie-5-800.webp","w":1400,"h":2101,"alt":"Henzie, Saint-Hubert : meuble en acier brut ciré comportant des tiroirs de rangement et une banquette pour le public"}],"interieurs-saint-leger":[{"src":"/assets/images/projets/interieurs-saint-leger-1-1200.webp","srcset":"/assets/images/projets/interieurs-saint-leger-1-480.webp 480w, /assets/images/projets/interieurs-saint-leger-1-800.webp 800w, /assets/images/projets/interieurs-saint-leger-1-1200.webp 1200w","petit":"/assets/images/projets/interieurs-saint-leger-1-480.webp","w":1200,"h":900,"alt":"Saint-Léger : meuble éviers réalisé avec une ancienne poutre en chêne massif"},{"src":"/assets/images/projets/interieurs-saint-leger-2-1400.webp","srcset":"/assets/images/projets/interieurs-saint-leger-2-800.webp 800w, /assets/images/projets/interieurs-saint-leger-2-1400.webp 1400w","petit":"/assets/images/projets/interieurs-saint-leger-2-800.webp","w":1400,"h":1867,"alt":"Saint-Léger : meuble éviers réalisé avec une ancienne poutre en chêne massif"},{"src":"/assets/images/projets/interieurs-saint-leger-3-1400.webp","srcset":"/assets/images/projets/interieurs-saint-leger-3-800.webp 800w, /assets/images/projets/interieurs-saint-leger-3-1400.webp 1400w","petit":"/assets/images/projets/interieurs-saint-leger-3-800.webp","w":1400,"h":1867,"alt":"Saint-Léger : meuble éviers réalisé avec une ancienne poutre en chêne massif"},{"src":"/assets/images/projets/interieurs-saint-leger-4-1400.webp","srcset":"/assets/images/projets/interieurs-saint-leger-4-800.webp 800w, /assets/images/projets/interieurs-saint-leger-4-1400.webp 1400w","petit":"/assets/images/projets/interieurs-saint-leger-4-800.webp","w":1400,"h":1867,"alt":"Saint-Léger : meuble éviers réalisé avec une ancienne poutre en chêne massif"},{"src":"/assets/images/projets/interieurs-saint-leger-5-1400.webp","srcset":"/assets/images/projets/interieurs-saint-leger-5-800.webp 800w, /assets/images/projets/interieurs-saint-leger-5-1400.webp 1400w","petit":"/assets/images/projets/interieurs-saint-leger-5-800.webp","w":1400,"h":1050,"alt":"Saint-Léger : meuble éviers réalisé avec une ancienne poutre en chêne massif"}],"interieurs-wierde":[{"src":"/assets/images/projets/interieurs-wierde-1-1200.webp","srcset":"/assets/images/projets/interieurs-wierde-1-480.webp 480w, /assets/images/projets/interieurs-wierde-1-800.webp 800w, /assets/images/projets/interieurs-wierde-1-1200.webp 1200w","petit":"/assets/images/projets/interieurs-wierde-1-480.webp","w":1200,"h":900,"alt":"Wierde, Wierde (Namur) : meuble de séparation avec dossiers suspendus, niches rétroéclairées, intégration du local imprimante"},{"src":"/assets/images/projets/interieurs-wierde-2-1400.webp","srcset":"/assets/images/projets/interieurs-wierde-2-800.webp 800w, /assets/images/projets/interieurs-wierde-2-1400.webp 1400w","petit":"/assets/images/projets/interieurs-wierde-2-800.webp","w":1400,"h":1050,"alt":"Wierde, Wierde (Namur) : meuble de séparation avec dossiers suspendus, niches rétroéclairées, intégration du local imprimante"},{"src":"/assets/images/projets/interieurs-wierde-3-1400.webp","srcset":"/assets/images/projets/interieurs-wierde-3-800.webp 800w, /assets/images/projets/interieurs-wierde-3-1400.webp 1400w","petit":"/assets/images/projets/interieurs-wierde-3-800.webp","w":1400,"h":1050,"alt":"Wierde, Wierde (Namur) : meuble de séparation avec dossiers suspendus, niches rétroéclairées, intégration du local imprimante"},{"src":"/assets/images/projets/interieurs-wierde-4-1400.webp","srcset":"/assets/images/projets/interieurs-wierde-4-800.webp 800w, /assets/images/projets/interieurs-wierde-4-1400.webp 1400w","petit":"/assets/images/projets/interieurs-wierde-4-800.webp","w":1400,"h":1050,"alt":"Wierde, Wierde (Namur) : meuble de séparation avec dossiers suspendus, niches rétroéclairées, intégration du local imprimante"},{"src":"/assets/images/projets/interieurs-wierde-5-1400.webp","srcset":"/assets/images/projets/interieurs-wierde-5-800.webp 800w, /assets/images/projets/interieurs-wierde-5-1400.webp 1400w","petit":"/assets/images/projets/interieurs-wierde-5-800.webp","w":1400,"h":1050,"alt":"Wierde, Wierde (Namur) : meuble de séparation avec dossiers suspendus, niches rétroéclairées, intégration du local imprimante"}],"exterieurs-saint-hubert":[{"src":"/assets/images/projets/exterieurs-saint-hubert-1-1200.webp","srcset":"/assets/images/projets/exterieurs-saint-hubert-1-480.webp 480w, /assets/images/projets/exterieurs-saint-hubert-1-800.webp 800w, /assets/images/projets/exterieurs-saint-hubert-1-1200.webp 1200w","petit":"/assets/images/projets/exterieurs-saint-hubert-1-480.webp","w":1200,"h":900,"alt":"Saint-Hubert : portail motorisé double ouvrant en acier corten et en chêne massif brut de sciage"},{"src":"/assets/images/projets/exterieurs-saint-hubert-2-1400.webp","srcset":"/assets/images/projets/exterieurs-saint-hubert-2-800.webp 800w, /assets/images/projets/exterieurs-saint-hubert-2-1400.webp 1400w","petit":"/assets/images/projets/exterieurs-saint-hubert-2-800.webp","w":1400,"h":1867,"alt":"Saint-Hubert : portail motorisé double ouvrant en acier corten et en chêne massif brut de sciage"},{"src":"/assets/images/projets/exterieurs-saint-hubert-3-1400.webp","srcset":"/assets/images/projets/exterieurs-saint-hubert-3-800.webp 800w, /assets/images/projets/exterieurs-saint-hubert-3-1400.webp 1400w","petit":"/assets/images/projets/exterieurs-saint-hubert-3-800.webp","w":1400,"h":1867,"alt":"Saint-Hubert : portail motorisé double ouvrant en acier corten et en chêne massif brut de sciage"},{"src":"/assets/images/projets/exterieurs-saint-hubert-4-1400.webp","srcset":"/assets/images/projets/exterieurs-saint-hubert-4-800.webp 800w, /assets/images/projets/exterieurs-saint-hubert-4-1400.webp 1400w","petit":"/assets/images/projets/exterieurs-saint-hubert-4-800.webp","w":1400,"h":1867,"alt":"Saint-Hubert : portail motorisé double ouvrant en acier corten et en chêne massif brut de sciage"},{"src":"/assets/images/projets/exterieurs-saint-hubert-5-1400.webp","srcset":"/assets/images/projets/exterieurs-saint-hubert-5-800.webp 800w, /assets/images/projets/exterieurs-saint-hubert-5-1400.webp 1400w","petit":"/assets/images/projets/exterieurs-saint-hubert-5-800.webp","w":1400,"h":1050,"alt":"Saint-Hubert : portail motorisé double ouvrant en acier corten et en chêne massif brut de sciage"}],"exterieurs-nollevaux":[{"src":"/assets/images/projets/exterieurs-nollevaux-1-1200.webp","srcset":"/assets/images/projets/exterieurs-nollevaux-1-480.webp 480w, /assets/images/projets/exterieurs-nollevaux-1-800.webp 800w, /assets/images/projets/exterieurs-nollevaux-1-1200.webp 1200w","petit":"/assets/images/projets/exterieurs-nollevaux-1-480.webp","w":1200,"h":900,"alt":"Nollevaux, Nollevaux (Paliseul) : mise en situation avant/après conception d'une terrasse, porche d'entrée et garde corps en acier métallisé et thermolaqué/chêne autoclavé. D"},{"src":"/assets/images/projets/exterieurs-nollevaux-2-1400.webp","srcset":"/assets/images/projets/exterieurs-nollevaux-2-800.webp 800w, /assets/images/projets/exterieurs-nollevaux-2-1400.webp 1400w","petit":"/assets/images/projets/exterieurs-nollevaux-2-800.webp","w":1400,"h":933,"alt":"Nollevaux, Nollevaux (Paliseul) : mise en situation avant/après conception d'une terrasse, porche d'entrée et garde corps en acier métallisé et thermolaqué/chêne autoclavé. D"},{"src":"/assets/images/projets/exterieurs-nollevaux-3-1400.webp","srcset":"/assets/images/projets/exterieurs-nollevaux-3-800.webp 800w, /assets/images/projets/exterieurs-nollevaux-3-1400.webp 1400w","petit":"/assets/images/projets/exterieurs-nollevaux-3-800.webp","w":1400,"h":2101,"alt":"Nollevaux, Nollevaux (Paliseul) : mise en situation avant/après conception d'une terrasse, porche d'entrée et garde corps en acier métallisé et thermolaqué/chêne autoclavé. D"},{"src":"/assets/images/projets/exterieurs-nollevaux-4-1400.webp","srcset":"/assets/images/projets/exterieurs-nollevaux-4-800.webp 800w, /assets/images/projets/exterieurs-nollevaux-4-1400.webp 1400w","petit":"/assets/images/projets/exterieurs-nollevaux-4-800.webp","w":1400,"h":2101,"alt":"Nollevaux, Nollevaux (Paliseul) : mise en situation avant/après conception d'une terrasse, porche d'entrée et garde corps en acier métallisé et thermolaqué/chêne autoclavé. D"},{"src":"/assets/images/projets/exterieurs-nollevaux-5-1400.webp","srcset":"/assets/images/projets/exterieurs-nollevaux-5-800.webp 800w, /assets/images/projets/exterieurs-nollevaux-5-1400.webp 1400w","petit":"/assets/images/projets/exterieurs-nollevaux-5-800.webp","w":1400,"h":2101,"alt":"Nollevaux, Nollevaux (Paliseul) : mise en situation avant/après conception d'une terrasse, porche d'entrée et garde corps en acier métallisé et thermolaqué/chêne autoclavé. D"}],"exterieurs-nassogne":[{"src":"/assets/images/projets/exterieurs-nassogne-1-1200.webp","srcset":"/assets/images/projets/exterieurs-nassogne-1-480.webp 480w, /assets/images/projets/exterieurs-nassogne-1-800.webp 800w, /assets/images/projets/exterieurs-nassogne-1-1200.webp 1200w","petit":"/assets/images/projets/exterieurs-nassogne-1-480.webp","w":1200,"h":900,"alt":"Nassogne : car-port en chêne massif, assemblages à l'ancienne (tenons et mortaises, chevillage en bois)"},{"src":"/assets/images/projets/exterieurs-nassogne-2-1400.webp","srcset":"/assets/images/projets/exterieurs-nassogne-2-800.webp 800w, /assets/images/projets/exterieurs-nassogne-2-1400.webp 1400w","petit":"/assets/images/projets/exterieurs-nassogne-2-800.webp","w":1400,"h":933,"alt":"Nassogne : car-port en chêne massif, assemblages à l'ancienne (tenons et mortaises, chevillage en bois)"},{"src":"/assets/images/projets/exterieurs-nassogne-3-1400.webp","srcset":"/assets/images/projets/exterieurs-nassogne-3-800.webp 800w, /assets/images/projets/exterieurs-nassogne-3-1400.webp 1400w","petit":"/assets/images/projets/exterieurs-nassogne-3-800.webp","w":1400,"h":1050,"alt":"Nassogne : car-port en chêne massif, assemblages à l'ancienne (tenons et mortaises, chevillage en bois)"},{"src":"/assets/images/projets/exterieurs-nassogne-4-1400.webp","srcset":"/assets/images/projets/exterieurs-nassogne-4-800.webp 800w, /assets/images/projets/exterieurs-nassogne-4-1400.webp 1400w","petit":"/assets/images/projets/exterieurs-nassogne-4-800.webp","w":1400,"h":1050,"alt":"Nassogne : car-port en chêne massif, assemblages à l'ancienne (tenons et mortaises, chevillage en bois)"}],"exterieurs-doradour":[{"src":"/assets/images/projets/exterieurs-doradour-1-1200.webp","srcset":"/assets/images/projets/exterieurs-doradour-1-480.webp 480w, /assets/images/projets/exterieurs-doradour-1-800.webp 800w, /assets/images/projets/exterieurs-doradour-1-1200.webp 1200w","petit":"/assets/images/projets/exterieurs-doradour-1-480.webp","w":1200,"h":900,"alt":"Doradour : portail sur mesure motorisé Acier thermolaqué métallisé Boite aux lettres sur mesure"},{"src":"/assets/images/projets/exterieurs-doradour-2-1400.webp","srcset":"/assets/images/projets/exterieurs-doradour-2-800.webp 800w, /assets/images/projets/exterieurs-doradour-2-1400.webp 1400w","petit":"/assets/images/projets/exterieurs-doradour-2-800.webp","w":1400,"h":933,"alt":"Doradour : portail sur mesure motorisé Acier thermolaqué métallisé Boite aux lettres sur mesure"},{"src":"/assets/images/projets/exterieurs-doradour-3-1400.webp","srcset":"/assets/images/projets/exterieurs-doradour-3-800.webp 800w, /assets/images/projets/exterieurs-doradour-3-1400.webp 1400w","petit":"/assets/images/projets/exterieurs-doradour-3-800.webp","w":1400,"h":2101,"alt":"Doradour : portail sur mesure motorisé Acier thermolaqué métallisé Boite aux lettres sur mesure"},{"src":"/assets/images/projets/exterieurs-doradour-4-1400.webp","srcset":"/assets/images/projets/exterieurs-doradour-4-800.webp 800w, /assets/images/projets/exterieurs-doradour-4-1400.webp 1400w","petit":"/assets/images/projets/exterieurs-doradour-4-800.webp","w":1400,"h":933,"alt":"Doradour : portail sur mesure motorisé Acier thermolaqué métallisé Boite aux lettres sur mesure"},{"src":"/assets/images/projets/exterieurs-doradour-5-1400.webp","srcset":"/assets/images/projets/exterieurs-doradour-5-800.webp 800w, /assets/images/projets/exterieurs-doradour-5-1400.webp 1400w","petit":"/assets/images/projets/exterieurs-doradour-5-800.webp","w":1400,"h":933,"alt":"Doradour : portail sur mesure motorisé Acier thermolaqué métallisé Boite aux lettres sur mesure"}],"objets-cave-a-vins":[{"src":"/assets/images/projets/objets-cave-a-vins-1-1200.webp","srcset":"/assets/images/projets/objets-cave-a-vins-1-480.webp 480w, /assets/images/projets/objets-cave-a-vins-1-800.webp 800w, /assets/images/projets/objets-cave-a-vins-1-1200.webp 1200w","petit":"/assets/images/projets/objets-cave-a-vins-1-480.webp","w":1200,"h":900,"alt":"Cave à vins, Hives (La Roche-en-Ardenne) : caves à vins, table d'hôtes l'Ardenne Autrement La Roche-en-Ardenne gîte"},{"src":"/assets/images/projets/objets-cave-a-vins-2-1400.webp","srcset":"/assets/images/projets/objets-cave-a-vins-2-800.webp 800w, /assets/images/projets/objets-cave-a-vins-2-1400.webp 1400w","petit":"/assets/images/projets/objets-cave-a-vins-2-800.webp","w":1400,"h":935,"alt":"Cave à vins, Hives (La Roche-en-Ardenne) : caves à vins, table d'hôtes l'Ardenne Autrement La Roche-en-Ardenne gîte"},{"src":"/assets/images/projets/objets-cave-a-vins-3-1400.webp","srcset":"/assets/images/projets/objets-cave-a-vins-3-800.webp 800w, /assets/images/projets/objets-cave-a-vins-3-1400.webp 1400w","petit":"/assets/images/projets/objets-cave-a-vins-3-800.webp","w":1400,"h":935,"alt":"Cave à vins, Hives (La Roche-en-Ardenne) : caves à vins, table d'hôtes l'Ardenne Autrement La Roche-en-Ardenne gîte"},{"src":"/assets/images/projets/objets-cave-a-vins-4-1400.webp","srcset":"/assets/images/projets/objets-cave-a-vins-4-800.webp 800w, /assets/images/projets/objets-cave-a-vins-4-1400.webp 1400w","petit":"/assets/images/projets/objets-cave-a-vins-4-800.webp","w":1400,"h":935,"alt":"Cave à vins, Hives (La Roche-en-Ardenne) : caves à vins, table d'hôtes l'Ardenne Autrement La Roche-en-Ardenne gîte"},{"src":"/assets/images/projets/objets-cave-a-vins-5-1400.webp","srcset":"/assets/images/projets/objets-cave-a-vins-5-800.webp 800w, /assets/images/projets/objets-cave-a-vins-5-1400.webp 1400w","petit":"/assets/images/projets/objets-cave-a-vins-5-800.webp","w":1400,"h":1867,"alt":"Cave à vins, Hives (La Roche-en-Ardenne) : caves à vins, table d'hôtes l'Ardenne Autrement La Roche-en-Ardenne gîte"}],"objets-table-douglas":[{"src":"/assets/images/projets/objets-table-douglas-1-1200.webp","srcset":"/assets/images/projets/objets-table-douglas-1-480.webp 480w, /assets/images/projets/objets-table-douglas-1-800.webp 800w, /assets/images/projets/objets-table-douglas-1-1200.webp 1200w","petit":"/assets/images/projets/objets-table-douglas-1-480.webp","w":1200,"h":900,"alt":"Table Douglas : réalisation Atelier JS"},{"src":"/assets/images/projets/objets-table-douglas-2-1400.webp","srcset":"/assets/images/projets/objets-table-douglas-2-800.webp 800w, /assets/images/projets/objets-table-douglas-2-1400.webp 1400w","petit":"/assets/images/projets/objets-table-douglas-2-800.webp","w":1400,"h":935,"alt":"Table Douglas : réalisation Atelier JS"},{"src":"/assets/images/projets/objets-table-douglas-3-1400.webp","srcset":"/assets/images/projets/objets-table-douglas-3-800.webp 800w, /assets/images/projets/objets-table-douglas-3-1400.webp 1400w","petit":"/assets/images/projets/objets-table-douglas-3-800.webp","w":1400,"h":935,"alt":"Table Douglas : réalisation Atelier JS"},{"src":"/assets/images/projets/objets-table-douglas-4-1400.webp","srcset":"/assets/images/projets/objets-table-douglas-4-800.webp 800w, /assets/images/projets/objets-table-douglas-4-1400.webp 1400w","petit":"/assets/images/projets/objets-table-douglas-4-800.webp","w":1400,"h":935,"alt":"Table Douglas : réalisation Atelier JS"},{"src":"/assets/images/projets/objets-table-douglas-5-1400.webp","srcset":"/assets/images/projets/objets-table-douglas-5-800.webp 800w, /assets/images/projets/objets-table-douglas-5-1400.webp 1400w","petit":"/assets/images/projets/objets-table-douglas-5-800.webp","w":1400,"h":935,"alt":"Table Douglas : réalisation Atelier JS"}],"objets-meuble-tv":[{"src":"/assets/images/projets/objets-meuble-tv-1-1200.webp","srcset":"/assets/images/projets/objets-meuble-tv-1-480.webp 480w, /assets/images/projets/objets-meuble-tv-1-800.webp 800w, /assets/images/projets/objets-meuble-tv-1-1200.webp 1200w","petit":"/assets/images/projets/objets-meuble-tv-1-480.webp","w":1200,"h":900,"alt":"Meuble TV : mobilier sur mesure Meuble TV Acier brut Mobilier design Atelier JS Ferronnerie Menuiserie"},{"src":"/assets/images/projets/objets-meuble-tv-2-1400.webp","srcset":"/assets/images/projets/objets-meuble-tv-2-800.webp 800w, /assets/images/projets/objets-meuble-tv-2-1400.webp 1400w","petit":"/assets/images/projets/objets-meuble-tv-2-800.webp","w":1400,"h":2101,"alt":"Meuble TV : mobilier sur mesure Meuble TV Acier brut Mobilier design Atelier JS Ferronnerie Menuiserie"}],"objets-table-et-buffet-en-noyer":[{"src":"/assets/images/projets/objets-table-et-buffet-en-noyer-1-1200.webp","srcset":"/assets/images/projets/objets-table-et-buffet-en-noyer-1-480.webp 480w, /assets/images/projets/objets-table-et-buffet-en-noyer-1-800.webp 800w, /assets/images/projets/objets-table-et-buffet-en-noyer-1-1200.webp 1200w","petit":"/assets/images/projets/objets-table-et-buffet-en-noyer-1-480.webp","w":1200,"h":900,"alt":"Table et buffet en noyer : réalisation Atelier JS"},{"src":"/assets/images/projets/objets-table-et-buffet-en-noyer-2-1400.webp","srcset":"/assets/images/projets/objets-table-et-buffet-en-noyer-2-800.webp 800w, /assets/images/projets/objets-table-et-buffet-en-noyer-2-1400.webp 1400w","petit":"/assets/images/projets/objets-table-et-buffet-en-noyer-2-800.webp","w":1400,"h":1050,"alt":"Table et buffet en noyer : réalisation Atelier JS"}]},"projets":{"escaliers-vesqueville":{"titre":"Vesqueville","lieu":"Vesqueville (Saint-Hubert)","legende":"Chêne massif et acier thermolaqué noir mat : limon excentré, palier de départ en chêne et mezzanine en tôle perforée, dans une ancienne ferme ardennaise."},"escaliers-mirwart":{"titre":"Mirwart","lieu":"Mirwart (Saint-Hubert)","legende":"Un escalier épuré, réalisé avec de vieilles poutres en chêne récupérées sur le chantier."},"escaliers-lamoline":{"titre":"Lamoline","lieu":"Lamoline","legende":"Marches en chêne et garde-corps en acier noir à lignes croisées."},"escaliers-viville":{"titre":"Viville","lieu":"Viville (Arlon)","legende":"Une maison au design épuré, un plafond en béton brut, des murs dissymétriques, et un escalier en tôle perforée et chêne."},"escaliers-strassen":{"titre":"Strassen","lieu":"Strassen (Luxembourg)","legende":"Escalier « suspendu » en tôle d'acier pliée, thermolaquée blanc : un dessin minimaliste et épuré."},"escaliers-howald":{"titre":"Howald","lieu":"Howald (Luxembourg)","legende":"Un escalier en béton habillé de céramique et de métal, avec un garde-corps en tôle brute."},"escaliers-esch-sur-alzette":{"titre":"Esch-sur-Alzette","lieu":"Esch-sur-Alzette (Luxembourg)","legende":"Escalier balancé semi-suspendu en acier brut ciré, pour un immeuble à appartements du centre d'Esch-sur-Alzette."},"escaliers-thimister":{"titre":"Thimister","lieu":"Thimister","legende":"En deux parties : un départ en chêne massif avec rangements intégrés, puis la tôle pliée et le garde-corps en acier thermolaqué blanc mat."},"escaliers-habergy":{"titre":"Habergy","lieu":"Habergy (Messancy)","legende":"Escalier suspendu sur structure métallique brute, marches en chêne massif, pour une habitation et un bureau d'architecture."},"escaliers-awenne":{"titre":"Awenne","lieu":"Awenne (Saint-Hubert)","legende":"Escalier en acier noir dans une rénovation aux poutres apparentes."},"portes-lorcy":{"titre":"Lorcy","lieu":"Saint-Hubert","legende":"Porte coulissante de grandes dimensions en acier brut ciré et chêne massif brut de sciage."},"portes-hives":{"titre":"Hives","lieu":"Hives (La Roche-en-Ardenne)","legende":"Portes invisibles Arlu, dont une revêtue de chêne massif, pour les chambres d'hôtes L'Ardenne Autrement."},"portes-howald":{"titre":"Howald","lieu":"Howald (Luxembourg)","legende":"Portes Arlu Invisidoor toute hauteur, feuilles de porte stratifiées."},"portes-luxembourg":{"titre":"Luxembourg","lieu":"Luxembourg","legende":"Porte coulissante à mécanisme invisible, poignée sur mesure en acier thermolaqué, façade stratifiée."},"verrieres-vesqueville":{"titre":"Vesqueville","lieu":"Vesqueville (Saint-Hubert)","legende":"Verrière et porte à pivot en acier brut, dans un mur de pierre."},"verrieres-hives":{"titre":"Hives","lieu":"Hives (La Roche-en-Ardenne)","legende":"Verrière en acier et verre entre la cuisine et la table d'hôtes de L'Ardenne Autrement."},"verrieres-redoute":{"titre":"Redouté","lieu":"Saint-Hubert","legende":"Rénovation en plein cœur de Saint-Hubert : verrières, escalier et cuisine. Photos : mathieup.com."},"verrieres-paliseul":{"titre":"Paliseul","lieu":"Paliseul","legende":"Mobilier de commerce et verrières en acier thermolaqué, vitrage structuré."},"verrieres-neufchateau":{"titre":"Neufchâteau","lieu":"Neufchâteau","legende":"Mezzanine en acier brut, garde-corps en acier et verre, verrière sous l'escalier."},"verrieres-howald":{"titre":"Howald","lieu":"Howald (Luxembourg)","legende":"Verrière coulissante sur mesure en acier brut, vitrage fumé."},"interieurs-saint-hubert":{"titre":"Saint-Hubert","lieu":"Saint-Hubert","legende":"Cuisine en acier brut et chêne."},"interieurs-nestor-martin":{"titre":"Nestor Martin","lieu":"Saint-Hubert","legende":"Cuisine sous verrière, entre briques, acier et bois."},"interieurs-hives":{"titre":"Hives","lieu":"Hives (La Roche-en-Ardenne)","legende":"Chambres d'hôtes L'Ardenne Autrement : salles de bain en acier thermolaqué noir, éviers sur mesure, têtes de lit rétroéclairées en bois."},"interieurs-vesqueville":{"titre":"Vesqueville","lieu":"Vesqueville (Saint-Hubert)","legende":"Bibliothèque modulable pour un passionné de BD, avec banquettes et tiroirs dissimulés."},"interieurs-la-roche":{"titre":"La Roche","lieu":"La Roche-en-Ardenne","legende":"Bardage de salle de bain en noyer massif et mobilier sur mesure rétroéclairé."},"interieurs-henzie":{"titre":"Henzie","lieu":"Saint-Hubert","legende":"Meuble en acier brut ciré entre le hall et la salle de musique, avec tiroirs et banquette pour le public."},"interieurs-saint-leger":{"titre":"Saint-Léger","lieu":"Saint-Léger","legende":"Meuble éviers réalisé dans une ancienne poutre en chêne massif."},"interieurs-wierde":{"titre":"Wierde","lieu":"Wierde (Namur)","legende":"Aménagement complet d'un espace de bureau (banque AXA) : meuble de séparation à dossiers suspendus, niches rétroéclairées."},"exterieurs-saint-hubert":{"titre":"Saint-Hubert","lieu":"Saint-Hubert","legende":"Portail motorisé double ouvrant en acier Corten et chêne massif brut de sciage, accordé au style de la maison."},"exterieurs-nollevaux":{"titre":"Nollevaux","lieu":"Nollevaux (Paliseul)","legende":"Terrasse périphérique en acier thermolaqué et chêne massif autoclavé, avec porche d'entrée et garde-corps, d'abord mise en situation en 3D."},"exterieurs-nassogne":{"titre":"Nassogne","lieu":"Nassogne","legende":"Car-port en chêne massif assemblé à l'ancienne : tenons, mortaises et chevillage."},"exterieurs-doradour":{"titre":"Doradour","lieu":"","legende":"Portail motorisé en acier métallisé et thermolaqué, boîte aux lettres intégrée et clavier à code."},"objets-cave-a-vins":{"titre":"Cave à vins","lieu":"Hives (La Roche-en-Ardenne)","legende":"Cave à vins pour la table d'hôtes L'Ardenne Autrement."},"objets-table-douglas":{"titre":"Table Douglas","lieu":"","legende":"Grande table en douglas massif."},"objets-meuble-tv":{"titre":"Meuble TV","lieu":"","legende":"Meuble TV sur mesure en acier brut."},"objets-table-et-buffet-en-noyer":{"titre":"Table et buffet en noyer","lieu":"","legende":"Table et buffet en noyer."}}}</script>
+<section class="appel bande-acier" id="fin">
+  <div class="conteneur appel-grille">
+    <div>
+      <h2 class="appel-titre" data-anime="lignes">Venez voir votre pièce <span class="accent-clair">à l&#39;atelier.</span></h2>
+      <p data-anime>Pendant la fabrication, vous pouvez passer à Saint-Hubert voir avancer votre escalier, votre verrière ou votre meuble, avant la pose.</p>
+      <p class="appel-actions" data-anime>
+        <a href="/contact#demande" class="bouton" data-libelle="Contact" data-survol="magnetique">Parler de votre projet</a>
+        <a class="bouton bouton--clair-contour" href="tel:+3261255289">Appeler le 061 255 289</a>
+      </p>
+    </div>
+    <svg class="appel-marches" data-fx="trace" data-effet="trait" viewBox="0 0 400 300" aria-hidden="true" fill="none">
+      <path data-fx-trait d="M10 290 H80 V250 H150 V210 H220 V170 H290 V130 H360 V90 H392"/>
+      <path data-fx-trait d="M40 290 L392 40"/>
+      <path data-fx-trait class="appel-cote" d="M10 296 V284 M392 296 V284 M10 290 H392"/>
+    </svg>
+  </div>
+</section>
+</main>
+<footer class="pied" id="pied">
+  <div class="conteneur pied-grille">
+    <div class="pied-marque">
+      <img src="/assets/images/logo-blanc-240.png" srcset="/assets/images/logo-blanc-240.png 240w, /assets/images/logo-blanc-480.png 480w" sizes="168px" alt="Atelier JS" width="168" height="32" loading="lazy">
+      <p class="pied-ligne">Bois · acier · pierre</p>
+      <p>Rue de la Teinture 47, 6870 Saint-Hubert</p>
+    </div>
+    <div>
+      <p class="pied-titre">L&#39;atelier</p>
+      <ul class="pied-contacts">
+        <li><span>Standard</span> <a href="tel:+3261255289">061 255 289</a> <span class="selectionnable">info@atelierjs.be</span></li>
+        <li><span>Julien Schautteet</span> <a href="tel:+32497297519">0497 297 519</a> <span class="selectionnable">julien@atelierjs.be</span></li><li><span>Sébastien Poncelet</span> <a href="tel:+32470108425">0470 108 425</a> <span class="selectionnable">sebastien@atelierjs.be</span></li>
+      </ul>
+    </div>
+    <nav aria-label="Sommaire">
+      <p class="pied-titre">Sommaire</p>
+      <ul><li><a href="/" data-libelle="Accueil">Accueil</a></li><li><a href="/realisations" data-libelle="Réalisations" aria-current="page">Réalisations</a></li><li><a href="/savoir-faire" data-libelle="Savoir-faire">Savoir-faire</a></li><li><a href="/atelier" data-libelle="L&#39;atelier">L&#39;atelier</a></li><li><a href="/contact" data-libelle="Contact">Contact</a></li></ul>
+    </nav>
+    <div>
+      <p class="pied-titre">Réseaux</p>
+      <ul><li><a href="https://www.instagram.com/menuiserie.atelierjs/" target="_blank" rel="noopener" aria-label="Instagram (s&#39;ouvre dans un nouvel onglet)">Instagram</a></li><li><a href="https://www.facebook.com/menuiserie.atelierjs/" target="_blank" rel="noopener" aria-label="Facebook (s&#39;ouvre dans un nouvel onglet)">Facebook</a></li><li><a href="https://www.linkedin.com/company/atelierjs/" target="_blank" rel="noopener" aria-label="LinkedIn (s&#39;ouvre dans un nouvel onglet)">LinkedIn</a></li>
+        <li><a href="#haut" data-sans-transition>Retour en haut</a></li></ul>
+    </div>
+  </div>
+  <div class="conteneur pied-bas">
+    <p>Mentions légales · à compléter</p>
+    <p>Politique de confidentialité · à compléter</p>
+    <p>Maquette de présentation : les formulaires sont simulés, rien n&#39;est envoyé.</p>
+    <p>© Atelier JS</p>
+  </div>
+</footer>
+<div data-barre-fixe>
+  <a class="bouton bouton--contour" href="tel:+3261255289">Appeler</a>
+  <a class="bouton" href="/contact#demande" data-libelle="Contact">Parler de votre projet</a>
+</div>
+</body>
+</html>
