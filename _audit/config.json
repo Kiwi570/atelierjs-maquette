@@ -1,6 +1,22 @@
 {
   "siteActuel": "www.atelierjs.be",
-  "pagesTypes": ["/", "/realisations", "/savoir-faire", "/atelier", "/contact"],
-  "effets": ["trait", "avant-apres", "carte-chantiers", "porte"],
-  "grille": { "dispenses": {} }
+  "pagesTypes": [
+    "/",
+    "/realisations",
+    "/savoir-faire",
+    "/atelier",
+    "/contact"
+  ],
+  "effets": [
+    "trait",
+    "loupe",
+    "avant-apres",
+    "carte-chantiers",
+    "porte",
+    "ruban",
+    "nuancier"
+  ],
+  "grille": {
+    "dispenses": {}
+  }
 }

@@ -1,0 +1,80 @@
+[
+  {
+    "cle": "chene-brut",
+    "nom": "Chêne massif brut de sciage",
+    "filtre": "chene",
+    "vu": "Porte coulissante, Lorcy"
+  },
+  {
+    "cle": "chene-autoclave",
+    "nom": "Chêne autoclavé",
+    "filtre": "chene",
+    "vu": "Terrasse, Nollevaux"
+  },
+  {
+    "cle": "poutres",
+    "nom": "Poutres de récupération",
+    "projet": "escaliers-mirwart",
+    "vu": "Escalier, Mirwart"
+  },
+  {
+    "cle": "noyer",
+    "nom": "Noyer",
+    "filtre": "noyer-douglas",
+    "vu": "Table et buffet en noyer"
+  },
+  {
+    "cle": "douglas",
+    "nom": "Douglas",
+    "projet": "objets-table-douglas",
+    "vu": "Grande table en douglas"
+  },
+  {
+    "cle": "acier-brut",
+    "nom": "Acier brut ciré",
+    "filtre": "acier-brut",
+    "vu": "Escalier, Esch-sur-Alzette"
+  },
+  {
+    "cle": "thermolaque",
+    "nom": "Acier thermolaqué",
+    "filtre": "thermolaque",
+    "vu": "Salles de bain, Hives"
+  },
+  {
+    "cle": "corten",
+    "nom": "Acier Corten",
+    "projet": "exterieurs-saint-hubert",
+    "vu": "Portail, Saint-Hubert"
+  },
+  {
+    "cle": "tole-pliee",
+    "nom": "Tôle pliée",
+    "filtre": "tole",
+    "vu": "Escalier, Strassen"
+  },
+  {
+    "cle": "tole-perforee",
+    "nom": "Tôle perforée",
+    "filtre": "tole",
+    "vu": "Escalier, Viville"
+  },
+  {
+    "cle": "verre",
+    "nom": "Verre clair, fumé ou structuré",
+    "filtre": "verre",
+    "vu": "Verrières, Paliseul"
+  },
+  {
+    "cle": "ceramique",
+    "nom": "Céramique",
+    "projet": "escaliers-howald",
+    "vu": "Escalier, Howald"
+  },
+  {
+    "cle": "pierre",
+    "nom": "Pierre",
+    "projet": "verrieres-vesqueville",
+    "vu": "Verrière, Vesqueville"
+  }
+]

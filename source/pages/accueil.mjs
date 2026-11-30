@@ -25,10 +25,13 @@ export default (c) => {
     </p>
     <p class="ouv-info ouv-anime" data-info-cle><span>${c.t('accueil.hero.info')}</span> <a href="tel:${c.site.contact.telephoneLien}">${c.t('accueil.hero.telephone')}</a></p>
   </div>
-  <div class="ouv-visuel" data-iris-centre>
-    ${c.media({ nom: 'accueil-ouverture', alt: alt(c, 'accueil-ouverture'), cadrage: '50% 46%', priorite: true, classe: 'ouv-media', sizes: '(max-width: 760px) 100vw, 46vw', attrs: 'data-fx="parallaxe" data-fx-force="7"' })}
+  <div class="ouv-visuel" data-iris-centre data-loupe data-effet="loupe" data-grille="manipuler">
+    ${c.media({ nom: 'accueil-ouverture-trait', alt: '', cadrage: '50% 46%', priorite: true, classe: 'ouv-media ouv-trait', sizes: '(max-width: 760px) 100vw, 46vw', attrs: 'data-fx="parallaxe" data-fx-force="7" aria-hidden="true"' })}
+    ${c.media({ nom: 'accueil-ouverture', alt: alt(c, 'accueil-ouverture'), cadrage: '50% 46%', priorite: true, classe: 'ouv-media ouv-piece', sizes: '(max-width: 760px) 100vw, 46vw', attrs: 'data-fx="parallaxe" data-fx-force="7"' })}
+    <span class="loupe-cadre" aria-hidden="true"><span class="loupe-anneau"><i></i><i></i><i></i><i></i></span></span>
+    <p class="loupe-aide" aria-hidden="true"><span class="loupe-aide-souris">${c.t('accueil.hero.loupeSouris')}</span><span class="loupe-aide-doigt">${c.t('accueil.hero.loupeDoigt')}</span></p>
     <span class="cadre-trace" aria-hidden="true"><i class="ct ct--h" data-effet="trait"></i><i class="ct ct--d"></i><i class="ct ct--b"></i><i class="ct ct--g"></i></span>
-    <span class="cote cote--h" aria-hidden="true"><span class="cote-repere"></span></span><span class="cote cote--v" aria-hidden="true"></span>
+    <span class="cote cote--h" aria-hidden="true"><span class="cote-repere"></span></span><span class="cote cote--v" aria-hidden="true"><span class="cote-repere"></span></span>
     <p class="ouv-legende">${c.t('accueil.hero.legende')}</p>
   </div>
 </section>

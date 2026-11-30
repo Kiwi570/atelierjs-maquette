@@ -18,6 +18,10 @@ function photo(c, nom) {
   return { src, srcset: f.largeurs.map((l) => `/assets/images/${nom}-${l}.webp ${l}w`).join(', '), petit: `/assets/images/${nom}-${petit}.webp`, w: d.largeur, h: d.hauteur, alt: f.alt };
 }
 
+/* Filtre par matière : groupes tirés des légendes, chacun avec son échantillon du nuancier. */
+const MATIERES = ['chene', 'acier-brut', 'thermolaque', 'tole', 'verre', 'noyer-douglas'];
+const ECH = { chene: 'chene-brut', 'acier-brut': 'acier-brut', thermolaque: 'thermolaque', tole: 'tole-perforee', verre: 'verre', 'noyer-douglas': 'noyer' };
+
 export default (c) => {
   const projets = c.donnees.realisations;
   const familles = c.donnees.familles;
@@ -48,13 +52,20 @@ export default (c) => {
 </section>
 
 <section class="liste conteneur" id="liste">
-  <div class="filtres" role="group" aria-label="${c.s('realisations.filtres')}" data-anime>
-    <button type="button" class="filtre" data-filtre="" aria-pressed="true">${c.t('realisations.tout')} <span>${projets.length}</span></button>
-    ${familles.map((f) => html`<button type="button" class="filtre" data-filtre="${f.cle}" aria-pressed="false">${f.nom} <span>${projets.filter((p) => p.famille === f.cle).length}</span></button>`)}
+  <div class="filtres-bloc">
+    <p class="filtres-titre" aria-hidden="true">${c.t('realisations.famille')}</p>
+    <div class="filtres" role="group" aria-label="${c.s('realisations.filtres')}" data-anime>
+      <button type="button" class="filtre" data-filtre="" aria-pressed="true">${c.t('realisations.tout')} <span>${projets.length}</span></button>
+      ${familles.map((f) => html`<button type="button" class="filtre" data-filtre="${f.cle}" aria-pressed="false">${f.nom} <span>${projets.filter((p) => p.famille === f.cle).length}</span></button>`)}
+    </div>
+    <p class="filtres-titre" aria-hidden="true">${c.t('realisations.matiere')}</p>
+    <div class="filtres filtres--matiere" role="group" aria-label="${c.s('realisations.filtresMatiere')}" data-anime>
+      ${MATIERES.map((m) => html`<button type="button" class="filtre filtre--matiere" data-filtre-matiere="${m}" aria-pressed="false"><i class="filtre-ech" style="background-image:url('/assets/images/nuancier/${ECH[m]}-96.webp')" aria-hidden="true"></i>${c.t(`realisations.matieres.${m}`)} <span>${projets.filter((p) => (p.matieres || []).includes(m)).length}</span></button>`)}
+    </div>
   </div>
   <p class="liste-compte" aria-live="polite" data-compte data-modele="${c.s('realisations.compte')}" data-modele-un="${c.s('realisations.compteUn')}">${c.t('realisations.compte', { n: projets.length })}</p>
   <ul class="grille-projets" data-grille-projets>
-    ${projets.map((p, i) => html`<li class="projet" id="${p.id}" data-famille="${p.famille}">
+    ${projets.map((p, i) => html`<li class="projet" id="${p.id}" data-famille="${p.famille}" data-matieres="${(p.matieres || []).join(' ')}">
       <button type="button" class="projet-bouton" data-ouvrir="${p.id}" aria-label="${c.s('realisations.ouvrir', { titre: p.titre })}">
         ${c.media({ nom: p.photos[0], alt: alt(c, p.photos[0]), classe: 'projet-media', sizes: '(max-width: 560px) 100vw, (max-width: 1000px) 50vw, 33vw', attrs: `data-anime="rideau" style="--delai:${(i % 3) * 0.1}s"` })}
         <span class="projet-photos">${c.t('realisations.photos', { n: galeries[p.id].length })}</span>
@@ -64,6 +75,7 @@ export default (c) => {
       <p class="projet-legende">${p.legende}</p>
     </li>`)}
   </ul>
+  <p class="liste-vide" data-liste-vide hidden>${c.t('realisations.aucun')}</p>
 </section>
 
 <div class="visionneuse" data-visionneuse data-recouvrement hidden role="dialog" aria-modal="true" aria-label="${c.s('realisations.visionneuse')}">

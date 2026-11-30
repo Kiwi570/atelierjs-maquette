@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="fr" data-v="2" data-curseur>
+<html lang="fr" data-v="3" data-curseur>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -34,14 +34,14 @@ if (alt) location.replace(new URL(alt.href).pathname + location.search + locatio
 setTimeout(function () { if (!d.classList.contains('demarre')) d.classList.add('secours'); }, 2000);
 })();</script>
 <link rel="preload" href="/assets/polices/archivo-var.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/css/socle.css?v=2">
-<link rel="stylesheet" href="/assets/css/site.css?v=2">
-<link rel="modulepreload" href="/assets/js/site.js?v=2">
-<link rel="modulepreload" href="/assets/js/socle/index.js?v=2">
+<link rel="stylesheet" href="/assets/css/socle.css?v=3">
+<link rel="stylesheet" href="/assets/css/site.css?v=3">
+<link rel="modulepreload" href="/assets/js/site.js?v=3">
+<link rel="modulepreload" href="/assets/js/socle/index.js?v=3">
 <script src="/assets/vendor/gsap.min.js" defer></script>
 <script src="/assets/vendor/ScrollTrigger.min.js" defer></script>
 <script src="/assets/vendor/SplitText.min.js" defer></script>
-<script type="module" src="/assets/js/site.js?v=2"></script>
+<script type="module" src="/assets/js/site.js?v=3"></script>
 <meta name="theme-color" content="#F2F0EB">
 <link rel="icon" href="/assets/images/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png">
@@ -182,13 +182,20 @@ setTimeout(function () { if (!d.classList.contains('demarre')) d.classList.add('
   </div>
 </section>
 <section class="liste conteneur" id="liste">
-  <div class="filtres" role="group" aria-label="Filtrer par famille" data-anime>
-    <button type="button" class="filtre" data-filtre="" aria-pressed="true">Tout <span>36</span></button>
-    <button type="button" class="filtre" data-filtre="escaliers" aria-pressed="false">Escaliers <span>10</span></button><button type="button" class="filtre" data-filtre="portes" aria-pressed="false">Portes <span>4</span></button><button type="button" class="filtre" data-filtre="verrieres" aria-pressed="false">Verrières <span>6</span></button><button type="button" class="filtre" data-filtre="interieurs" aria-pressed="false">Intérieurs <span>8</span></button><button type="button" class="filtre" data-filtre="exterieurs" aria-pressed="false">Extérieurs <span>4</span></button><button type="button" class="filtre" data-filtre="objets" aria-pressed="false">Objets <span>4</span></button>
+  <div class="filtres-bloc">
+    <p class="filtres-titre" aria-hidden="true">Famille</p>
+    <div class="filtres" role="group" aria-label="Filtrer par famille" data-anime>
+      <button type="button" class="filtre" data-filtre="" aria-pressed="true">Tout <span>36</span></button>
+      <button type="button" class="filtre" data-filtre="escaliers" aria-pressed="false">Escaliers <span>10</span></button><button type="button" class="filtre" data-filtre="portes" aria-pressed="false">Portes <span>4</span></button><button type="button" class="filtre" data-filtre="verrieres" aria-pressed="false">Verrières <span>6</span></button><button type="button" class="filtre" data-filtre="interieurs" aria-pressed="false">Intérieurs <span>8</span></button><button type="button" class="filtre" data-filtre="exterieurs" aria-pressed="false">Extérieurs <span>4</span></button><button type="button" class="filtre" data-filtre="objets" aria-pressed="false">Objets <span>4</span></button>
+    </div>
+    <p class="filtres-titre" aria-hidden="true">Matière</p>
+    <div class="filtres filtres--matiere" role="group" aria-label="Filtrer par matière" data-anime>
+      <button type="button" class="filtre filtre--matiere" data-filtre-matiere="chene" aria-pressed="false"><i class="filtre-ech" style="background-image:url('/assets/images/nuancier/chene-brut-96.webp')" aria-hidden="true"></i>Chêne <span>13</span></button><button type="button" class="filtre filtre--matiere" data-filtre-matiere="acier-brut" aria-pressed="false"><i class="filtre-ech" style="background-image:url('/assets/images/nuancier/acier-brut-96.webp')" aria-hidden="true"></i>Acier brut <span>14</span></button><button type="button" class="filtre filtre--matiere" data-filtre-matiere="thermolaque" aria-pressed="false"><i class="filtre-ech" style="background-image:url('/assets/images/nuancier/thermolaque-96.webp')" aria-hidden="true"></i>Acier thermolaqué <span>8</span></button><button type="button" class="filtre filtre--matiere" data-filtre-matiere="tole" aria-pressed="false"><i class="filtre-ech" style="background-image:url('/assets/images/nuancier/tole-perforee-96.webp')" aria-hidden="true"></i>Tôle pliée ou perforée <span>5</span></button><button type="button" class="filtre filtre--matiere" data-filtre-matiere="verre" aria-pressed="false"><i class="filtre-ech" style="background-image:url('/assets/images/nuancier/verre-96.webp')" aria-hidden="true"></i>Verre <span>7</span></button><button type="button" class="filtre filtre--matiere" data-filtre-matiere="noyer-douglas" aria-pressed="false"><i class="filtre-ech" style="background-image:url('/assets/images/nuancier/noyer-96.webp')" aria-hidden="true"></i>Noyer et douglas <span>3</span></button>
+    </div>
   </div>
   <p class="liste-compte" aria-live="polite" data-compte data-modele="{n} réalisations" data-modele-un="1 réalisation">36 réalisations</p>
   <ul class="grille-projets" data-grille-projets>
-    <li class="projet" id="escaliers-vesqueville" data-famille="escaliers">
+    <li class="projet" id="escaliers-vesqueville" data-famille="escaliers" data-matieres="chene thermolaque tole">
       <button type="button" class="projet-bouton" data-ouvrir="escaliers-vesqueville" aria-label="Voir les photos de Vesqueville">
         <figure class="media projet-media" data-anime="rideau" style="--delai:0s" style="--cadrage:50% 50%">
   <picture>
@@ -200,7 +207,7 @@ setTimeout(function () { if (!d.classList.contains('demarre')) d.classList.add('
       <p class="projet-famille">Escaliers<span class="projet-lieu"> · Vesqueville (Saint-Hubert)</span></p>
       <h2 class="projet-titre">Vesqueville</h2>
       <p class="projet-legende">Chêne massif et acier thermolaqué noir mat : limon excentré, palier de départ en chêne et mezzanine en tôle perforée, dans une ancienne ferme ardennaise.</p>
-    </li><li class="projet" id="escaliers-mirwart" data-famille="escaliers">
+    </li><li class="projet" id="escaliers-mirwart" data-famille="escaliers" data-matieres="chene">
       <button type="button" class="projet-bouton" data-ouvrir="escaliers-mirwart" aria-label="Voir les photos de Mirwart">
         <figure class="media projet-media" data-anime="rideau" style="--delai:0.1s" style="--cadrage:50% 50%">
   <picture>
@@ -212,7 +219,7 @@ setTimeout(function () { if (!d.classList.contains('demarre')) d.classList.add('
       <p class="projet-famille">Escaliers<span class="projet-lieu"> · Mirwart (Saint-Hubert)</span></p>
       <h2 class="projet-titre">Mirwart</h2>
       <p class="projet-legende">Un escalier épuré, réalisé avec de vieilles poutres en chêne récupérées sur le chantier.</p>
-    </li><li class="projet" id="escaliers-lamoline" data-famille="escaliers">
+    </li><li class="projet" id="escaliers-lamoline" data-famille="escaliers" data-matieres="chene acier-brut">
       <button type="button" class="projet-bouton" data-ouvrir="escaliers-lamoline" aria-label="Voir les photos de Lamoline">
         <figure class="media projet-media" data-anime="rideau" style="--delai:0.2s" style="--cadrage:50% 50%">
   <picture>
@@ -224,7 +231,7 @@ setTimeout(function () { if (!d.classList.contains('demarre')) d.classList.add('
       <p class="projet-famille">Escaliers</p>
       <h2 class="projet-titre">Lamoline</h2>
       <p class="projet-legende">Marches en chêne et garde-corps en acier noir à lignes croisées.</p>
-    </li><li class="projet" id="escaliers-viville" data-famille="escaliers">
+    </li><li class="projet" id="escaliers-viville" data-famille="escaliers" data-matieres="chene tole">
       <button type="button" class="projet-bouton" data-ouvrir="escaliers-viville" aria-label="Voir les photos de Viville">
         <figure class="media projet-media" data-anime="rideau" style="--delai:0s" style="--cadrage:50% 50%">
   <picture>
@@ -236,7 +243,7 @@ setTimeout(function () { if (!d.classList.contains('demarre')) d.classList.add('
       <p class="projet-famille">Escaliers<span class="projet-lieu"> · Viville (Arlon)</span></p>
       <h2 class="projet-titre">Viville</h2>
       <p class="projet-legende">Une maison au design épuré, un plafond en béton brut, des murs dissymétriques, et un escalier en tôle perforée et chêne.</p>
-    </li><li class="projet" id="escaliers-strassen" data-famille="escaliers">
+    </li><li class="projet" id="escaliers-strassen" data-famille="escaliers" data-matieres="thermolaque tole">
       <button type="button" class="projet-bouton" data-ouvrir="escaliers-strassen" aria-label="Voir les photos de Strassen">
         <figure class="media projet-media" data-anime="rideau" style="--delai:0.1s" style="--cadrage:50% 50%">
   <picture>
@@ -248,7 +255,7 @@ setTimeout(function () { if (!d.classList.contains('demarre')) d.classList.add('
       <p class="projet-famille">Escaliers<span class="projet-lieu"> · Strassen (Luxembourg)</span></p>
       <h2 class="projet-titre">Strassen</h2>
       <p class="projet-legende">Escalier « suspendu » en tôle d&#39;acier pliée, thermolaquée blanc : un dessin minimaliste et épuré.</p>
-    </li><li class="projet" id="escaliers-howald" data-famille="escaliers">
+    </li><li class="projet" id="escaliers-howald" data-famille="escaliers" data-matieres="acier-brut tole">
       <button type="button" class="projet-bouton" data-ouvrir="escaliers-howald" aria-label="Voir les photos de Howald">
         <figure class="media projet-media" data-anime="rideau" style="--delai:0.2s" style="--cadrage:50% 50%">
   <picture>
@@ -260,7 +267,7 @@ setTimeout(function () { if (!d.classList.contains('demarre')) d.classList.add('
       <p class="projet-famille">Escaliers<span class="projet-lieu"> · Howald (Luxembourg)</span></p>
       <h2 class="projet-titre">Howald</h2>
       <p class="projet-legende">Un escalier en béton habillé de céramique et de métal, avec un garde-corps en tôle brute.</p>
-    </li><li class="projet" id="escaliers-esch-sur-alzette" data-famille="escaliers">
+    </li><li class="projet" id="escaliers-esch-sur-alzette" data-famille="escaliers" data-matieres="acier-brut">
       <button type="button" class="projet-bouton" data-ouvrir="escaliers-esch-sur-alzette" aria-label="Voir les photos de Esch-sur-Alzette">
         <figure class="media projet-media" data-anime="rideau" style="--delai:0s" style="--cadrage:50% 50%">
   <picture>
@@ -272,7 +279,7 @@ setTimeout(function () { if (!d.classList.contains('demarre')) d.classList.add('
       <p class="projet-famille">Escaliers<span class="projet-lieu"> · Esch-sur-Alzette (Luxembourg)</span></p>
       <h2 class="projet-titre">Esch-sur-Alzette</h2>
       <p class="projet-legende">Escalier balancé semi-suspendu en acier brut ciré, pour un immeuble à appartements du centre d&#39;Esch-sur-Alzette.</p>
-    </li><li class="projet" id="escaliers-thimister" data-famille="escaliers">
+    </li><li class="projet" id="escaliers-thimister" data-famille="escaliers" data-matieres="chene thermolaque tole">
       <button type="button" class="projet-bouton" data-ouvrir="escaliers-thimister" aria-label="Voir les photos de Thimister">
         <figure class="media projet-media" data-anime="rideau" style="--delai:0.1s" style="--cadrage:50% 50%">
   <picture>
@@ -284,7 +291,7 @@ setTimeout(function () { if (!d.classList.contains('demarre')) d.classList.add('
       <p class="projet-famille">Escaliers</p>
       <h2 class="projet-titre">Thimister</h2>
       <p class="projet-legende">En deux parties : un départ en chêne massif avec rangements intégrés, puis la tôle pliée et le garde-corps en acier thermolaqué blanc mat.</p>
-    </li><li class="projet" id="escaliers-habergy" data-famille="escaliers">
+    </li><li class="projet" id="escaliers-habergy" data-famille="escaliers" data-matieres="chene acier-brut">
       <button type="button" class="projet-bouton" data-ouvrir="escaliers-habergy" aria-label="Voir les photos de Habergy">
         <figure class="media projet-media" data-anime="rideau" style="--delai:0.2s" style="--cadrage:50% 50%">
   <picture>
@@ -296,7 +303,7 @@ setTimeout(function () { if (!d.classList.contains('demarre')) d.classList.add('
       <p class="projet-famille">Escaliers<span class="projet-lieu"> · Habergy (Messancy)</span></p>
       <h2 class="projet-titre">Habergy</h2>
       <p class="projet-legende">Escalier suspendu sur structure métallique brute, marches en chêne massif, pour une habitation et un bureau d&#39;architecture.</p>
-    </li><li class="projet" id="escaliers-awenne" data-famille="escaliers">
+    </li><li class="projet" id="escaliers-awenne" data-famille="escaliers" data-matieres="acier-brut">
       <button type="button" class="projet-bouton" data-ouvrir="escaliers-awenne" aria-label="Voir les photos de Awenne">
         <figure class="media projet-media" data-anime="rideau" style="--delai:0s" style="--cadrage:50% 50%">
   <picture>
@@ -308,7 +315,7 @@ setTimeout(function () { if (!d.classList.contains('demarre')) d.classList.add('
       <p class="projet-famille">Escaliers<span class="projet-lieu"> · Awenne (Saint-Hubert)</span></p>
       <h2 class="projet-titre">Awenne</h2>
       <p class="projet-legende">Escalier en acier noir dans une rénovation aux poutres apparentes.</p>
-    </li><li class="projet" id="portes-lorcy" data-famille="portes">
+    </li><li class="projet" id="portes-lorcy" data-famille="portes" data-matieres="chene acier-brut">
       <button type="button" class="projet-bouton" data-ouvrir="portes-lorcy" aria-label="Voir les photos de Lorcy">
         <figure class="media projet-media" data-anime="rideau" style="--delai:0.1s" style="--cadrage:50% 50%">
   <picture>
@@ -320,7 +327,7 @@ setTimeout(function () { if (!d.classList.contains('demarre')) d.classList.add('
       <p class="projet-famille">Portes<span class="projet-lieu"> · Saint-Hubert</span></p>
       <h2 class="projet-titre">Lorcy</h2>
       <p class="projet-legende">Porte coulissante de grandes dimensions en acier brut ciré et chêne massif brut de sciage.</p>
-    </li><li class="projet" id="portes-hives" data-famille="portes">
+    </li><li class="projet" id="portes-hives" data-famille="portes" data-matieres="chene">
       <button type="button" class="projet-bouton" data-ouvrir="portes-hives" aria-label="Voir les photos de Hives">
         <figure class="media projet-media" data-anime="rideau" style="--delai:0.2s" style="--cadrage:50% 50%">
   <picture>
@@ -332,7 +339,7 @@ setTimeout(function () { if (!d.classList.contains('demarre')) d.classList.add('
       <p class="projet-famille">Portes<span class="projet-lieu"> · Hives (La Roche-en-Ardenne)</span></p>
       <h2 class="projet-titre">Hives</h2>
       <p class="projet-legende">Portes invisibles Arlu, dont une revêtue de chêne massif, pour les chambres d&#39;hôtes L&#39;Ardenne Autrement.</p>
-    </li><li class="projet" id="portes-howald" data-famille="portes">
+    </li><li class="projet" id="portes-howald" data-famille="portes" data-matieres="">
       <button type="button" class="projet-bouton" data-ouvrir="portes-howald" aria-label="Voir les photos de Howald">
         <figure class="media projet-media" data-anime="rideau" style="--delai:0s" style="--cadrage:50% 50%">
   <picture>
@@ -344,7 +351,7 @@ setTimeout(function () { if (!d.classList.contains('demarre')) d.classList.add('
       <p class="projet-famille">Portes<span class="projet-lieu"> · Howald (Luxembourg)</span></p>
       <h2 class="projet-titre">Howald</h2>
       <p class="projet-legende">Portes Arlu Invisidoor toute hauteur, feuilles de porte stratifiées.</p>
-    </li><li class="projet" id="portes-luxembourg" data-famille="portes">
+    </li><li class="projet" id="portes-luxembourg" data-famille="portes" data-matieres="thermolaque">
       <button type="button" class="projet-bouton" data-ouvrir="portes-luxembourg" aria-label="Voir les photos de Luxembourg">
         <figure class="media projet-media" data-anime="rideau" style="--delai:0.1s" style="--cadrage:50% 50%">
   <picture>
@@ -356,7 +363,7 @@ setTimeout(function () { if (!d.classList.contains('demarre')) d.classList.add('
       <p class="projet-famille">Portes</p>
       <h2 class="projet-titre">Luxembourg</h2>
       <p class="projet-legende">Porte coulissante à mécanisme invisible, poignée sur mesure en acier thermolaqué, façade stratifiée.</p>
-    </li><li class="projet" id="verrieres-vesqueville" data-famille="verrieres">
+    </li><li class="projet" id="verrieres-vesqueville" data-famille="verrieres" data-matieres="acier-brut verre">
       <button type="button" class="projet-bouton" data-ouvrir="verrieres-vesqueville" aria-label="Voir les photos de Vesqueville">
         <figure class="media projet-media" data-anime="rideau" style="--delai:0.2s" style="--cadrage:50% 50%">
   <picture>
@@ -368,7 +375,7 @@ setTimeout(function () { if (!d.classList.contains('demarre')) d.classList.add('
       <p class="projet-famille">Verrières<span class="projet-lieu"> · Vesqueville (Saint-Hubert)</span></p>
       <h2 class="projet-titre">Vesqueville</h2>
       <p class="projet-legende">Verrière et porte à pivot en acier brut, dans un mur de pierre.</p>
-    </li><li class="projet" id="verrieres-hives" data-famille="verrieres">
+    </li><li class="projet" id="verrieres-hives" data-famille="verrieres" data-matieres="acier-brut verre">
       <button type="button" class="projet-bouton" data-ouvrir="verrieres-hives" aria-label="Voir les photos de Hives">
         <figure class="media projet-media" data-anime="rideau" style="--delai:0s" style="--cadrage:50% 50%">
   <picture>
@@ -380,7 +387,7 @@ setTimeout(function () { if (!d.classList.contains('demarre')) d.classList.add('
       <p class="projet-famille">Verrières<span class="projet-lieu"> · Hives (La Roche-en-Ardenne)</span></p>
       <h2 class="projet-titre">Hives</h2>
       <p class="projet-legende">Verrière en acier et verre entre la cuisine et la table d&#39;hôtes de L&#39;Ardenne Autrement.</p>
-    </li><li class="projet" id="verrieres-redoute" data-famille="verrieres">
+    </li><li class="projet" id="verrieres-redoute" data-famille="verrieres" data-matieres="verre">
       <button type="button" class="projet-bouton" data-ouvrir="verrieres-redoute" aria-label="Voir les photos de Redouté">
         <figure class="media projet-media" data-anime="rideau" style="--delai:0.1s" style="--cadrage:50% 50%">
   <picture>
@@ -392,7 +399,7 @@ setTimeout(function () { if (!d.classList.contains('demarre')) d.classList.add('
       <p class="projet-famille">Verrières<span class="projet-lieu"> · Saint-Hubert</span></p>
       <h2 class="projet-titre">Redouté</h2>
       <p class="projet-legende">Rénovation en plein cœur de Saint-Hubert : verrières, escalier et cuisine. Photos : mathieup.com.</p>
-    </li><li class="projet" id="verrieres-paliseul" data-famille="verrieres">
+    </li><li class="projet" id="verrieres-paliseul" data-famille="verrieres" data-matieres="thermolaque verre">
       <button type="button" class="projet-bouton" data-ouvrir="verrieres-paliseul" aria-label="Voir les photos de Paliseul">
         <figure class="media projet-media" data-anime="rideau" style="--delai:0.2s" style="--cadrage:50% 50%">
   <picture>
@@ -404,7 +411,7 @@ setTimeout(function () { if (!d.classList.contains('demarre')) d.classList.add('
       <p class="projet-famille">Verrières</p>
       <h2 class="projet-titre">Paliseul</h2>
       <p class="projet-legende">Mobilier de commerce et verrières en acier thermolaqué, vitrage structuré.</p>
-    </li><li class="projet" id="verrieres-neufchateau" data-famille="verrieres">
+    </li><li class="projet" id="verrieres-neufchateau" data-famille="verrieres" data-matieres="acier-brut verre">
       <button type="button" class="projet-bouton" data-ouvrir="verrieres-neufchateau" aria-label="Voir les photos de Neufchâteau">
         <figure class="media projet-media" data-anime="rideau" style="--delai:0s" style="--cadrage:50% 50%">
   <picture>
@@ -416,7 +423,7 @@ setTimeout(function () { if (!d.classList.contains('demarre')) d.classList.add('
       <p class="projet-famille">Verrières</p>
       <h2 class="projet-titre">Neufchâteau</h2>
       <p class="projet-legende">Mezzanine en acier brut, garde-corps en acier et verre, verrière sous l&#39;escalier.</p>
-    </li><li class="projet" id="verrieres-howald" data-famille="verrieres">
+    </li><li class="projet" id="verrieres-howald" data-famille="verrieres" data-matieres="acier-brut verre">
       <button type="button" class="projet-bouton" data-ouvrir="verrieres-howald" aria-label="Voir les photos de Howald">
         <figure class="media projet-media" data-anime="rideau" style="--delai:0.1s" style="--cadrage:50% 50%">
   <picture>
@@ -428,7 +435,7 @@ setTimeout(function () { if (!d.classList.contains('demarre')) d.classList.add('
       <p class="projet-famille">Verrières<span class="projet-lieu"> · Howald (Luxembourg)</span></p>
       <h2 class="projet-titre">Howald</h2>
       <p class="projet-legende">Verrière coulissante sur mesure en acier brut, vitrage fumé.</p>
-    </li><li class="projet" id="interieurs-saint-hubert" data-famille="interieurs">
+    </li><li class="projet" id="interieurs-saint-hubert" data-famille="interieurs" data-matieres="chene acier-brut">
       <button type="button" class="projet-bouton" data-ouvrir="interieurs-saint-hubert" aria-label="Voir les photos de Saint-Hubert">
         <figure class="media projet-media" data-anime="rideau" style="--delai:0.2s" style="--cadrage:50% 50%">
   <picture>
@@ -440,7 +447,7 @@ setTimeout(function () { if (!d.classList.contains('demarre')) d.classList.add('
       <p class="projet-famille">Intérieurs</p>
       <h2 class="projet-titre">Saint-Hubert</h2>
       <p class="projet-legende">Cuisine en acier brut et chêne.</p>
-    </li><li class="projet" id="interieurs-nestor-martin" data-famille="interieurs">
+    </li><li class="projet" id="interieurs-nestor-martin" data-famille="interieurs" data-matieres="acier-brut verre">
       <button type="button" class="projet-bouton" data-ouvrir="interieurs-nestor-martin" aria-label="Voir les photos de Nestor Martin">
         <figure class="media projet-media" data-anime="rideau" style="--delai:0s" style="--cadrage:50% 50%">
   <picture>
@@ -452,7 +459,7 @@ setTimeout(function () { if (!d.classList.contains('demarre')) d.classList.add('
       <p class="projet-famille">Intérieurs<span class="projet-lieu"> · Saint-Hubert</span></p>
       <h2 class="projet-titre">Nestor Martin</h2>
       <p class="projet-legende">Cuisine sous verrière, entre briques, acier et bois.</p>
-    </li><li class="projet" id="interieurs-hives" data-famille="interieurs">
+    </li><li class="projet" id="interieurs-hives" data-famille="interieurs" data-matieres="thermolaque">
       <button type="button" class="projet-bouton" data-ouvrir="interieurs-hives" aria-label="Voir les photos de Hives">
         <figure class="media projet-media" data-anime="rideau" style="--delai:0.1s" style="--cadrage:50% 50%">
   <picture>
@@ -464,7 +471,7 @@ setTimeout(function () { if (!d.classList.contains('demarre')) d.classList.add('
       <p class="projet-famille">Intérieurs<span class="projet-lieu"> · Hives (La Roche-en-Ardenne)</span></p>
       <h2 class="projet-titre">Hives</h2>
       <p class="projet-legende">Chambres d&#39;hôtes L&#39;Ardenne Autrement : salles de bain en acier thermolaqué noir, éviers sur mesure, têtes de lit rétroéclairées en bois.</p>
-    </li><li class="projet" id="interieurs-vesqueville" data-famille="interieurs">
+    </li><li class="projet" id="interieurs-vesqueville" data-famille="interieurs" data-matieres="">
       <button type="button" class="projet-bouton" data-ouvrir="interieurs-vesqueville" aria-label="Voir les photos de Vesqueville">
         <figure class="media projet-media" data-anime="rideau" style="--delai:0.2s" style="--cadrage:50% 50%">
   <picture>
@@ -476,7 +483,7 @@ setTimeout(function () { if (!d.classList.contains('demarre')) d.classList.add('
       <p class="projet-famille">Intérieurs<span class="projet-lieu"> · Vesqueville (Saint-Hubert)</span></p>
       <h2 class="projet-titre">Vesqueville</h2>
       <p class="projet-legende">Bibliothèque modulable pour un passionné de BD, avec banquettes et tiroirs dissimulés.</p>
-    </li><li class="projet" id="interieurs-la-roche" data-famille="interieurs">
+    </li><li class="projet" id="interieurs-la-roche" data-famille="interieurs" data-matieres="noyer-douglas">
       <button type="button" class="projet-bouton" data-ouvrir="interieurs-la-roche" aria-label="Voir les photos de La Roche">
         <figure class="media projet-media" data-anime="rideau" style="--delai:0s" style="--cadrage:50% 50%">
   <picture>
@@ -488,7 +495,7 @@ setTimeout(function () { if (!d.classList.contains('demarre')) d.classList.add('
       <p class="projet-famille">Intérieurs<span class="projet-lieu"> · La Roche-en-Ardenne</span></p>
       <h2 class="projet-titre">La Roche</h2>
       <p class="projet-legende">Bardage de salle de bain en noyer massif et mobilier sur mesure rétroéclairé.</p>
-    </li><li class="projet" id="interieurs-henzie" data-famille="interieurs">
+    </li><li class="projet" id="interieurs-henzie" data-famille="interieurs" data-matieres="acier-brut">
       <button type="button" class="projet-bouton" data-ouvrir="interieurs-henzie" aria-label="Voir les photos de Henzie">
         <figure class="media projet-media" data-anime="rideau" style="--delai:0.1s" style="--cadrage:50% 50%">
   <picture>
@@ -500,7 +507,7 @@ setTimeout(function () { if (!d.classList.contains('demarre')) d.classList.add('
       <p class="projet-famille">Intérieurs<span class="projet-lieu"> · Saint-Hubert</span></p>
       <h2 class="projet-titre">Henzie</h2>
       <p class="projet-legende">Meuble en acier brut ciré entre le hall et la salle de musique, avec tiroirs et banquette pour le public.</p>
-    </li><li class="projet" id="interieurs-saint-leger" data-famille="interieurs">
+    </li><li class="projet" id="interieurs-saint-leger" data-famille="interieurs" data-matieres="chene">
       <button type="button" class="projet-bouton" data-ouvrir="interieurs-saint-leger" aria-label="Voir les photos de Saint-Léger">
         <figure class="media projet-media" data-anime="rideau" style="--delai:0.2s" style="--cadrage:50% 50%">
   <picture>
@@ -512,7 +519,7 @@ setTimeout(function () { if (!d.classList.contains('demarre')) d.classList.add('
       <p class="projet-famille">Intérieurs</p>
       <h2 class="projet-titre">Saint-Léger</h2>
       <p class="projet-legende">Meuble éviers réalisé dans une ancienne poutre en chêne massif.</p>
-    </li><li class="projet" id="interieurs-wierde" data-famille="interieurs">
+    </li><li class="projet" id="interieurs-wierde" data-famille="interieurs" data-matieres="">
       <button type="button" class="projet-bouton" data-ouvrir="interieurs-wierde" aria-label="Voir les photos de Wierde">
         <figure class="media projet-media" data-anime="rideau" style="--delai:0s" style="--cadrage:50% 50%">
   <picture>
@@ -524,7 +531,7 @@ setTimeout(function () { if (!d.classList.contains('demarre')) d.classList.add('
       <p class="projet-famille">Intérieurs<span class="projet-lieu"> · Wierde (Namur)</span></p>
       <h2 class="projet-titre">Wierde</h2>
       <p class="projet-legende">Aménagement complet d&#39;un espace de bureau (banque AXA) : meuble de séparation à dossiers suspendus, niches rétroéclairées.</p>
-    </li><li class="projet" id="exterieurs-saint-hubert" data-famille="exterieurs">
+    </li><li class="projet" id="exterieurs-saint-hubert" data-famille="exterieurs" data-matieres="chene">
       <button type="button" class="projet-bouton" data-ouvrir="exterieurs-saint-hubert" aria-label="Voir les photos de Saint-Hubert">
         <figure class="media projet-media" data-anime="rideau" style="--delai:0.1s" style="--cadrage:50% 50%">
   <picture>
@@ -536,7 +543,7 @@ setTimeout(function () { if (!d.classList.contains('demarre')) d.classList.add('
       <p class="projet-famille">Extérieurs</p>
       <h2 class="projet-titre">Saint-Hubert</h2>
       <p class="projet-legende">Portail motorisé double ouvrant en acier Corten et chêne massif brut de sciage, accordé au style de la maison.</p>
-    </li><li class="projet" id="exterieurs-nollevaux" data-famille="exterieurs">
+    </li><li class="projet" id="exterieurs-nollevaux" data-famille="exterieurs" data-matieres="chene thermolaque">
       <button type="button" class="projet-bouton" data-ouvrir="exterieurs-nollevaux" aria-label="Voir les photos de Nollevaux">
         <figure class="media projet-media" data-anime="rideau" style="--delai:0.2s" style="--cadrage:50% 50%">
   <picture>
@@ -548,7 +555,7 @@ setTimeout(function () { if (!d.classList.contains('demarre')) d.classList.add('
       <p class="projet-famille">Extérieurs<span class="projet-lieu"> · Nollevaux (Paliseul)</span></p>
       <h2 class="projet-titre">Nollevaux</h2>
       <p class="projet-legende">Terrasse périphérique en acier thermolaqué et chêne massif autoclavé, avec porche d&#39;entrée et garde-corps, d&#39;abord mise en situation en 3D.</p>
-    </li><li class="projet" id="exterieurs-nassogne" data-famille="exterieurs">
+    </li><li class="projet" id="exterieurs-nassogne" data-famille="exterieurs" data-matieres="chene">
       <button type="button" class="projet-bouton" data-ouvrir="exterieurs-nassogne" aria-label="Voir les photos de Nassogne">
         <figure class="media projet-media" data-anime="rideau" style="--delai:0s" style="--cadrage:50% 50%">
   <picture>
@@ -560,7 +567,7 @@ setTimeout(function () { if (!d.classList.contains('demarre')) d.classList.add('
       <p class="projet-famille">Extérieurs</p>
       <h2 class="projet-titre">Nassogne</h2>
       <p class="projet-legende">Car-port en chêne massif assemblé à l&#39;ancienne : tenons, mortaises et chevillage.</p>
-    </li><li class="projet" id="exterieurs-doradour" data-famille="exterieurs">
+    </li><li class="projet" id="exterieurs-doradour" data-famille="exterieurs" data-matieres="thermolaque">
       <button type="button" class="projet-bouton" data-ouvrir="exterieurs-doradour" aria-label="Voir les photos de Doradour">
         <figure class="media projet-media" data-anime="rideau" style="--delai:0.1s" style="--cadrage:50% 50%">
   <picture>
@@ -572,7 +579,7 @@ setTimeout(function () { if (!d.classList.contains('demarre')) d.classList.add('
       <p class="projet-famille">Extérieurs</p>
       <h2 class="projet-titre">Doradour</h2>
       <p class="projet-legende">Portail motorisé en acier métallisé et thermolaqué, boîte aux lettres intégrée et clavier à code.</p>
-    </li><li class="projet" id="objets-cave-a-vins" data-famille="objets">
+    </li><li class="projet" id="objets-cave-a-vins" data-famille="objets" data-matieres="">
       <button type="button" class="projet-bouton" data-ouvrir="objets-cave-a-vins" aria-label="Voir les photos de Cave à vins">
         <figure class="media projet-media" data-anime="rideau" style="--delai:0.2s" style="--cadrage:50% 50%">
   <picture>
@@ -584,7 +591,7 @@ setTimeout(function () { if (!d.classList.contains('demarre')) d.classList.add('
       <p class="projet-famille">Objets<span class="projet-lieu"> · Hives (La Roche-en-Ardenne)</span></p>
       <h2 class="projet-titre">Cave à vins</h2>
       <p class="projet-legende">Cave à vins pour la table d&#39;hôtes L&#39;Ardenne Autrement.</p>
-    </li><li class="projet" id="objets-table-douglas" data-famille="objets">
+    </li><li class="projet" id="objets-table-douglas" data-famille="objets" data-matieres="noyer-douglas">
       <button type="button" class="projet-bouton" data-ouvrir="objets-table-douglas" aria-label="Voir les photos de Table Douglas">
         <figure class="media projet-media" data-anime="rideau" style="--delai:0s" style="--cadrage:50% 50%">
   <picture>
@@ -596,7 +603,7 @@ setTimeout(function () { if (!d.classList.contains('demarre')) d.classList.add('
       <p class="projet-famille">Objets</p>
       <h2 class="projet-titre">Table Douglas</h2>
       <p class="projet-legende">Grande table en douglas massif.</p>
-    </li><li class="projet" id="objets-meuble-tv" data-famille="objets">
+    </li><li class="projet" id="objets-meuble-tv" data-famille="objets" data-matieres="acier-brut">
       <button type="button" class="projet-bouton" data-ouvrir="objets-meuble-tv" aria-label="Voir les photos de Meuble TV">
         <figure class="media projet-media" data-anime="rideau" style="--delai:0.1s" style="--cadrage:50% 50%">
   <picture>
@@ -608,7 +615,7 @@ setTimeout(function () { if (!d.classList.contains('demarre')) d.classList.add('
       <p class="projet-famille">Objets</p>
       <h2 class="projet-titre">Meuble TV</h2>
       <p class="projet-legende">Meuble TV sur mesure en acier brut.</p>
-    </li><li class="projet" id="objets-table-et-buffet-en-noyer" data-famille="objets">
+    </li><li class="projet" id="objets-table-et-buffet-en-noyer" data-famille="objets" data-matieres="noyer-douglas">
       <button type="button" class="projet-bouton" data-ouvrir="objets-table-et-buffet-en-noyer" aria-label="Voir les photos de Table et buffet en noyer">
         <figure class="media projet-media" data-anime="rideau" style="--delai:0.2s" style="--cadrage:50% 50%">
   <picture>
@@ -622,6 +629,7 @@ setTimeout(function () { if (!d.classList.contains('demarre')) d.classList.add('
       <p class="projet-legende">Table et buffet en noyer.</p>
     </li>
   </ul>
+  <p class="liste-vide" data-liste-vide hidden>Aucune réalisation pour ce choix. Essayez une autre famille ou une autre matière.</p>
 </section>
 <div class="visionneuse" data-visionneuse data-recouvrement hidden role="dialog" aria-modal="true" aria-label="Photos de la réalisation">
   <div class="vis-scene">

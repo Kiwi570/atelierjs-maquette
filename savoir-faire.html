@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="fr" data-v="2" data-curseur>
+<html lang="fr" data-v="3" data-curseur>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -34,14 +34,14 @@ if (alt) location.replace(new URL(alt.href).pathname + location.search + locatio
 setTimeout(function () { if (!d.classList.contains('demarre')) d.classList.add('secours'); }, 2000);
 })();</script>
 <link rel="preload" href="/assets/polices/archivo-var.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/css/socle.css?v=2">
-<link rel="stylesheet" href="/assets/css/site.css?v=2">
-<link rel="modulepreload" href="/assets/js/site.js?v=2">
-<link rel="modulepreload" href="/assets/js/socle/index.js?v=2">
+<link rel="stylesheet" href="/assets/css/socle.css?v=3">
+<link rel="stylesheet" href="/assets/css/site.css?v=3">
+<link rel="modulepreload" href="/assets/js/site.js?v=3">
+<link rel="modulepreload" href="/assets/js/socle/index.js?v=3">
 <script src="/assets/vendor/gsap.min.js" defer></script>
 <script src="/assets/vendor/ScrollTrigger.min.js" defer></script>
 <script src="/assets/vendor/SplitText.min.js" defer></script>
-<script type="module" src="/assets/js/site.js?v=2"></script>
+<script type="module" src="/assets/js/site.js?v=3"></script>
 <meta name="theme-color" content="#F2F0EB">
 <link rel="icon" href="/assets/images/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png">
@@ -252,22 +252,82 @@ setTimeout(function () { if (!d.classList.contains('demarre')) d.classList.add('
     </ul>
   </div>
 </section>
-<section class="matieres-liste conteneur" id="matieres">
-  <p class="surtitre">Matières</p>
-  <h2 class="titre-section" data-anime="lignes">Ce que vous verrez sur nos chantiers</h2>
-  <div class="matieres-grille">
-    <figure class="media mg-media" data-fx="parallaxe" data-fx-force="8" style="--cadrage:50% 50%">
-  <picture>
-    <img src="/assets/images/matiere-chene-800.webp" srcset="/assets/images/matiere-chene-480.webp 480w, /assets/images/matiere-chene-800.webp 800w" sizes="(max-width: 760px) 50vw, 22vw" alt="Planches de chêne massif brut de sciage" width="800" height="1000" loading="lazy" decoding="async">
-  </picture>
-</figure>
-    <p class="matieres-mots" data-anime="mots">Chêne massif brut de sciage · Chêne autoclavé · Poutres de récupération · Noyer · Douglas · Acier brut ciré · Acier thermolaqué · Acier Corten · Tôle pliée · Tôle perforée · Verre clair, fumé ou structuré · Céramique · Pierre</p>
-    <figure class="media mg-media mg-media--2" data-fx="parallaxe" data-fx-force="14" style="--cadrage:50% 50%">
-  <picture>
-    <img src="/assets/images/matiere-acier-800.webp" srcset="/assets/images/matiere-acier-480.webp 480w, /assets/images/matiere-acier-800.webp 800w" sizes="(max-width: 760px) 50vw, 22vw" alt="Garde-corps en tôle d&#39;acier perforée" width="800" height="1000" loading="lazy" decoding="async">
-  </picture>
-</figure>
+<section class="nuancier-section conteneur" id="matieres">
+  <div class="nuancier-tete">
+    <div>
+      <p class="surtitre">Matières</p>
+      <h2 class="titre-section" data-anime="lignes">Ce que vous verrez sur nos chantiers</h2>
+    </div>
+    <p data-anime>Des échantillons pris sur nos chantiers. Touchez-en un pour voir les réalisations où on le trouve.</p>
   </div>
+  <ul class="nuancier" data-nuancier data-effet="nuancier">
+    <li class="echantillon" style="--i:0"><a href="/realisations?matiere=chene#liste" data-libelle="Réalisations">
+        <span class="ech-photo"><img src="/assets/images/nuancier/chene-brut-480.webp" alt="" width="480" height="480" loading="lazy" decoding="async"></span>
+        <span class="ech-nom">Chêne massif brut de sciage</span>
+        <span class="ech-vu">Porte coulissante, Lorcy</span>
+        <span class="ech-voir">Voir les 13 réalisations <span aria-hidden="true">→</span></span>
+      </a></li><li class="echantillon" style="--i:1"><a href="/realisations?matiere=chene#liste" data-libelle="Réalisations">
+        <span class="ech-photo"><img src="/assets/images/nuancier/chene-autoclave-480.webp" alt="" width="480" height="480" loading="lazy" decoding="async"></span>
+        <span class="ech-nom">Chêne autoclavé</span>
+        <span class="ech-vu">Terrasse, Nollevaux</span>
+        <span class="ech-voir">Voir les 13 réalisations <span aria-hidden="true">→</span></span>
+      </a></li><li class="echantillon" style="--i:2"><a href="/realisations#escaliers-mirwart" data-libelle="Réalisations">
+        <span class="ech-photo"><img src="/assets/images/nuancier/poutres-480.webp" alt="" width="480" height="480" loading="lazy" decoding="async"></span>
+        <span class="ech-nom">Poutres de récupération</span>
+        <span class="ech-vu">Escalier, Mirwart</span>
+        <span class="ech-voir">Voir la réalisation <span aria-hidden="true">→</span></span>
+      </a></li><li class="echantillon" style="--i:3"><a href="/realisations?matiere=noyer-douglas#liste" data-libelle="Réalisations">
+        <span class="ech-photo"><img src="/assets/images/nuancier/noyer-480.webp" alt="" width="480" height="480" loading="lazy" decoding="async"></span>
+        <span class="ech-nom">Noyer</span>
+        <span class="ech-vu">Table et buffet en noyer</span>
+        <span class="ech-voir">Voir les 3 réalisations <span aria-hidden="true">→</span></span>
+      </a></li><li class="echantillon" style="--i:4"><a href="/realisations#objets-table-douglas" data-libelle="Réalisations">
+        <span class="ech-photo"><img src="/assets/images/nuancier/douglas-480.webp" alt="" width="480" height="480" loading="lazy" decoding="async"></span>
+        <span class="ech-nom">Douglas</span>
+        <span class="ech-vu">Grande table en douglas</span>
+        <span class="ech-voir">Voir la réalisation <span aria-hidden="true">→</span></span>
+      </a></li><li class="echantillon" style="--i:5"><a href="/realisations?matiere=acier-brut#liste" data-libelle="Réalisations">
+        <span class="ech-photo"><img src="/assets/images/nuancier/acier-brut-480.webp" alt="" width="480" height="480" loading="lazy" decoding="async"></span>
+        <span class="ech-nom">Acier brut ciré</span>
+        <span class="ech-vu">Escalier, Esch-sur-Alzette</span>
+        <span class="ech-voir">Voir les 14 réalisations <span aria-hidden="true">→</span></span>
+      </a></li><li class="echantillon" style="--i:6"><a href="/realisations?matiere=thermolaque#liste" data-libelle="Réalisations">
+        <span class="ech-photo"><img src="/assets/images/nuancier/thermolaque-480.webp" alt="" width="480" height="480" loading="lazy" decoding="async"></span>
+        <span class="ech-nom">Acier thermolaqué</span>
+        <span class="ech-vu">Salles de bain, Hives</span>
+        <span class="ech-voir">Voir les 8 réalisations <span aria-hidden="true">→</span></span>
+      </a></li><li class="echantillon" style="--i:7"><a href="/realisations#exterieurs-saint-hubert" data-libelle="Réalisations">
+        <span class="ech-photo"><img src="/assets/images/nuancier/corten-480.webp" alt="" width="480" height="480" loading="lazy" decoding="async"></span>
+        <span class="ech-nom">Acier Corten</span>
+        <span class="ech-vu">Portail, Saint-Hubert</span>
+        <span class="ech-voir">Voir la réalisation <span aria-hidden="true">→</span></span>
+      </a></li><li class="echantillon" style="--i:8"><a href="/realisations?matiere=tole#liste" data-libelle="Réalisations">
+        <span class="ech-photo"><img src="/assets/images/nuancier/tole-pliee-480.webp" alt="" width="480" height="480" loading="lazy" decoding="async"></span>
+        <span class="ech-nom">Tôle pliée</span>
+        <span class="ech-vu">Escalier, Strassen</span>
+        <span class="ech-voir">Voir les 5 réalisations <span aria-hidden="true">→</span></span>
+      </a></li><li class="echantillon" style="--i:9"><a href="/realisations?matiere=tole#liste" data-libelle="Réalisations">
+        <span class="ech-photo"><img src="/assets/images/nuancier/tole-perforee-480.webp" alt="" width="480" height="480" loading="lazy" decoding="async"></span>
+        <span class="ech-nom">Tôle perforée</span>
+        <span class="ech-vu">Escalier, Viville</span>
+        <span class="ech-voir">Voir les 5 réalisations <span aria-hidden="true">→</span></span>
+      </a></li><li class="echantillon" style="--i:10"><a href="/realisations?matiere=verre#liste" data-libelle="Réalisations">
+        <span class="ech-photo"><img src="/assets/images/nuancier/verre-480.webp" alt="" width="480" height="480" loading="lazy" decoding="async"></span>
+        <span class="ech-nom">Verre clair, fumé ou structuré</span>
+        <span class="ech-vu">Verrières, Paliseul</span>
+        <span class="ech-voir">Voir les 7 réalisations <span aria-hidden="true">→</span></span>
+      </a></li><li class="echantillon" style="--i:11"><a href="/realisations#escaliers-howald" data-libelle="Réalisations">
+        <span class="ech-photo"><img src="/assets/images/nuancier/ceramique-480.webp" alt="" width="480" height="480" loading="lazy" decoding="async"></span>
+        <span class="ech-nom">Céramique</span>
+        <span class="ech-vu">Escalier, Howald</span>
+        <span class="ech-voir">Voir la réalisation <span aria-hidden="true">→</span></span>
+      </a></li><li class="echantillon" style="--i:12"><a href="/realisations#verrieres-vesqueville" data-libelle="Réalisations">
+        <span class="ech-photo"><img src="/assets/images/nuancier/pierre-480.webp" alt="" width="480" height="480" loading="lazy" decoding="async"></span>
+        <span class="ech-nom">Pierre</span>
+        <span class="ech-vu">Verrière, Vesqueville</span>
+        <span class="ech-voir">Voir la réalisation <span aria-hidden="true">→</span></span>
+      </a></li>
+  </ul>
 </section>
 <section class="appel bande-acier" id="fin">
   <div class="conteneur appel-grille">

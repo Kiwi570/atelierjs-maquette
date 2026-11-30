@@ -1,7 +1,7 @@
 /* Effets propres à Atelier JS (direction « Du trait à la pièce »). Le socle gère l'ouverture, le voile,
    l'en-tête, le menu, les mesures et la bibliothèque d'effets posés par attributs dans les pages.
-   Effets du plan (data-effet) : trait, avant-apres, carte-chantiers, porte. */
-import { demarrer, versObjet, suivre, lacher } from './socle/index.js?v=2';
+   Effets du plan (data-effet) : trait, loupe, avant-apres, carte-chantiers, porte, ruban. */
+import { demarrer, versObjet, suivre, lacher } from './socle/index.js?v=3';
 window.atelierSuivre = suivre; window.atelierLacher = lacher;
 
 const gsap = window.gsap;
@@ -28,14 +28,16 @@ function premierEcran() {
   const cotes = $$('.cote--h, .cote--v');
   cotes.forEach((el) => tl.fromTo(el, el.classList.contains('cote--h') ? { scaleX: 0, scaleY: 1 } : { scaleY: 0, scaleX: 1 }, { scaleX: 1, scaleY: 1, duration: 0.7, ease: 'power2.out' }, 0.9));
   /* Après l'ouverture, la photo se resserre lentement et un repère parcourt la cote : le premier écran vit seul. */
-  const pic = $('.ouv-media img');
-  if (pic) tl.fromTo(pic, { scale: 1.07 }, { scale: 1, duration: 6, ease: 'power1.out' }, 0);
+  const pics = $$('.ouv-media img');
+  if (pics.length) tl.fromTo(pics, { scale: 1.07 }, { scale: 1, duration: 6, ease: 'power1.out' }, 0);
   const pt = $('.partage-trait');
   if (pt) tl.fromTo(pt, { scaleX: 0, scaleY: 1 }, { scaleX: 1, scaleY: 1, duration: 1.1, ease: 'power2.inOut' }, 0.3);
   const pv = $('.porte-vantail');
   if (pv) tl.fromTo(pv, { xPercent: matchMedia('(max-width: 760px)').matches ? -100 : -104, x: 0 }, { xPercent: 0, x: 0, duration: 1.4, ease: 'power3.inOut' }, 0);
-  const rep = $('.cote-repere');
-  if (rep) tl.fromTo(rep, { left: '0%' }, { left: '100%', duration: 3.2, ease: 'power1.inOut' }, 1.2);
+  /* Avec la loupe, les repères des cotes suivent la loupe ; sans elle, le repère parcourt la cote une fois. */
+  const rep = $('.cote--h .cote-repere');
+  if (loupeCtl) loupeCtl.lancer();
+  else if (rep) tl.fromTo(rep, { left: '0%' }, { left: '100%', duration: 3.2, ease: 'power1.inOut' }, 1.2);
   return tl;
 }
 function premierEcranFinal() {
@@ -47,7 +49,8 @@ function premierEcranFinal() {
   gsap.set('.ouv-media img', { scale: 1 });
   gsap.set('.partage-trait', { scaleX: 1, scaleY: 1 });
   gsap.set('.porte-vantail', { xPercent: 0, x: 0 });
-  gsap.set('.cote-repere', { left: '100%' });
+  if (loupeCtl) loupeCtl.lancer();
+  else gsap.set('.cote--h .cote-repere', { left: '100%' });
 }
 
 /* ---------- Intro : le trait Corten écrit ATELIER JS, file en profil d'escalier, puis s'ouvre sur la page. */
@@ -69,6 +72,95 @@ function intro() {
   /* Le premier écran se met en place pendant que le panneau s'ouvre, hors de la timeline (elle reste sous 3 s). */
   tl.call(() => premierEcran(), null, 1.75);
   return tl;
+}
+
+/* ---------- Loupe « Du trait à la pièce » : l'escalier de Mirwart s'affiche en dessin d'atelier, la loupe montre
+   la vraie pièce dessous. Elle parcourt l'escalier seule, suit la souris ou le doigt, et au premier défilement
+   la photo entière remplace le dessin. Les repères des cotes suivent la loupe, comme une mesure. */
+let loupeCtl = null;
+function loupe() {
+  const v = $('[data-loupe]');
+  if (!v || !$('.ouv-piece', v)) return;
+  const piece = $('.ouv-piece', v), anneau = $('.loupe-anneau', v), aide = $('.loupe-aide', v);
+  const repH = $('.cote--h .cote-repere', v), repV = $('.cote--v .cote-repere', v);
+  const tactile = matchMedia('(hover: none)').matches;
+  v.classList.add('loupe-prete');
+  if (tactile) v.classList.add('loupe-tactile');
+  let W = 1, H = 1, rect = v.getBoundingClientRect();
+  const mesurer = () => { rect = v.getBoundingClientRect(); W = Math.max(1, rect.width); H = Math.max(1, rect.height); };
+  mesurer();
+  addEventListener('resize', mesurer, { passive: true });
+  const borne = (n) => Math.min(0.97, Math.max(0.03, n));
+  const lisse = (n) => n * n * (3 - 2 * n);
+  /* Parcours le long de l'escalier, du haut à gauche vers le bas à droite, et retour. */
+  const chemin = (a) => ({ x: 0.5 + 0.27 * Math.sin(a), y: 0.5 + 0.24 * Math.sin(a + 0.35) + 0.05 * Math.sin(2.1 * a) });
+  /* Sur téléphone, la photo commence sous le texte : la loupe part du haut pour qu'un peu de pièce se voie dès le premier écran. */
+  let phase = tactile ? -1.23 : 0;
+  const etat = tactile ? { ...chemin(phase), ouvert: 0 } : { x: 0.5, y: 0.5, ouvert: 0 };
+  let cible = { x: etat.x, y: etat.y }, ouvertCible = 0, depart = null, geste = -1e9, appui = false, visible = true, vuAide = false;
+  let avant = performance.now();
+  const appliquer = () => {
+    const r0 = Math.min(W, H) * (tactile ? 0.25 : 0.235), rMax = Math.hypot(W, H);
+    const o = lisse(Math.min(1, Math.max(0, etat.ouvert)));
+    const r = r0 + (rMax - r0) * o, px = etat.x * W, py = etat.y * H;
+    piece.style.clipPath = `circle(${r.toFixed(1)}px at ${px.toFixed(1)}px ${py.toFixed(1)}px)`;
+    if (anneau) {
+      anneau.style.width = anneau.style.height = `${(2 * r).toFixed(1)}px`;
+      anneau.style.transform = `translate3d(${(px - r).toFixed(1)}px, ${(py - r).toFixed(1)}px, 0)`;
+      anneau.style.opacity = String(Math.max(0, 1 - o * 2.4));
+    }
+    if (repH) repH.style.left = `${(etat.x * 100).toFixed(2)}%`;
+    if (repV) repV.style.top = `${(etat.y * 100).toFixed(2)}%`;
+  };
+  const montrerAide = (oui) => { if (aide) aide.classList.toggle('visible', oui); };
+  const boucle = (t) => {
+    requestAnimationFrame(boucle);
+    const dt = Math.min(0.05, (t - avant) / 1000); avant = t;
+    if (!visible) return;
+    let but = cible;
+    const libre = t - geste > 2600;
+    if (depart !== null && libre) {
+      /* À l'arrivée, la loupe part vite pour inviter au geste, puis ralentit. */
+      phase += dt * 0.4 * (1 + 1.8 * Math.max(0, 1 - (t - depart) / 2400));
+      but = chemin(phase);
+    }
+    const k = 1 - Math.pow(libre ? 0.02 : 0.0004, dt);
+    etat.x += (but.x - etat.x) * k;
+    etat.y += (but.y - etat.y) * k;
+    etat.ouvert += (ouvertCible - etat.ouvert) * (1 - Math.pow(0.002, dt));
+    appliquer();
+    if (depart !== null && !vuAide && t - depart > 2600 && etat.ouvert < 0.05) { vuAide = true; montrerAide(true); }
+    if (vuAide && (etat.ouvert > 0.08)) montrerAide(false);
+  };
+  const viser = (e) => {
+    mesurer();
+    cible = { x: borne((e.clientX - rect.left) / W), y: borne((e.clientY - rect.top) / H) };
+    geste = performance.now();
+    if (vuAide) montrerAide(false);
+  };
+  v.addEventListener('pointermove', (e) => { if (e.pointerType !== 'touch' || appui) viser(e); });
+  v.addEventListener('pointerdown', (e) => { if (e.pointerType === 'touch') { appui = true; viser(e); } });
+  ['pointerup', 'pointercancel'].forEach((n) => v.addEventListener(n, () => { appui = false; }));
+  v.addEventListener('pointerleave', () => { geste = performance.now() - 1600; appui = false; });
+  /* Sur téléphone, la loupe attend que la photo soit bien à l'écran pour partir. */
+  let pret = false, part = 0;
+  const partir = () => { if (pret && depart === null && (!tactile || part >= 0.55)) depart = performance.now(); };
+  if ('IntersectionObserver' in window) new IntersectionObserver(([e]) => { visible = e.isIntersecting; part = e.intersectionRatio; partir(); }, { threshold: [0, 0.3, 0.55, 0.8] }).observe(v);
+  else part = 1;
+  /* Au premier défilement, le dessin se matérialise : la loupe s'agrandit jusqu'à montrer toute la photo. */
+  /* Sur ordinateur, la photo est déjà en vue : elle s'ouvre dès qu'on défile. Sur téléphone, elle est sous le texte :
+     elle ne s'ouvre qu'une fois arrivée en haut de l'écran, après qu'on a pu jouer avec la loupe. */
+  const majOuvert = () => {
+    const haut = v.getBoundingClientRect().top, hautPage = haut + scrollY;
+    const debut = Math.min(hautPage, innerHeight * 0.12), fin = Math.max(120, H * 0.45);
+    ouvertCible = Math.min(1, Math.max(0, (debut - haut) / fin));
+  };
+  addEventListener('scroll', majOuvert, { passive: true });
+  majOuvert();
+  etat.ouvert = ouvertCible;
+  appliquer();
+  requestAnimationFrame(boucle);
+  loupeCtl = { lancer() { pret = true; partir(); } };
 }
 
 /* ---------- L'escalier en plein écran : les deux mots s'écartent et s'effacent avant l'arrivée de la carte de texte. */
@@ -122,22 +214,68 @@ function comparer() {
 function carte() {
   const svg = $('.carte-svg');
   if (!svg) return;
-  const points = $$('.carte-point', svg), groupe = $('.carte-points', svg);
-  const allumer = (nom, oui) => {
-    points.forEach((p) => p.classList.toggle('actif', oui && p.dataset.village === nom));
-    $$('.carte-village').forEach((b) => b.classList.toggle('actif', oui && b.dataset.village === nom));
+  const points = $$('.carte-point', svg), groupe = $('.carte-points', svg), liens = $$('.carte-village');
+  const apercu = $('[data-carte-apercu]'), pulse = $('.carte-pulse', svg), etiq = $('[data-etiquette-active]', svg);
+  let fiches = {};
+  try { fiches = JSON.parse($('#carte-fiches').textContent); } catch (e) { /* aperçu fixe */ }
+  const imgs = apercu ? $$('.ca-img', apercu) : [];
+  const nomEl = apercu && $('[data-ca-nom]', apercu), infoEl = apercu && $('[data-ca-info]', apercu), kmEl = apercu && $('[data-ca-km]', apercu);
+  const noms = liens.map((l) => l.dataset.village);
+  let courant = noms.includes('Mirwart') ? 'Mirwart' : noms[0], jeton = 0;
+  /* Le village allumé : point Corten qui pulse, son nom sur la carte, sa réalisation dans l'aperçu. */
+  const allumer = (nom) => {
+    if (!nom) return;
+    courant = nom;
+    points.forEach((p) => p.classList.toggle('actif', p.dataset.village === nom));
+    liens.forEach((b) => b.classList.toggle('actif', b.dataset.village === nom));
+    $$('.carte-etiquette[data-village]', svg).forEach((t) => t.classList.toggle('cachee', t.dataset.village === nom));
+    const pt = points.find((p) => p.dataset.village === nom);
+    if (pt && pulse && etiq) {
+      const x = +pt.getAttribute('cx'), y = +pt.getAttribute('cy');
+      pulse.setAttribute('cx', x); pulse.setAttribute('cy', y); pulse.classList.add('vu');
+      /* Nom au-dessus du point, ou dessous quand l'atelier est juste au-dessus ; jamais hors de la planche. */
+      const at = $('.carte-atelier', svg), ax = at ? +at.getAttribute('x') + 11 : -999, ay = at ? +at.getAttribute('y') + 11 : -999;
+      const dessous = Math.abs(x - ax) < 90 && y > ay && y - ay < 60;
+      const lx = Math.min(540, Math.max(60, x));
+      etiq.setAttribute('x', lx); etiq.setAttribute('y', dessous ? y + 30 : y - 16);
+      etiq.setAttribute('text-anchor', 'middle');
+      etiq.textContent = nom;
+    }
+    const f = fiches[nom];
+    if (!f || !apercu) return;
+    apercu.href = f.lien;
+    nomEl.textContent = nom; infoEl.textContent = f.info; kmEl.textContent = f.km;
+    const visible = imgs.find((i) => i.classList.contains('actif')), cache = imgs.find((i) => i !== visible);
+    if (!cache || (visible && visible.dataset.photo === f.photo)) return;
+    const n = ++jeton;
+    cache.srcset = `/assets/images/${f.photo}-480.webp 480w, /assets/images/${f.photo}-800.webp 800w`;
+    cache.sizes = visible.sizes; cache.src = `/assets/images/${f.photo}-800.webp`; cache.dataset.photo = f.photo;
+    const montrer = () => { if (n !== jeton) return; cache.classList.add('actif'); visible.classList.remove('actif'); };
+    (cache.decode ? cache.decode() : Promise.resolve()).then(montrer, montrer);
   };
-  $$('.carte-village').forEach((b) => {
-    const nom = b.dataset.village;
-    b.addEventListener('mouseenter', () => allumer(nom, true));
-    b.addEventListener('mouseleave', () => allumer(nom, false));
-    b.addEventListener('focus', () => allumer(nom, true));
-    b.addEventListener('blur', () => allumer(nom, false));
-    b.addEventListener('click', () => allumer(nom, true));
+  /* Survol, focus ou toucher d'un village ; sans geste, la carte passe d'elle-même d'un village à l'autre. */
+  let pause = 0, dansVue = false;
+  const geste = (nom) => { pause = performance.now(); allumer(nom); };
+  liens.forEach((b) => {
+    b.addEventListener('mouseenter', () => geste(b.dataset.village));
+    b.addEventListener('focus', () => geste(b.dataset.village));
   });
+  points.forEach((p) => {
+    p.addEventListener('mouseenter', () => geste(p.dataset.village));
+    p.addEventListener('click', () => { const l = liens.find((x) => x.dataset.village === p.dataset.village); if (l) l.click(); });
+  });
+  if (apercu) apercu.addEventListener('mouseenter', () => { pause = performance.now(); });
+  allumer(courant);
+  if ('IntersectionObserver' in window) new IntersectionObserver(([e]) => { dansVue = e.isIntersecting; }, { threshold: 0.25 }).observe(svg.closest('section') || svg);
+  setInterval(() => {
+    if (!dansVue || document.hidden || performance.now() - pause < 6000) return;
+    const i = noms.indexOf(courant);
+    allumer(noms[(i + 1) % noms.length]);
+  }, 2600);
   if (!gsap || !window.ScrollTrigger || !groupe) return;
   gsap.fromTo(groupe, { opacity: 0.25 }, { opacity: 1, ease: 'none', scrollTrigger: { trigger: svg, start: 'top 80%', end: 'center 55%', scrub: 0.5 } });
-  gsap.fromTo(points, { scale: 0 }, { scale: 1, ease: 'back.out(2.5)', duration: 0.5, stagger: 0.05, scrollTrigger: { trigger: svg, start: 'top 70%', once: true } });
+  gsap.fromTo(points, { scale: 0 }, { scale: 1, ease: 'back.out(2.5)', duration: 0.5, stagger: 0.05, clearProps: 'transform', scrollTrigger: { trigger: svg, start: 'top 70%', once: true } });
+  if (apercu) gsap.fromTo(apercu, { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: 0.7, ease: 'power3.out', scrollTrigger: { trigger: apercu, start: 'top 92%', once: true } });
 }
 
 
@@ -152,29 +290,42 @@ function rangee() {
   });
 }
 function filtres() {
-  const boutons = $$('[data-filtre]'), grille = $('[data-grille-projets]'), compte = $('[data-compte]');
+  const boutons = $$('[data-filtre]'), boutonsM = $$('[data-filtre-matiere]'), grille = $('[data-grille-projets]'), compte = $('[data-compte]'), vide = $('[data-liste-vide]');
   if (!boutons.length || !grille) return;
   const projets = $$('.projet', grille);
-  const appliquer = (cle, garder) => {
-    boutons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.filtre === cle)));
+  /* Deux filtres qui se combinent : une famille et une matière, gardées dans l'adresse. */
+  let famille = '', matiere = '';
+  const appliquer = (garder) => {
+    boutons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.filtre === famille)));
+    boutonsM.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.filtreMatiere === matiere)));
     const avant = grille.offsetHeight;
     let n = 0;
-    projets.forEach((p) => { const ok = !cle || p.dataset.famille === cle; p.hidden = !ok; if (ok) n++; });
+    projets.forEach((p) => {
+      const ok = (!famille || p.dataset.famille === famille) && (!matiere || (p.dataset.matieres || '').split(' ').includes(matiere));
+      p.hidden = !ok; if (ok) n++;
+    });
     if (compte) compte.textContent = n === 1 ? compte.dataset.modeleUn : compte.dataset.modele.replace('{n}', n);
+    if (vide) vide.hidden = n > 0;
     if (gsap) gsap.fromTo(projets.filter((p) => !p.hidden), { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.45, stagger: 0.03, ease: 'power2.out', clearProps: 'opacity,transform' });
     $$('[data-anime="rideau"]', grille).forEach((f) => f.classList.add('vu', 'fx-fini'));
     if (garder) {
       const u = new URL(location.href);
-      if (cle) u.searchParams.set('famille', cle); else u.searchParams.delete('famille');
+      if (famille) u.searchParams.set('famille', famille); else u.searchParams.delete('famille');
+      if (matiere) u.searchParams.set('matiere', matiere); else u.searchParams.delete('matiere');
       history.replaceState(history.state, '', u);
     }
     /* La liste raccourcie : on revient en haut de la grille, sans saut de page vide. */
-    if (garder && grille.offsetHeight < avant && grille.getBoundingClientRect().top < 0) window.scrollTo({ top: grille.getBoundingClientRect().top + scrollY - 140, behavior: 'instant' });
+    if (garder && grille.offsetHeight < avant && grille.getBoundingClientRect().top < 0) window.scrollTo({ top: grille.getBoundingClientRect().top + scrollY - 200, behavior: 'instant' });
     window.ScrollTrigger && window.ScrollTrigger.refresh();
   };
-  boutons.forEach((b) => b.addEventListener('click', () => appliquer(b.dataset.filtre, true)));
-  const depart = new URLSearchParams(location.search).get('famille');
-  if (depart && boutons.some((b) => b.dataset.filtre === depart)) appliquer(depart, false);
+  boutons.forEach((b) => b.addEventListener('click', () => { famille = b.dataset.filtre; appliquer(true); }));
+  /* Une matière se choisit et se retire d'un même geste. */
+  boutonsM.forEach((b) => b.addEventListener('click', () => { matiere = matiere === b.dataset.filtreMatiere ? '' : b.dataset.filtreMatiere; appliquer(true); }));
+  const q = new URLSearchParams(location.search);
+  const f0 = q.get('famille'), m0 = q.get('matiere');
+  if (f0 && boutons.some((b) => b.dataset.filtre === f0)) famille = f0;
+  if (m0 && boutonsM.some((b) => b.dataset.filtreMatiere === m0)) matiere = m0;
+  if (famille || matiere) appliquer(false);
 }
 function visionneuse() {
   const v = $('[data-visionneuse]'), donnees = $('#galeries');
@@ -254,6 +405,17 @@ function deplier() {
   boutons.forEach((b) => b.addEventListener('click', () => { poser(b, b.getAttribute('aria-expanded') !== 'true'); window.ScrollTrigger && window.ScrollTrigger.refresh(); }));
   mq.addEventListener('change', appliquer);
   appliquer();
+}
+
+/* ---------- Savoir-faire : les échantillons du nuancier se posent un à un, légèrement de travers, puis se redressent. */
+function nuancier() {
+  const n = $('[data-nuancier]');
+  if (!n || !gsap || !window.ScrollTrigger) return;
+  const ech = $$('.echantillon', n);
+  gsap.fromTo(ech, { y: (i) => 46 + (i % 3) * 18, rotation: (i) => (i % 2 ? 4 : -3.5) }, {
+    y: 0, rotation: 0, ease: 'power2.out', stagger: 0.05,
+    scrollTrigger: { trigger: n, start: 'top 92%', end: 'top 42%', scrub: 0.6 },
+  });
 }
 
 /* ---------- L'atelier : la frise se remplit au défilement, chaque étape s'allume à son passage. */
@@ -388,7 +550,7 @@ function tampon(f) {
 
 demarrer({
   preparer() {
-    [escalierMots, ruban, comparer, carte, rangee, filtres, visionneuse, deplier, frise, porteDefilement, demande].forEach((f) => { try { f(); } catch (e) { console.error('[atelierjs]', f.name, e); } });
+    [loupe, escalierMots, ruban, comparer, carte, rangee, filtres, visionneuse, deplier, nuancier, frise, porteDefilement, demande].forEach((f) => { try { f(); } catch (e) { console.error('[atelierjs]', f.name, e); } });
   },
   jouer() {
     if (!gsap) return null;

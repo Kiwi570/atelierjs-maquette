@@ -1,4 +1,4 @@
-# Atelier JS · maquette v1.1
+# Atelier JS · maquette v2
 
 Maquette de présentation du site d'Atelier JS (menuiserie et ferronnerie, Saint-Hubert), direction « Du trait à la pièce ».
 Adresse prévue : https://atelierjs-maquette.vercel.app (site statique, sans étape de construction).

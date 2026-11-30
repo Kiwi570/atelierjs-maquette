@@ -83,7 +83,9 @@
       "texte": "Escaliers, verrières, portes, cuisines, mobilier, aménagements extérieurs : dessinés en 3D, fabriqués dans nos deux ateliers, puis posés chez vous.",
       "info": "Chantiers en Ardenne et au Grand-Duché",
       "telephone": "061 255 289",
-      "legende": "Mirwart · poutres de chêne récupérées et acier"
+      "legende": "Mirwart · poutres de chêne récupérées et acier",
+      "loupeSouris": "Promenez la loupe : sous le dessin, la pièce posée.",
+      "loupeDoigt": "Glissez le doigt : sous le dessin, la pièce posée."
     },
     "vision": {
       "surtitre": "Vision",
@@ -134,12 +136,16 @@
       "anneau": "{n} km",
       "belgique": "Belgique",
       "luxembourg": "Grand-Duché de Luxembourg",
-      "aide": "Survolez un village de la liste pour le situer sur la carte.",
-      "aideTactile": "Touchez un village de la liste pour le situer sur la carte.",
+      "aide": "Survolez un village : sa réalisation s'affiche sur la carte.",
+      "aideTactile": "Touchez un village pour ouvrir sa réalisation.",
       "distance": "{nom} : {d} km de l'atelier",
       "autour": "Autour de Saint-Hubert",
       "ardenne": "Ardenne, Gaume et au-delà",
-      "alt": "Carte des villages des réalisations autour de l'atelier de Saint-Hubert"
+      "alt": "Carte des villages des réalisations autour de l'atelier de Saint-Hubert",
+      "realisationsUn": "1 réalisation",
+      "realisationsN": "{n} réalisations",
+      "kmAtelier": "{d} km de l'atelier",
+      "voir": "Voir la réalisation"
     },
     "partenaires": {
       "titre": "Nos partenaires",
@@ -175,7 +181,19 @@
     "position": "Photo {i} sur {n}",
     "aide": "Flèches du clavier ou glissement pour changer de photo, Échap pour fermer.",
     "source": "Texte repris du site actuel.",
-    "commeCelui": "Un projet comme celui-ci"
+    "commeCelui": "Un projet comme celui-ci",
+    "filtresMatiere": "Filtrer par matière",
+    "famille": "Famille",
+    "matiere": "Matière",
+    "matieres": {
+      "chene": "Chêne",
+      "acier-brut": "Acier brut",
+      "thermolaque": "Acier thermolaqué",
+      "tole": "Tôle pliée ou perforée",
+      "verre": "Verre",
+      "noyer-douglas": "Noyer et douglas"
+    },
+    "aucun": "Aucune réalisation pour ce choix. Essayez une autre famille ou une autre matière."
   },
   "savoirfaire": {
     "surtitre": "Savoir-faire",
@@ -198,7 +216,10 @@
     "matieres": "Chêne massif brut de sciage · Chêne autoclavé · Poutres de récupération · Noyer · Douglas · Acier brut ciré · Acier thermolaqué · Acier Corten · Tôle pliée · Tôle perforée · Verre clair, fumé ou structuré · Céramique · Pierre",
     "info": "Six métiers, deux ateliers",
     "voirPrestations": "Voir les {n} prestations",
-    "replier": "Replier la liste"
+    "replier": "Replier la liste",
+    "nuancierTexte": "Des échantillons pris sur nos chantiers. Touchez-en un pour voir les réalisations où on le trouve.",
+    "nuancierVoirN": "Voir les {n} réalisations",
+    "nuancierVoirUn": "Voir la réalisation"
   },
   "atelier": {
     "surtitre": "L'atelier · Saint-Hubert",

@@ -73,6 +73,24 @@ h1, h2, h3, h4 { font-stretch: 118%; font-weight: 620; letter-spacing: -.022em; 
 .ouv-info a::before { content: ''; width: 7px; height: 7px; margin-right: 10px; background: var(--corten); }
 .ouv-visuel { position: relative; height: calc(100svh - var(--entete-h) - 96px); max-height: 860px; min-height: 380px; margin: 14px 14px 34px 0; }
 .ouv-media { width: 100%; height: 100%; }
+/* Loupe « Du trait à la pièce » : dessin dessous, pièce dessus, découpée en cercle par la loupe. */
+.ouv-visuel > .ouv-media { position: absolute; inset: 0; }
+.loupe-prete { touch-action: pan-y; cursor: crosshair; }
+.loupe-prete .ouv-piece { clip-path: circle(0 at 50% 50%); }
+.loupe-cadre { position: absolute; inset: 0; z-index: 2; overflow: hidden; pointer-events: none; }
+.loupe-anneau { display: none; position: absolute; left: 0; top: 0; z-index: 2; width: 0; height: 0; border: 1.5px solid var(--chaux); border-radius: 50%; box-shadow: 0 0 0 1px rgba(163, 71, 30, .7), 0 14px 44px rgba(23, 24, 26, .22); pointer-events: none; will-change: transform; }
+.loupe-prete .loupe-anneau { display: block; }
+.loupe-anneau i { position: absolute; background: var(--chaux); box-shadow: 0 0 0 .5px rgba(163, 71, 30, .7); }
+.loupe-anneau i:nth-child(1), .loupe-anneau i:nth-child(3) { left: 50%; width: 1.5px; height: 12px; margin-left: -.75px; }
+.loupe-anneau i:nth-child(1) { top: -6px; } .loupe-anneau i:nth-child(3) { bottom: -6px; }
+.loupe-anneau i:nth-child(2), .loupe-anneau i:nth-child(4) { top: 50%; height: 1.5px; width: 12px; margin-top: -.75px; }
+.loupe-anneau i:nth-child(2) { right: -6px; } .loupe-anneau i:nth-child(4) { left: -6px; }
+.loupe-aide { display: none; position: absolute; left: 16px; bottom: 16px; z-index: 3; margin: 0; padding: 9px 16px; border-radius: 999px; background: rgba(242, 240, 235, .94); color: var(--acier); font-size: .88rem; font-weight: 600; box-shadow: 0 6px 24px rgba(23, 24, 26, .12); opacity: 0; transform: translate3d(0, 8px, 0); transition: opacity .6s var(--courbe), transform .6s var(--courbe); pointer-events: none; }
+.loupe-prete .loupe-aide { display: block; }
+.loupe-aide.visible { opacity: 1; transform: none; }
+.loupe-aide-doigt, .loupe-tactile .loupe-aide-souris { display: none; }
+.loupe-tactile .loupe-aide-doigt { display: inline; }
+.cote--v .cote-repere { top: 0; left: -4px; margin: -4px 0 0; }
 .ouv-media img { transform-origin: 50% 60%; }
 .cote-repere { position: absolute; top: -4px; left: 0; width: 9px; height: 9px; margin-left: -4px; background: var(--corten); }
 .cadre-trace { position: absolute; inset: -14px; pointer-events: none; }
@@ -232,25 +250,54 @@ html.js:not(.secours) .ep-apres { visibility: hidden; }
 .carte-aide { font-size: .92rem; color: var(--pierre) !important; }
 .carte-note { font-size: .85rem; color: var(--pierre); margin: 0; }
 .carte-bloc { display: contents; }
-.carte-figure { grid-area: figure; margin: 0; background: color-mix(in srgb, var(--acier) 5%, var(--chaux)); }
-.carte-svg { width: 100%; height: auto; max-height: min(92svh, 980px); margin-inline: auto; overflow: hidden; }
-.carte-anneaux circle { fill: none; stroke: color-mix(in srgb, var(--acier) 22%, var(--chaux)); stroke-width: 1; stroke-dasharray: 3 6; }
-.carte-anneau { font-size: 14px; fill: var(--pierre); }
-.carte-traits path { fill: none; stroke: var(--corten); stroke-width: 1.4; opacity: .55; }
-.carte-point { fill: var(--acier); stroke: var(--chaux); stroke-width: 2; transform-box: fill-box; transform-origin: 50% 50%; transition: fill .2s, r .2s; }
-.carte-point.actif { fill: var(--corten); transform: scale(1.6); }
-.carte-atelier { fill: var(--corten); }
-.carte-etiquette { font-size: 15px; font-weight: 500; fill: var(--acier); paint-order: stroke; stroke: color-mix(in srgb, var(--acier) 5%, var(--chaux)); stroke-width: 4px; }
-.carte-etiquette--atelier { font-weight: 700; fill: var(--corten); }
-.carte-pays { font-size: 14px; letter-spacing: .18em; text-transform: uppercase; fill: var(--pierre); }
+/* La carte est une planche acier : villages Corten, et l'aperçu de la réalisation du village allumé. */
+.carte-figure { grid-area: figure; position: relative; margin: 0; background: var(--acier); border-radius: var(--rayon); overflow: hidden; }
+.carte-svg { display: block; color: var(--chaux); width: 100%; height: auto; max-height: min(calc(92svh - 170px), 820px); margin-inline: auto; overflow: hidden; }
+.carte-anneaux circle { fill: none; stroke: rgba(242, 240, 235, .2); stroke-width: 1; stroke-dasharray: 3 6; }
+.carte-anneau { font-size: 14px; fill: var(--pierre-clair); }
+.carte-traits path { fill: none; stroke: var(--corten-clair); stroke-width: 1.3; opacity: .42; }
+.carte-point { fill: var(--chaux); stroke: var(--acier); stroke-width: 2; cursor: pointer; transform-box: fill-box; transform-origin: 50% 50%; transition: fill .25s, transform .25s; }
+.carte-point.actif { fill: var(--corten-clair); transform: scale(1.7); }
+.carte-pulse { fill: none; stroke: var(--corten-clair); stroke-width: 1.5; opacity: 0; transform-box: fill-box; transform-origin: 50% 50%; pointer-events: none; }
+.carte-pulse.vu { animation: carte-pulse 1.8s var(--courbe) infinite; }
+@keyframes carte-pulse { 0% { opacity: .9; transform: scale(1); } 100% { opacity: 0; transform: scale(3.6); } }
+.carte-atelier { fill: var(--corten); stroke: var(--chaux); stroke-width: 1.5; }
+.carte-etiquette { font-size: 15px; font-weight: 500; fill: rgba(242, 240, 235, .72); paint-order: stroke; stroke: var(--acier); stroke-width: 5px; transition: opacity .25s; }
+.carte-etiquette.cachee { opacity: 0; }
+.carte-etiquette--atelier { font-weight: 700; fill: var(--corten-clair); }
+.carte-etiquette--active { font-size: 19px; font-weight: 650; fill: var(--chaux); }
+.carte-pays { font-size: 14px; letter-spacing: .18em; text-transform: uppercase; fill: var(--pierre-clair); }
+.carte-apercu { position: relative; z-index: 2; margin: 0 14px 14px; display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); align-items: stretch; overflow: hidden; border-radius: var(--rayon); background: var(--chaux); color: var(--acier); text-decoration: none; box-shadow: 0 18px 50px rgba(0, 0, 0, .35); }
+.ca-photo { position: relative; display: block; min-height: 136px; overflow: hidden; background: var(--acier-2); }
+.ca-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .45s var(--courbe), transform 1.2s var(--courbe); transform: scale(1.06); }
+.ca-img.actif { opacity: 1; transform: scale(1); }
+.carte-apercu:hover .ca-img.actif { transform: scale(1.04); }
+.ca-texte { display: grid; align-content: center; gap: 2px; padding: 12px 18px; }
+.ca-nom { font-size: 1.18rem; font-stretch: 118%; font-weight: 650; letter-spacing: -.01em; line-height: 1.15; }
+.ca-info { font-size: .88rem; color: var(--acier); }
+.ca-km { font-size: .84rem; color: color-mix(in srgb, var(--acier) 74%, var(--chaux)); }
+.ca-voir { margin-top: 6px; font-size: .9rem; font-weight: 600; color: var(--corten); }
+/* Grand écran : la planche s'élargit, l'aperçu se range à droite de la carte sans rien cacher. */
+@media (min-width: 1200px) {
+  .carte-section { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); }
+  .carte-figure { display: grid; grid-template-columns: auto 236px; justify-content: space-between; align-items: end; }
+  .carte-svg { width: auto; height: min(86svh, 900px); max-height: none; aspect-ratio: 600 / 870; margin: 0; }
+  .carte-apercu { grid-template-columns: minmax(0, 1fr); margin: 0 14px 14px 0; }
+  .ca-photo { aspect-ratio: 4 / 3; min-height: 0; }
+  .ca-texte { padding: 12px 14px 14px; }
+}
 .carte-liste { grid-area: liste; display: grid; gap: 22px; }
 .carte-groupe h3 { font-size: .84rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--corten); font-stretch: 112%; margin-bottom: 8px; }
 .carte-groupe ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 20px; }
-.carte-village { display: flex; justify-content: space-between; align-items: center; gap: 10px; width: 100%; min-height: 44px; padding: 0; border: 0; border-bottom: 1px solid var(--ligne); background: none; text-align: left; font-size: .98rem; }
+.carte-village { display: flex; justify-content: space-between; align-items: center; gap: 10px; width: 100%; min-height: 44px; padding: 0; border: 0; border-bottom: 1px solid var(--ligne); background: none; text-align: left; font-size: .98rem; color: var(--acier); text-decoration: none; }
 .carte-village:hover, .carte-village.actif { color: var(--corten); }
 .carte-km { font-variant-numeric: tabular-nums; color: var(--pierre); font-size: .88rem; white-space: nowrap; }
 @media (max-width: 760px) {
-  .carte-figure, .carte-aide { display: none; }
+  .carte-figure { background: none; overflow: visible; }
+  .carte-svg { display: none; }
+  .carte-apercu { position: static; width: 100%; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); background: color-mix(in srgb, var(--acier) 6%, var(--chaux)); box-shadow: none; }
+  .ca-photo { min-height: 140px; }
+  .ca-nom { font-size: 1.15rem; }
   .carte-liste { gap: 18px; }
   .carte-groupe ul { display: flex; flex-wrap: wrap; gap: 8px; }
   .carte-village { width: auto; min-height: 44px; padding: 0 14px; gap: 8px; border: 1px solid var(--ligne); border-radius: 999px; font-size: .92rem; }
@@ -371,7 +418,13 @@ html.js[data-arrivee="intro"]:not(.secours) .po-anime, html.js[data-arrivee="voi
 @media (max-width: 760px) and (max-height: 700px) { .po-cote > p:first-child { display: none; } }
 
 .liste { padding-block: clamp(48px, 7vw, 96px) var(--section); }
-.filtres { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+.filtres-bloc { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 10px 18px; align-items: center; margin-bottom: 14px; }
+.filtres-titre { align-self: start; margin: 0; padding-top: 14px; font-size: .84rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--corten); font-stretch: 112%; }
+.filtres { display: flex; flex-wrap: wrap; gap: 8px; }
+.filtre--matiere { display: inline-flex; align-items: center; gap: 9px; padding-left: 6px; }
+.filtre-ech { flex: none; width: 32px; height: 32px; border-radius: 4px; background: center / cover no-repeat; }
+.liste-vide { margin: 24px 0 0; padding: 18px 20px; background: color-mix(in srgb, var(--acier) 5%, var(--chaux)); border-left: 2px solid var(--corten); }
+@media (max-width: 760px) { .filtres-bloc { grid-template-columns: minmax(0, 1fr); gap: 8px; } .filtres-titre { margin-top: 6px; padding-top: 0; } .filtre { padding: 0 12px; font-size: .92rem; } }
 .filtre { min-height: 44px; padding: 0 16px; border: 1px solid var(--ligne); border-radius: var(--rayon); background: transparent; font-stretch: 110%; font-weight: 500; transition: background-color .2s, color .2s, border-color .2s; }
 .filtre span { color: var(--pierre); font-size: .85em; margin-left: 4px; font-variant-numeric: tabular-nums; }
 .filtre:hover { border-color: var(--acier); }
@@ -474,12 +527,31 @@ html.entete-cache .sommaire-metiers { top: 0; }
 .dessin path, .dessin rect, .dessin circle { stroke: var(--pierre-clair); stroke-width: 2; }
 .dessin .d-accent { stroke: var(--corten-clair); }
 
-.matieres-liste { padding-block: var(--section); }
-.matieres-grille { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr) minmax(0, 1fr); gap: clamp(20px, 4vw, 64px); align-items: center; margin-top: clamp(24px, 4vw, 48px); }
-.mg-media { aspect-ratio: 3 / 4; }
-.mg-media--2 { margin-top: clamp(40px, 8vw, 120px); }
-.matieres-mots { font-size: clamp(1.3rem, 1rem + 1.2vw, 2.1rem); font-stretch: 112%; font-weight: 500; line-height: 1.45; letter-spacing: -.01em; margin: 0; }
-@media (max-width: 760px) { .matieres-grille { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } .matieres-mots { grid-column: 1 / -1; order: -1; } .mg-media--2 { margin-top: 40px; } }
+/* Nuancier : treize échantillons pris sur les chantiers, posés en deux rangs décalés comme sur un tableau d'atelier. */
+.nuancier-section { padding-block: var(--section); }
+.nuancier-tete { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 16px clamp(32px, 6vw, 96px); align-items: end; }
+.nuancier-tete .titre-section { margin: 0; }
+.nuancier-tete > p { margin: 0; color: color-mix(in srgb, var(--acier) 84%, var(--chaux)); max-width: 30em; }
+.nuancier { list-style: none; margin: clamp(32px, 4.5vw, 64px) 0 0; padding: 0; display: grid; grid-template-columns: repeat(14, minmax(0, 1fr)); gap: 34px 14px; }
+.echantillon { grid-column: span 2; }
+.echantillon:nth-child(8) { grid-column: 2 / span 2; }
+.echantillon a { display: grid; gap: 3px; text-decoration: none; color: var(--acier); }
+.ech-photo { display: block; aspect-ratio: 1 / 1; overflow: hidden; border-radius: 6px; background: color-mix(in srgb, var(--acier) 8%, var(--chaux)); transition: transform .5s var(--courbe), box-shadow .5s var(--courbe); }
+.ech-photo img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .9s var(--courbe); }
+.echantillon a:hover .ech-photo, .echantillon a:focus-visible .ech-photo { transform: translateY(-6px) rotate(-2deg); box-shadow: 0 18px 36px rgba(23, 24, 26, .2); }
+.echantillon a:hover .ech-photo img { transform: scale(1.08); }
+.ech-nom { margin-top: 9px; font-weight: 600; font-stretch: 110%; font-size: .98rem; line-height: 1.25; }
+.ech-vu { font-size: .86rem; color: var(--pierre); }
+.ech-voir { margin-top: 2px; font-size: .86rem; font-weight: 600; color: var(--pierre); transition: color .25s; }
+.echantillon a:hover .ech-voir, .echantillon a:focus-visible .ech-voir { color: var(--corten); }
+@media (max-width: 1100px) { .nuancier { grid-template-columns: repeat(5, minmax(0, 1fr)); } .echantillon, .echantillon:nth-child(8) { grid-column: auto; } }
+@media (max-width: 900px) { .nuancier-tete { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 760px) {
+  .nuancier { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 6px 0 14px; scrollbar-width: none; }
+  .nuancier::-webkit-scrollbar { display: none; }
+  .echantillon { flex: none; width: 152px; scroll-snap-align: start; }
+  .ech-nom { font-size: .92rem; }
+}
 
 /* L'atelier : écran partagé menuiserie | ferronnerie. */
 .po--partage { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 64px); align-items: center; padding-inline: var(--gouttiere) max(var(--gouttiere), calc((100vw - var(--largeur)) / 2)); }
@@ -673,3 +745,6 @@ html:not(.js) .ecran, html:not(.js) .po--plein { min-height: calc(100svh - 120px
 }
 html:not(.js) .ouv-visuel { height: calc(100svh - 210px); min-height: 0; }
 @media (max-height: 640px) and (min-width: 761px) { html:not(.js) .ouv-titre { font-size: clamp(2rem, 7.5vh, 3rem); } html:not(.js) .surtitre.ouv-anime { display: none; } }
+
+/* Mention des illustrations générées : 13 px au moins. */
+.media .mention-ia { font-size: .8125rem; }

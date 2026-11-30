@@ -58,14 +58,26 @@ export default (c) => {
   </div>
 </section>
 
-<section class="matieres-liste conteneur" id="matieres">
-  <p class="surtitre">${c.t('savoirfaire.matieresSurtitre')}</p>
-  <h2 class="titre-section" data-anime="lignes">${c.t('savoirfaire.matieresTitre')}</h2>
-  <div class="matieres-grille">
-    ${c.media({ nom: 'matiere-chene', alt: alt(c, 'matiere-chene'), classe: 'mg-media', sizes: '(max-width: 760px) 50vw, 22vw', attrs: 'data-fx="parallaxe" data-fx-force="8"' })}
-    <p class="matieres-mots" data-anime="mots">${c.t('savoirfaire.matieres')}</p>
-    ${c.media({ nom: 'matiere-acier', alt: alt(c, 'matiere-acier'), classe: 'mg-media mg-media--2', sizes: '(max-width: 760px) 50vw, 22vw', attrs: 'data-fx="parallaxe" data-fx-force="14"' })}
+<section class="nuancier-section conteneur" id="matieres">
+  <div class="nuancier-tete">
+    <div>
+      <p class="surtitre">${c.t('savoirfaire.matieresSurtitre')}</p>
+      <h2 class="titre-section" data-anime="lignes">${c.t('savoirfaire.matieresTitre')}</h2>
+    </div>
+    <p data-anime>${c.t('savoirfaire.nuancierTexte')}</p>
   </div>
+  <ul class="nuancier" data-nuancier data-effet="nuancier">
+    ${c.donnees.matieres.map((m, i) => {
+      const n = m.filtre ? c.donnees.realisations.filter((p) => (p.matieres || []).includes(m.filtre)).length : 1;
+      const href = m.filtre ? c.url('realisations', 'liste', `matiere=${m.filtre}`) : c.url('realisations', m.projet);
+      return html`<li class="echantillon" style="--i:${i}"><a href="${href}" data-libelle="${c.libelle('realisations')}">
+        <span class="ech-photo"><img src="/assets/images/nuancier/${m.cle}-480.webp" alt="" width="480" height="480" loading="lazy" decoding="async"></span>
+        <span class="ech-nom">${m.nom}</span>
+        <span class="ech-vu">${m.vu}</span>
+        <span class="ech-voir">${n > 1 ? c.t('savoirfaire.nuancierVoirN', { n }) : c.t('savoirfaire.nuancierVoirUn')} <span aria-hidden="true">→</span></span>
+      </a></li>`;
+    })}
+  </ul>
 </section>
 
 ${appelFinal(c)}

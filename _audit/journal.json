@@ -153,6 +153,53 @@
       ],
       "grilleDispenses": {},
       "notes": "v1.1 issue de l audit UX : intro, Vision, escalier plein écran, ruban de réalisations, demande qui réagit avec tampon, bouton de visionneuse, téléphone resserré."
+    },
+    {
+      "version": 3,
+      "skill": "v11.1.1",
+      "perimetre": [
+        "accueil",
+        "realisations",
+        "savoir-faire"
+      ],
+      "etapes": [
+        {
+          "etape": "v2 : loupe, carte, nuancier et filtre matière",
+          "budget": 90,
+          "debut": "2026-11-30T13:33:00+01:00",
+          "fin": "2026-11-30T13:49:00+01:00"
+        },
+        {
+          "etape": "audit, regard neuf et corrections",
+          "budget": 25,
+          "debut": "2026-11-30T13:49:00+01:00",
+          "fin": "2026-11-30T14:25:00+01:00"
+        },
+        {
+          "etape": "livraison",
+          "budget": 5,
+          "debut": "2026-11-30T14:25:00+01:00",
+          "fin": "2026-11-30T14:30:00+01:00"
+        }
+      ],
+      "attentes": [],
+      "allersRetours": 1,
+      "modules": [],
+      "audit": {
+        "niveau": "standard",
+        "echecsPremierPassage": 18,
+        "relances": 1,
+        "corrections": [
+          "couleur des textes de la carte acier pour la mesure du contraste",
+          "contraste de la distance dans l aperçu",
+          "nuancier animé sans opacité",
+          "seconde image de l aperçu avec source",
+          "mention des illustrations générées à 13 px"
+        ]
+      },
+      "effetsRetires": [],
+      "grilleDispenses": {},
+      "notes": "v2 issue de l audit UX : effet signature à manipuler (loupe), carte acier avec aperçu des réalisations, nuancier de 13 échantillons réels, filtre par matière."
     }
   ]
 }

@@ -1,5 +1,12 @@
 # Journal des versions
 
+## v2 · 30 novembre 2026
+
+- Accueil, premier écran : effet signature « Du trait à la pièce ». L'escalier de Mirwart s'affiche en dessin d'atelier (calculé depuis la vraie photo) ; une loupe montre la pièce posée dessous. Elle parcourt l'escalier seule, suit la souris ou le doigt, et la photo entière remplace le dessin au premier défilement. Les repères des cotes suivent la loupe.
+- Accueil, carte des chantiers : planche acier, villages allumés un à un, aperçu de la réalisation du village (photo, familles, distance, lien) ; chaque village de la liste ouvre sa réalisation. Sur téléphone, l'aperçu passe au-dessus des pastilles.
+- Savoir-faire : le mur de mots des matières devient un nuancier de 13 échantillons pris sur les photos de chantier, qui mènent aux réalisations concernées.
+- Réalisations : second filtre par matière (chêne, acier brut, acier thermolaqué, tôle, verre, noyer et douglas), combinable avec la famille et gardé dans l'adresse.
+
 ## v1.1 · 27 novembre 2026
 
 Corrections issues de l'audit UX et design.
