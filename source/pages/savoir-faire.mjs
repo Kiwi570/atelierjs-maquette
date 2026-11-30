@@ -36,7 +36,8 @@ export default (c) => {
       <p class="metier-n">${i + 1} / ${metiers.length}</p>
       <h2 class="titre-section" data-anime="lignes">${m.nom}</h2>
       <p data-anime>${m.texte}</p>
-      <ul class="metier-liste" data-anime="cascade">${m.liste.map((l) => html`<li>${l}</li>`)}</ul>
+      <ul class="metier-liste" id="liste-${m.cle}" data-anime="cascade">${m.liste.map((l) => html`<li>${l}</li>`)}</ul>
+      ${m.liste.length > 5 ? html`<button type="button" class="metier-plus" data-deplier aria-controls="liste-${m.cle}" aria-expanded="true" data-plus="${c.s('savoirfaire.voirPrestations', { n: m.liste.length })}" data-moins="${c.s('savoirfaire.replier')}" hidden>${c.t('savoirfaire.replier')}</button>` : ''}
       ${m.partenaires.length ? html`<p class="metier-partenaires" data-anime><span>${c.t('savoirfaire.partenaires')}</span> ${m.partenaires.join(' · ')}</p>` : ''}
       ${LIENS[m.cle] ? html`<p data-anime>${c.lien('realisations', { params: 'famille=' + LIENS[m.cle], classe: 'lien-fleche', texte: html`${c.t('savoirfaire.voir')} ${fleche}` })}</p>` : ''}
     </div>

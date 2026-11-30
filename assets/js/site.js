@@ -1,7 +1,7 @@
 /* Effets propres à Atelier JS (direction « Du trait à la pièce »). Le socle gère l'ouverture, le voile,
    l'en-tête, le menu, les mesures et la bibliothèque d'effets posés par attributs dans les pages.
    Effets du plan (data-effet) : trait, avant-apres, carte-chantiers, porte. */
-import { demarrer, versObjet, suivre, lacher } from './socle/index.js?v=1';
+import { demarrer, versObjet, suivre, lacher } from './socle/index.js?v=2';
 window.atelierSuivre = suivre; window.atelierLacher = lacher;
 
 const gsap = window.gsap;
@@ -61,10 +61,41 @@ function intro() {
   if (marches) tl.to(marches, { strokeDashoffset: 0, duration: 0.55, ease: 'power2.out' }, 0.7);
   tl.fromTo('.ouverture-ligne', { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.4 }, 0.85)
     .to('.ouverture-ligne', { opacity: 0, duration: 0.2 }, 1.3);
-  versObjet(tl, { a: 1.3, duree: 0.45, ouverture: 0.75 });
+  /* Le mot-symbole glisse au centre de la photo en se réduisant, puis s'efface juste avant que le panneau s'ouvre :
+     le cercle s'ouvre sur un fond vide, jamais au milieu des lettres. */
+  versObjet(tl, { a: 1.3, duree: 0.45, ouverture: 0.75, echelleMin: 0.45, echelleMax: 0.62 });
+  const objet = $('[data-ouverture-objet]');
+  if (objet) tl.fromTo(objet, { opacity: 1 }, { opacity: 0, duration: 0.16, ease: 'power1.in', immediateRender: false }, 1.6);
   /* Le premier écran se met en place pendant que le panneau s'ouvre, hors de la timeline (elle reste sous 3 s). */
   tl.call(() => premierEcran(), null, 1.75);
   return tl;
+}
+
+/* ---------- L'escalier en plein écran : les deux mots s'écartent et s'effacent avant l'arrivée de la carte de texte. */
+function escalierMots() {
+  const sec = $('.escalier-plein');
+  if (!sec || !gsap || !window.ScrollTrigger) return;
+  const g = $('[data-ep-mot="g"]', sec), d = $('[data-ep-mot="d"]', sec);
+  if (!g || !d) return;
+  gsap.timeline({ scrollTrigger: { trigger: sec, start: 'top top', end: 'bottom bottom', scrub: 0.6, invalidateOnRefresh: true } })
+    .fromTo(g, { xPercent: 0 }, { xPercent: -70, ease: 'power1.in', duration: 0.66 }, 0)
+    .fromTo(d, { xPercent: 0 }, { xPercent: 70, ease: 'power1.in', duration: 0.66 }, 0)
+    .fromTo([g, d], { autoAlpha: 1 }, { autoAlpha: 0, ease: 'none', duration: 0.22 }, 0.44)
+    .set({}, {}, 1);
+}
+
+/* ---------- Ruban de réalisations : deux rangées de photos qui filent en sens opposés au défilement. */
+function ruban() {
+  const el = $('[data-ruban-photos]');
+  if (!el || !gsap || !window.ScrollTrigger) return;
+  $$('.ruban-rangee', el).forEach((r) => {
+    const inverse = r.dataset.sens === '-1';
+    const course = () => Math.max(0, r.scrollWidth - el.clientWidth) * 0.72;
+    gsap.fromTo(r, { x: () => (inverse ? -course() : 0) }, {
+      x: () => (inverse ? 0 : -course()), ease: 'none',
+      scrollTrigger: { trigger: el, start: 'top bottom', end: 'bottom top', scrub: 0.5, invalidateOnRefresh: true },
+    });
+  });
 }
 
 /* ---------- Avant / après réel : la mise en situation 3D glisse sur la terrasse livrée. */
@@ -110,13 +141,13 @@ function carte() {
 }
 
 
-/* ---------- Réalisations : rangée qui glisse au défilement, filtres gardés dans l'adresse, visionneuse. */
+/* ---------- Réalisations : rangée qui glisse au défilement (alignée à l'arrivée, elle part au premier défilement), filtres gardés dans l'adresse, visionneuse. */
 function rangee() {
   const piste = $('.rangee-piste');
   if (!piste || !gsap || !window.ScrollTrigger) return;
   gsap.matchMedia().add('(min-width: 761px)', () => {
     const distance = () => Math.max(0, piste.scrollWidth - piste.parentElement.clientWidth);
-    const tw = gsap.fromTo(piste, { x: 0 }, { x: () => -distance() * 0.55, ease: 'none', scrollTrigger: { trigger: piste.parentElement, start: 'top bottom', end: 'bottom top', scrub: 0.6, invalidateOnRefresh: true } });
+    const tw = gsap.fromTo(piste, { x: 0 }, { x: () => -distance() * 0.55, ease: 'none', scrollTrigger: { trigger: piste.parentElement, start: 0, end: 'bottom top', scrub: 0.6, invalidateOnRefresh: true } });
     return () => tw.scrollTrigger && tw.scrollTrigger.kill();
   });
 }
@@ -151,7 +182,7 @@ function visionneuse() {
   const { galeries, projets } = JSON.parse(donnees.textContent);
   const fig = $('.vis-figure', v);
   const img = document.createElement('img'); img.className = 'vis-img'; img.decoding = 'async';
-  const titre = $('.vis-titre', v), texte = $('.vis-texte', v), compte = $('.vis-compte', v);
+  const titre = $('.vis-titre', v), texte = $('.vis-texte', v), compte = $('.vis-compte', v), lien = $('[data-vis-projet]', v);
   let id = null, i = 0, retour = null;
   const montrer = () => {
     const g = galeries[id], ph = g[i];
@@ -161,6 +192,8 @@ function visionneuse() {
     titre.textContent = projets[id].titre + (projets[id].lieu && projets[id].lieu !== projets[id].titre ? ' · ' + projets[id].lieu : '');
     texte.textContent = projets[id].legende;
     compte.textContent = compte.dataset.modele.replace('{i}', i + 1).replace('{n}', g.length);
+    /* Un projet comme celui-ci : la demande s'ouvre avec la famille déjà choisie. */
+    if (lien) { const u = new URL(lien.dataset.base, location.href); if (projets[id].famille) u.searchParams.set('projet', projets[id].famille); lien.href = u.pathname + u.search + u.hash; }
     $('.vis-prec', v).hidden = $('.vis-suiv', v).hidden = g.length < 2;
     if (gsap) gsap.fromTo(img, { opacity: 0.2, scale: 0.985 }, { opacity: 1, scale: 1, duration: 0.4, ease: 'power2.out' });
     /* La photo suivante est chargée d'avance. */
@@ -193,7 +226,7 @@ function visionneuse() {
     else if (e.key === 'ArrowLeft') aller(-1);
     else if (e.key === 'ArrowRight') aller(1);
     else if (e.key === 'Tab') {
-      const f = $$('button:not([hidden])', v); const a = f[0], z = f[f.length - 1];
+      const f = $$('button:not([hidden]), a[href]', v); const a = f[0], z = f[f.length - 1];
       if (e.shiftKey && document.activeElement === a) { e.preventDefault(); z.focus(); }
       else if (!e.shiftKey && document.activeElement === z) { e.preventDefault(); a.focus(); }
     }
@@ -204,6 +237,23 @@ function visionneuse() {
   /* Lien direct vers une réalisation : elle s'ouvre. */
   const h = decodeURIComponent(location.hash.slice(1));
   if (h && galeries[h]) setTimeout(() => ouvrir(h, $(`#${CSS.escape(h)} .projet-bouton`)), 400);
+}
+
+/* ---------- Savoir-faire : sur téléphone, les longues listes de prestations sont repliées à quatre lignes. */
+function deplier() {
+  const boutons = $$('[data-deplier]');
+  if (!boutons.length) return;
+  const mq = matchMedia('(max-width: 760px)');
+  const poser = (b, ouvert) => {
+    const l = document.getElementById(b.getAttribute('aria-controls'));
+    if (l) l.classList.toggle('repliee', !ouvert);
+    b.setAttribute('aria-expanded', String(ouvert));
+    b.textContent = ouvert ? b.dataset.moins : b.dataset.plus;
+  };
+  const appliquer = () => boutons.forEach((b) => { b.hidden = !mq.matches; poser(b, !mq.matches); });
+  boutons.forEach((b) => b.addEventListener('click', () => { poser(b, b.getAttribute('aria-expanded') !== 'true'); window.ScrollTrigger && window.ScrollTrigger.refresh(); }));
+  mq.addEventListener('change', appliquer);
+  appliquer();
 }
 
 /* ---------- L'atelier : la frise se remplit au défilement, chaque étape s'allume à son passage. */
@@ -283,11 +333,62 @@ function demande() {
   f.addEventListener('submit', (e) => { if (!valide()) { e.preventDefault(); e.stopImmediatePropagation(); } }, true);
   majRecap();
   montrer(0, false);
+  photoProjet(f);
+  tampon(f);
+}
+
+/* La photo de côté suit le projet choisi : la nouvelle glisse par-dessus l'ancienne, la légende suit. */
+function photoProjet(f) {
+  const dp = $('[data-dp]');
+  if (!dp) return;
+  const photos = $$('[data-dp-photo]', dp), defaut = $('[data-dp-defaut]', dp);
+  const nomEl = $('[data-dp-nom]', dp), ligneEl = $('[data-dp-ligne]', dp);
+  let lignes = {};
+  try { lignes = JSON.parse($('#dp-lignes').textContent); } catch (e) { /* légende par défaut */ }
+  let courant = null, minuterie = 0;
+  const montrer = (nom) => {
+    const cible = photos.find((p) => p.dataset.dpPhoto === nom) || defaut;
+    if (!cible || cible === courant) return;
+    clearTimeout(minuterie);
+    photos.forEach((p) => p.classList.remove('sortant'));
+    const ancien = courant;
+    if (ancien) { ancien.classList.remove('actif'); ancien.classList.add('sortant'); }
+    cible.classList.add('actif');
+    courant = cible;
+    minuterie = setTimeout(() => ancien && ancien.classList.remove('sortant'), 800);
+    nomEl.textContent = nom || nomEl.dataset.defaut;
+    ligneEl.textContent = lignes[nom] || ligneEl.dataset.defaut;
+  };
+  const choisi = () => { const r = $('input[name="projet"]:checked', f); return r ? r.value : ''; };
+  f.addEventListener('change', (e) => { if (e.target.name === 'projet') montrer(e.target.value); });
+  /* Choix venu de l'adresse (?projet=…) : posé par le socle au chargement. */
+  montrer(choisi());
+  setTimeout(() => montrer(choisi()), 0);
+}
+
+/* À l'envoi réussi, un tampon « Demande reçue » se trace au trait Corten. */
+function tampon(f) {
+  const t = $('[data-tampon]'), msg = $('[data-message-envoi]', f);
+  if (!t || !msg) return;
+  f.addEventListener('submit', () => setTimeout(() => {
+    if (msg.hidden || !t.hidden) return;
+    const d = $('[data-tampon-date]', t);
+    if (d) d.textContent = new Date().toLocaleDateString('fr-BE', { day: '2-digit', month: '2-digit', year: 'numeric' });
+    /* Sur téléphone, le tampon se pose dans le formulaire, juste au-dessus du message. */
+    if (matchMedia('(max-width: 900px)').matches) { t.classList.add('tampon--bloc'); msg.before(t); }
+    t.hidden = false;
+    if (!gsap) return;
+    const traits = $$('rect', t);
+    traits.forEach((r) => { const L = r.getTotalLength(); r.style.strokeDasharray = `${L}`; r.style.strokeDashoffset = `${L}`; });
+    gsap.timeline()
+      .fromTo(t, { opacity: 0, scale: 1.6, rotation: -10 }, { opacity: 1, scale: 1, rotation: 0, duration: 0.42, ease: 'back.out(1.7)' })
+      .to(traits, { strokeDashoffset: 0, duration: 0.7, stagger: 0.12, ease: 'power2.inOut' }, 0.1);
+  }, 0));
 }
 
 demarrer({
   preparer() {
-    [comparer, carte, rangee, filtres, visionneuse, frise, porteDefilement, demande].forEach((f) => { try { f(); } catch (e) { console.error('[atelierjs]', f.name, e); } });
+    [escalierMots, ruban, comparer, carte, rangee, filtres, visionneuse, deplier, frise, porteDefilement, demande].forEach((f) => { try { f(); } catch (e) { console.error('[atelierjs]', f.name, e); } });
   },
   jouer() {
     if (!gsap) return null;

@@ -6,8 +6,12 @@ import { appelFinal, fleche, alt } from '../gabarits/blocs.mjs';
 export const page = { cle: 'accueil', fichier: 'index', imagePartage: 'accueil-ouverture-1280.webp' };
 
 
+const RUBAN1 = ['interieurs-nestor-martin', 'verrieres-redoute', 'escaliers-viville', 'interieurs-vesqueville', 'escaliers-esch-sur-alzette', 'verrieres-paliseul', 'exterieurs-saint-hubert', 'interieurs-henzie', 'escaliers-awenne'];
+const RUBAN2 = ['verrieres-hives', 'escaliers-thimister', 'interieurs-hives', 'objets-table-douglas', 'escaliers-habergy', 'interieurs-la-roche', 'verrieres-neufchateau', 'escaliers-strassen', 'interieurs-saint-leger'];
+
 export default (c) => {
   const projets = c.donnees.realisations;
+  const familleNom = Object.fromEntries(c.donnees.familles.map((f) => [f.cle, f.nom]));
   const nombre = (cle) => projets.filter((p) => p.famille === cle).length;
   return html`
 <section class="ouv ecran" id="debut">
@@ -31,15 +35,21 @@ export default (c) => {
 
 <section class="vision conteneur" id="vision">
   <div class="vision-tete">
-    <p class="surtitre">${c.t('accueil.vision.surtitre')}</p>
-    <h2 class="titre-section" data-anime="lignes">${c.t('accueil.vision.titre')}</h2>
-    <p class="vision-texte" data-anime>${c.t('accueil.vision.texte')}</p>
-    <p data-anime>${c.lien('atelier', { classe: 'lien-fleche', texte: html`${c.t('accueil.vision.lien')} ${fleche}` })}</p>
+    <div>
+      <p class="surtitre">${c.t('accueil.vision.surtitre')}</p>
+      <h2 class="titre-section" data-anime="lignes">${c.t('accueil.vision.titre')}</h2>
+    </div>
+    <div class="vision-cote">
+      <p class="vision-texte" data-anime>${c.t('accueil.vision.texte')}</p>
+      <p data-anime>${c.lien('atelier', { classe: 'lien-fleche', texte: html`${c.t('accueil.vision.lien')} ${fleche}` })}</p>
+    </div>
   </div>
   <ul class="matieres" data-anime="cascade">
     ${[['bois', 'matiere-chene'], ['acier', 'matiere-acier'], ['pierre', 'matiere-pierre']].map(([k, img], i) => html`<li class="matiere matiere--${i + 1}">
-      ${c.media({ nom: img, alt: alt(c, img), classe: 'matiere-media', sizes: '(max-width: 760px) 44vw, 18vw' })}
-      <h3>${c.t(`accueil.vision.${k}Titre`)}</h3>
+      <div class="matiere-cadre">
+        ${c.media({ nom: img, alt: alt(c, img), classe: 'matiere-media', sizes: '(max-width: 760px) 92vw, 31vw', attrs: `data-fx="parallaxe" data-fx-force="${6 + i * 3}"` })}
+        <h3 class="matiere-nom">${c.t(`accueil.vision.${k}Titre`)}</h3>
+      </div>
       <p>${c.t(`accueil.vision.${k}Texte`)}</p>
     </li>`)}
   </ul>
@@ -68,7 +78,7 @@ export default (c) => {
 <section class="escalier-plein" data-fx="plein-ecran" data-fx-depart="inset(18% 22% 18% 22% round 4px)" id="escalier" aria-labelledby="escalier-titre">
   <div data-collant>
     ${c.media({ nom: 'escalier-plein', alt: alt(c, 'escalier-plein'), cadrage: '53% 44%', sizes: '100vw', classe: 'ep-media' })}
-    <p class="ep-mots" aria-hidden="true" data-audit-ignorer><span data-fx-ecarte="g">${c.t('accueil.escalier.mot1')}</span> <span data-fx-ecarte="d">${c.t('accueil.escalier.mot2')}</span></p>
+    <p class="ep-mots" aria-hidden="true" data-audit-ignorer><span data-ep-mot="g">${c.t('accueil.escalier.mot1')}</span> <span data-ep-mot="d">${c.t('accueil.escalier.mot2')}</span></p>
     <div class="ep-apres" data-fx-apres>
       <h2 id="escalier-titre" class="ep-titre">${c.t('accueil.escalier.titre')}</h2>
       <p>${c.t('accueil.escalier.texte')}</p>
@@ -118,14 +128,27 @@ export default (c) => {
   ${carteChantiers(c)}
 </section>
 
-<section class="partenaires" id="partenaires" aria-labelledby="partenaires-titre">
-  <div class="mots-geants" data-fx="mots-geants" data-fx-force="22" aria-hidden="true" data-ruban data-visuel>
-    <p data-fx-rangee>${c.t('accueil.partenaires.rangee1')}</p>
-    <p data-fx-rangee data-sens="-1">${c.t('accueil.partenaires.rangee2')}</p>
+<section class="ruban-section" id="realisations-ruban" aria-labelledby="ruban-titre">
+  <div class="conteneur ruban-tete">
+    <div>
+      <p class="surtitre">${c.t('accueil.ruban.surtitre')}</p>
+      <h2 id="ruban-titre" class="titre-section" data-anime="lignes">${c.t('accueil.ruban.titre')}</h2>
+    </div>
+    <div class="ruban-cote">
+      <p data-anime>${c.t('accueil.ruban.texte')}</p>
+      <p data-anime>${c.lien('realisations', { classe: 'lien-fleche', texte: html`${c.t('accueil.ruban.lien')} ${fleche}` })}</p>
+    </div>
   </div>
-  <div class="conteneur partenaires-texte">
-    <h2 id="partenaires-titre" data-anime="lignes">${c.t('accueil.partenaires.titre')}</h2>
-    <p data-anime>${c.t('accueil.partenaires.texte')} ${c.t('accueil.partenaires.liste')}</p>
+  <div class="ruban" data-ruban-photos data-ruban data-effet="ruban" aria-hidden="true">
+    ${[RUBAN1, RUBAN2].map((ids, r) => html`<ul class="ruban-rangee" data-sens="${r ? -1 : 1}">
+      ${ids.map((id) => projets.find((p) => p.id === id)).filter(Boolean).map((p) => html`<li class="ruban-carte"><a href="${c.url('realisations', p.id)}" tabindex="-1" data-libelle="${c.libelle('realisations')}">
+        ${c.media({ nom: p.photos[0], alt: '', classe: 'ruban-media', sizes: '(max-width: 760px) 56vw, 30vw' })}
+        <span class="ruban-nom">${p.titre}<span>${familleNom[p.famille]}</span></span></a></li>`)}
+    </ul>`)}
+  </div>
+  <div class="conteneur partenaires" id="partenaires">
+    <h2 class="partenaires-titre">${c.t('accueil.partenaires.titre')}</h2>
+    <p class="partenaires-liste">${c.t('accueil.partenaires.liste')}</p>
   </div>
 </section>
 

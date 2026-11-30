@@ -1,0 +1,41 @@
+… fichiers
+  fait en 0 s
+… grille
+  fait en 33 s
+… mesures
+  20/66
+  42/66
+  62/66
+  fait en 99 s
+… mesures:balayage
+  fait en 30 s
+… films
+  fait en 133 s
+… bords
+  fait en 64 s
+… parcours:intro
+  fait en 60 s
+… parcours:menu
+  fait en 4 s
+… parcours:liens
+  fait en 151 s
+… parcours:hauteur
+  fait en 46 s
+… parcours:projet
+  fait en 34 s
+… ecran
+  fait en 31 s
+… fluidite
+  fait en 184 s
+… mouvement
+  fait en 129 s
+… vitesse
+  fait en 19 s
+… captures
+  fait en 144 s
+… safari
+  fait en 0 s
+
+Échecs : 90 · À regarder : 22 · Non lancé : 1
+Relancer seulement ce qui a échoué : node _audit/audit.mjs --pages=/,/realisations --seulement=fichiers,mesures
+Rapport : /home/claude/atelierjs-maquette/_audit/rapport/rapport.md (passe 20261127-135921-standard)

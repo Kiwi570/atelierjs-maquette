@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="fr" data-v="1" data-curseur>
+<html lang="fr" data-v="2" data-curseur>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -34,14 +34,14 @@ if (alt) location.replace(new URL(alt.href).pathname + location.search + locatio
 setTimeout(function () { if (!d.classList.contains('demarre')) d.classList.add('secours'); }, 2000);
 })();</script>
 <link rel="preload" href="/assets/polices/archivo-var.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/css/socle.css?v=1">
-<link rel="stylesheet" href="/assets/css/site.css?v=1">
-<link rel="modulepreload" href="/assets/js/site.js?v=1">
-<link rel="modulepreload" href="/assets/js/socle/index.js?v=1">
+<link rel="stylesheet" href="/assets/css/socle.css?v=2">
+<link rel="stylesheet" href="/assets/css/site.css?v=2">
+<link rel="modulepreload" href="/assets/js/site.js?v=2">
+<link rel="modulepreload" href="/assets/js/socle/index.js?v=2">
 <script src="/assets/vendor/gsap.min.js" defer></script>
 <script src="/assets/vendor/ScrollTrigger.min.js" defer></script>
 <script src="/assets/vendor/SplitText.min.js" defer></script>
-<script type="module" src="/assets/js/site.js?v=1"></script>
+<script type="module" src="/assets/js/site.js?v=2"></script>
 <meta name="theme-color" content="#F2F0EB">
 <link rel="icon" href="/assets/images/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png">
@@ -135,7 +135,7 @@ setTimeout(function () { if (!d.classList.contains('demarre')) d.classList.add('
       <p class="metier-n">1 / 6</p>
       <h2 class="titre-section" data-anime="lignes">Escaliers</h2>
       <p data-anime>L&#39;escalier est un élément central : il donne son identité au projet. Le bois et le métal, travaillés dans nos ateliers, s&#39;adaptent à tous les designs, avec le confort et l&#39;esthétique pour priorités. Chaque escalier est entièrement redessiné et modélisé en 3D, pour que vous le voyiez avant la pose, et peut se prolonger de mobilier sur mesure.</p>
-      <ul class="metier-liste" data-anime="cascade"><li>Escaliers en bois et métal</li><li>Garde-corps, claustras et mains courantes</li><li>Escaliers suspendus, balancés ou en tôle pliée</li><li>Rangements intégrés sous les marches</li></ul>
+      <ul class="metier-liste" id="liste-escaliers" data-anime="cascade"><li>Escaliers en bois et métal</li><li>Garde-corps, claustras et mains courantes</li><li>Escaliers suspendus, balancés ou en tôle pliée</li><li>Rangements intégrés sous les marches</li></ul>
       <p data-anime><a href="/realisations?famille=escaliers" class="lien-fleche" data-libelle="Réalisations">Voir les réalisations <svg class="fleche" viewBox="0 0 24 12" aria-hidden="true"><path d="M0 6 H22 M17 1 L22 6 L17 11" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a></p>
     </div>
   </article><article class="metier metier--inverse" id="verrieres">
@@ -150,7 +150,7 @@ setTimeout(function () { if (!d.classList.contains('demarre')) d.classList.add('
       <p class="metier-n">2 / 6</p>
       <h2 class="titre-section" data-anime="lignes">Verrières</h2>
       <p data-anime>Une verrière donne un caractère unique à tout type de projet : elle crée des espaces plus intimes et laisse passer la lumière. Nous la fabriquons surtout en acier, sur mesure ; l&#39;aluminium reste possible selon le budget et l&#39;usage. Le choix du vitrage apporte sa propre touche.</p>
-      <ul class="metier-liste" data-anime="cascade"><li>Bureaux et commerces</li><li>Séparations salle de bain, chambre, dressing</li><li>Sas d&#39;entrée et portes intérieures</li><li>Portes à pivot, coulissantes simples, doubles ou synchronisées, à galandage, à battant, toute hauteur</li></ul>
+      <ul class="metier-liste" id="liste-verrieres" data-anime="cascade"><li>Bureaux et commerces</li><li>Séparations salle de bain, chambre, dressing</li><li>Sas d&#39;entrée et portes intérieures</li><li>Portes à pivot, coulissantes simples, doubles ou synchronisées, à galandage, à battant, toute hauteur</li></ul>
       <p class="metier-partenaires" data-anime><span>Partenaires</span> Portapivot · FritsJurgens · ARLU</p>
       <p data-anime><a href="/realisations?famille=verrieres" class="lien-fleche" data-libelle="Réalisations">Voir les réalisations <svg class="fleche" viewBox="0 0 24 12" aria-hidden="true"><path d="M0 6 H22 M17 1 L22 6 L17 11" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a></p>
     </div>
@@ -166,7 +166,7 @@ setTimeout(function () { if (!d.classList.contains('demarre')) d.classList.add('
       <p class="metier-n">3 / 6</p>
       <h2 class="titre-section" data-anime="lignes">Portes intérieures</h2>
       <p data-anime>Une porte bien choisie met tout l&#39;aménagement en valeur. Nous travaillons avec des fabricants spécialisés, comme ARLU pour les portes affleurantes et invisibles en cadre aluminium, dont le joint de frappe assure l&#39;étanchéité et l&#39;isolation acoustique.</p>
-      <ul class="metier-liste" data-anime="cascade"><li>Portes invisibles et affleurantes</li><li>Portes toute hauteur</li><li>Portes coulissantes à mécanisme invisible</li><li>Poignées sur mesure en acier thermolaqué</li></ul>
+      <ul class="metier-liste" id="liste-portes" data-anime="cascade"><li>Portes invisibles et affleurantes</li><li>Portes toute hauteur</li><li>Portes coulissantes à mécanisme invisible</li><li>Poignées sur mesure en acier thermolaqué</li></ul>
       <p class="metier-partenaires" data-anime><span>Partenaires</span> ARLU · Theuma · DND · Decoene · Breems Belgium</p>
       <p data-anime><a href="/realisations?famille=portes" class="lien-fleche" data-libelle="Réalisations">Voir les réalisations <svg class="fleche" viewBox="0 0 24 12" aria-hidden="true"><path d="M0 6 H22 M17 1 L22 6 L17 11" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a></p>
     </div>
@@ -182,7 +182,8 @@ setTimeout(function () { if (!d.classList.contains('demarre')) d.classList.add('
       <p class="metier-n">4 / 6</p>
       <h2 class="titre-section" data-anime="lignes">Aménagements intérieurs</h2>
       <p data-anime>Des aménagements complets, pensés pour que chaque élément s&#39;accorde : carrelage, béton ciré, plafonds, châssis, mobilier. Nous travaillons main dans la main avec votre architecte ou votre architecte d&#39;intérieur ; s&#39;il n&#39;y en a pas, nous prenons ce rôle avec nos outils de conception.</p>
-      <ul class="metier-liste" data-anime="cascade"><li>Cuisines sur mesure</li><li>Mobilier et aménagements de salle de bain</li><li>Chambres, têtes de lit et dressings</li><li>Buanderies et rangements sur mesure</li><li>Sols et parquets</li><li>Cloisons, cloisons coupe-feu, faux plafonds, caissons</li><li>Bardages intérieurs</li><li>Enduits et ponçage avant peinture</li><li>Pose de portes intérieures</li><li>Robinetterie design</li><li>Éclairage design, direct et indirect</li></ul>
+      <ul class="metier-liste" id="liste-interieurs" data-anime="cascade"><li>Cuisines sur mesure</li><li>Mobilier et aménagements de salle de bain</li><li>Chambres, têtes de lit et dressings</li><li>Buanderies et rangements sur mesure</li><li>Sols et parquets</li><li>Cloisons, cloisons coupe-feu, faux plafonds, caissons</li><li>Bardages intérieurs</li><li>Enduits et ponçage avant peinture</li><li>Pose de portes intérieures</li><li>Robinetterie design</li><li>Éclairage design, direct et indirect</li></ul>
+      <button type="button" class="metier-plus" data-deplier aria-controls="liste-interieurs" aria-expanded="true" data-plus="Voir les 11 prestations" data-moins="Replier la liste" hidden>Replier la liste</button>
       <p data-anime><a href="/realisations?famille=interieurs" class="lien-fleche" data-libelle="Réalisations">Voir les réalisations <svg class="fleche" viewBox="0 0 24 12" aria-hidden="true"><path d="M0 6 H22 M17 1 L22 6 L17 11" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a></p>
     </div>
   </article><article class="metier" id="exterieurs">
@@ -197,7 +198,8 @@ setTimeout(function () { if (!d.classList.contains('demarre')) d.classList.add('
       <p class="metier-n">5 / 6</p>
       <h2 class="titre-section" data-anime="lignes">Menuiserie extérieure</h2>
       <p data-anime>Dehors, chaque élément demande une attention particulière à la conception comme à la pose, pour durer dans le temps. Nous vous accompagnons de A à Z.</p>
-      <ul class="metier-liste" data-anime="cascade"><li>Terrasses et car-ports</li><li>Portails manuels ou motorisés</li><li>Châssis en aluminium, PVC ou bois</li><li>Portes extérieures</li><li>Bacs à fleurs, plans d&#39;eau, places de parking</li><li>Boîtes aux lettres</li><li>Bornes de recharge</li><li>Tables et bancs</li></ul>
+      <ul class="metier-liste" id="liste-exterieurs" data-anime="cascade"><li>Terrasses et car-ports</li><li>Portails manuels ou motorisés</li><li>Châssis en aluminium, PVC ou bois</li><li>Portes extérieures</li><li>Bacs à fleurs, plans d&#39;eau, places de parking</li><li>Boîtes aux lettres</li><li>Bornes de recharge</li><li>Tables et bancs</li></ul>
+      <button type="button" class="metier-plus" data-deplier aria-controls="liste-exterieurs" aria-expanded="true" data-plus="Voir les 8 prestations" data-moins="Replier la liste" hidden>Replier la liste</button>
       <p class="metier-partenaires" data-anime><span>Partenaires</span> Fastral · Reynaers · Deceuninck · AluK</p>
       <p data-anime><a href="/realisations?famille=exterieurs" class="lien-fleche" data-libelle="Réalisations">Voir les réalisations <svg class="fleche" viewBox="0 0 24 12" aria-hidden="true"><path d="M0 6 H22 M17 1 L22 6 L17 11" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a></p>
     </div>
@@ -213,7 +215,7 @@ setTimeout(function () { if (!d.classList.contains('demarre')) d.classList.add('
       <p class="metier-n">6 / 6</p>
       <h2 class="titre-section" data-anime="lignes">Ferronnerie</h2>
       <p data-anime>L&#39;atelier de ferronnerie travaille à côté de la menuiserie. Soudure, découpe laser et thermolaquage se combinent pour des ouvrages variés : le métal donne la stabilité, avec une grande finesse. Nous travaillons aussi l&#39;acier Corten et l&#39;acier brut.</p>
-      <ul class="metier-liste" data-anime="cascade"><li>Soudure</li><li>Découpe laser</li><li>Thermolaquage (peinture par poudrage)</li><li>Acier Corten et acier brut ciré</li><li>Tôle pliée et tôle perforée</li></ul>
+      <ul class="metier-liste" id="liste-ferronnerie" data-anime="cascade"><li>Soudure</li><li>Découpe laser</li><li>Thermolaquage (peinture par poudrage)</li><li>Acier Corten et acier brut ciré</li><li>Tôle pliée et tôle perforée</li></ul>
     </div>
   </article>
 </section>
@@ -318,7 +320,7 @@ setTimeout(function () { if (!d.classList.contains('demarre')) d.classList.add('
 </footer>
 <div data-barre-fixe>
   <a class="bouton bouton--contour" href="tel:+3261255289">Appeler</a>
-  <a class="bouton" href="/contact#demande" data-libelle="Contact">Parler de votre projet</a>
+  <a class="bouton" href="/contact#demande" data-libelle="Contact">Votre projet</a>
 </div>
 </body>
 </html>

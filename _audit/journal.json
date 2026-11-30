@@ -99,6 +99,60 @@
       "effetsRetires": [],
       "grilleDispenses": {},
       "notes": "Accueil validé sur films sans retouche demandée."
+    },
+    {
+      "version": 2,
+      "skill": "v11.1.1",
+      "perimetre": [
+        "accueil",
+        "realisations",
+        "savoir-faire",
+        "contact"
+      ],
+      "etapes": [
+        {
+          "etape": "audit UX et design (document)",
+          "budget": 30,
+          "debut": "2026-11-26T15:40:00+01:00",
+          "fin": "2026-11-27T14:44:00+01:00"
+        },
+        {
+          "etape": "corrections v1.1 (7 chantiers de l audit)",
+          "budget": 120,
+          "debut": "2026-11-27T14:45:00+01:00",
+          "fin": "2026-11-27T15:00:00+01:00"
+        },
+        {
+          "etape": "audit, regard neuf et corrections",
+          "budget": 25,
+          "debut": "2026-11-27T15:00:00+01:00",
+          "fin": "2026-11-27T15:40:00+01:00"
+        },
+        {
+          "etape": "livraison",
+          "budget": 5,
+          "debut": "2026-11-27T15:40:00+01:00",
+          "fin": "2026-11-27T15:45:00+01:00"
+        }
+      ],
+      "attentes": [],
+      "allersRetours": 1,
+      "modules": [],
+      "audit": {
+        "niveau": "standard",
+        "echecsPremierPassage": 90,
+        "relances": 1,
+        "corrections": [
+          "pastilles de villages à 44 px",
+          "textes de la grille des réalisations à 12 px au moins sur téléphone",
+          "espace insécable dans la légende de la demande"
+        ]
+      },
+      "effetsRetires": [
+        "mots-geants (partenaires)"
+      ],
+      "grilleDispenses": {},
+      "notes": "v1.1 issue de l audit UX : intro, Vision, escalier plein écran, ruban de réalisations, demande qui réagit avec tampon, bouton de visionneuse, téléphone resserré."
     }
   ]
 }

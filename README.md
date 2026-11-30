@@ -1,11 +1,11 @@
-# Atelier JS · maquette v1
+# Atelier JS · maquette v1.1
 
 Maquette de présentation du site d'Atelier JS (menuiserie et ferronnerie, Saint-Hubert), direction « Du trait à la pièce ».
 Adresse prévue : https://atelierjs-maquette.vercel.app (site statique, sans étape de construction).
 
 ## Pages
 
-- Accueil : ouverture tracée, vision et matières, six familles de réalisations, l'escalier en plein écran, méthode avec l'avant / après réel de Nollevaux (3D puis terrasse livrée), carte des chantiers, partenaires, appel final.
+- Accueil : ouverture tracée, vision et matières, six familles de réalisations, l'escalier en plein écran, méthode avec l'avant / après réel de Nollevaux (3D puis terrasse livrée), carte des chantiers (villages en pastilles sur téléphone), ruban de 18 réalisations et ligne des partenaires, appel final. La demande de projet (Contact) suit le projet choisi en photo et se ferme par un tampon « Demande reçue » ; la visionneuse des réalisations mène à la demande préremplie. Détail des versions : CHANGELOG.md.
 - Réalisations : les 36 projets du site actuel, filtres par famille (gardés dans l'adresse : `?famille=escaliers`), visionneuse (lien direct : `#exterieurs-nassogne`).
 - Savoir-faire : les six métiers avec leurs listes réelles, techniques (soudure, découpe laser, thermolaquage), matières.
 - L'atelier : les deux ateliers, la méthode en sept étapes, avec ou sans architecte, Julien et Sébastien.

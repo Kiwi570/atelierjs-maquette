@@ -1,5 +1,5 @@
 /* Contact : la photo glisse comme une porte coulissante et découvre les interlocuteurs ; demande en quatre étapes ; accès. */
-import { html } from '../../outils/gabarit.mjs';
+import { html, brut } from '../../outils/gabarit.mjs';
 import { alt, fleche } from '../gabarits/blocs.mjs';
 import { carteProche } from '../gabarits/carte.mjs';
 
@@ -39,7 +39,7 @@ export default (c) => {
     <p data-anime>${c.t('contact.demandeTexte')}</p>
   </div>
   <div class="demande-grille">
-    <form class="etapes-form" data-formulaire data-etapes novalidate>
+    <form class="etapes-form" data-formulaire data-etapes data-grille="retour" novalidate>
       <p class="etapes-progres" aria-live="polite"><span data-etape-texte data-modele="${c.s('contact.etapeSur')}">${c.t('contact.etapeSur', { i: 1, n: 4 })}</span><span class="etapes-barre" aria-hidden="true"><span></span></span></p>
       <fieldset class="etape" data-etape="1">
         <legend>${c.t('contact.e1Question')}</legend>
@@ -79,11 +79,24 @@ export default (c) => {
       </p>
       <p data-message-envoi data-texte="${c.s('contact.message')}" tabindex="-1" hidden>${c.t('contact.message')}</p>
     </form>
-    <aside class="recap" aria-label="${c.s('contact.recap')}">
-      <p class="recap-titre">${c.t('contact.recap')}</p>
-      <div data-recap data-vide="${c.s('contact.recapVide')}"><p class="recap-vide">${c.t('contact.recapVide')}</p></div>
+    <aside class="demande-cote" aria-label="${c.s('contact.recap')}">
+      <div class="dp" data-dp>
+        <div class="dp-cadre">
+          ${[...familles.map((f) => [f.nom, f.image]), [c.s('contact.autre'), 'methode-3d']].map(([nom, img], i) => c.media({ nom: img, alt: '', classe: 'dp-media', sizes: '(max-width: 900px) 92vw, 30vw', attrs: `data-dp-photo="${nom}"${i === familles.length ? ' data-dp-defaut' : ''}` }))}
+          <div class="tampon" data-tampon hidden aria-hidden="true">
+            <svg class="tampon-cadre" viewBox="0 0 280 132" fill="none" preserveAspectRatio="none"><rect x="3" y="3" width="274" height="126" rx="8"/><rect x="11" y="11" width="258" height="110" rx="4"/></svg>
+            <p class="tampon-titre">${c.t('contact.tamponTitre')}</p>
+            <p class="tampon-ligne">${c.t('contact.tamponLigne')}<span class="tampon-date" data-tampon-date></span></p>
+          </div>
+        </div>
+        <p class="dp-legende"><strong data-dp-nom data-defaut="${c.s('contact.photoAutre')}">${c.t('contact.photoAutre')}</strong> <span data-dp-ligne data-defaut="${c.s('contact.photoAutreLigne')}">${c.t('contact.photoAutreLigne')}</span></p>
+        <script type="application/json" id="dp-lignes">${brut(JSON.stringify(Object.fromEntries([...familles.map((f) => [f.nom, f.ligne]), [c.s('contact.autre'), c.s('contact.photoAutreLigne')]])).replace(/</g, '\\u003c'))}</script>
+      </div>
+      <div class="recap">
+        <p class="recap-titre">${c.t('contact.recap')}</p>
+        <div data-recap data-vide="${c.s('contact.recapVide')}"><p class="recap-vide">${c.t('contact.recapVide')}</p></div>
+      </div>
     </aside>
-    <div class="demande-photo">${c.media({ nom: 'famille-escaliers', alt: '', classe: 'recap-media', sizes: '(max-width: 900px) 100vw, 26vw', attrs: 'data-anime="rideau"' })}</div>
   </div>
 </section>
 
@@ -93,6 +106,10 @@ export default (c) => {
       <p class="surtitre">${c.t('contact.accesSurtitre')}</p>
       <h2 class="titre-section" data-anime="lignes">${c.t('contact.accesTitre')}</h2>
       <p data-anime>${c.t('contact.accesTexte')}</p>
+      <p class="acces-actions" data-anime>
+        <a class="bouton" href="https://www.google.com/maps/dir/?api=1&amp;destination=${encodeURIComponent(c.site.contact.adresse)}" target="_blank" rel="noopener" aria-label="${c.s('contact.itineraire')} (${c.s('commun.nouvelOnglet')})">${c.t('contact.itineraire')}</a>
+        <a class="bouton bouton--clair-contour" href="tel:${c.site.contact.telephoneLien}">${c.t('commun.appelFinalAppeler')}</a>
+      </p>
       <p data-anime>${c.lien('accueil', { ancre: 'carte', classe: 'lien-fleche', texte: html`${c.t('contact.voirCarte')} ${fleche}` })}</p>
     </div>
     ${carteProche(c)}

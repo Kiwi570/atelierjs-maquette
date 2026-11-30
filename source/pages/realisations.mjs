@@ -59,7 +59,7 @@ export default (c) => {
         ${c.media({ nom: p.photos[0], alt: alt(c, p.photos[0]), classe: 'projet-media', sizes: '(max-width: 560px) 100vw, (max-width: 1000px) 50vw, 33vw', attrs: `data-anime="rideau" style="--delai:${(i % 3) * 0.1}s"` })}
         <span class="projet-photos">${c.t('realisations.photos', { n: galeries[p.id].length })}</span>
       </button>
-      <p class="projet-famille">${nomFamille[p.famille]}${p.lieu && p.lieu !== p.titre ? html` · ${p.lieu}` : ''}</p>
+      <p class="projet-famille">${nomFamille[p.famille]}${p.lieu && p.lieu !== p.titre ? html`<span class="projet-lieu"> · ${p.lieu}</span>` : ''}</p>
       <h2 class="projet-titre">${p.titre}</h2>
       <p class="projet-legende">${p.legende}</p>
     </li>`)}
@@ -70,13 +70,16 @@ export default (c) => {
   <div class="vis-scene">
     <figure class="vis-figure"><figcaption class="vis-legende"><strong class="vis-titre"></strong> <span class="vis-texte"></span></figcaption></figure>
   </div>
-  <p class="vis-compte" aria-live="polite" data-modele="${c.s('realisations.position')}"></p>
+  <div class="vis-pied">
+    <p class="vis-compte" aria-live="polite" data-modele="${c.s('realisations.position')}"></p>
+    <a class="bouton vis-projet" href="${c.url('contact', 'demande')}" data-base="${c.url('contact', 'demande')}" data-libelle="${c.libelle('contact')}" data-vis-projet>${c.t('realisations.commeCelui')} ${fleche}</a>
+  </div>
   <button type="button" class="vis-bouton vis-prec" aria-label="${c.s('realisations.precedente')}">${fleche}</button>
   <button type="button" class="vis-bouton vis-suiv" aria-label="${c.s('realisations.suivante')}">${fleche}</button>
   <button type="button" class="vis-fermer">${c.t('commun.fermer')}</button>
   <p class="vis-aide">${c.t('realisations.aide')}</p>
 </div>
-<script type="application/json" id="galeries">${brut(JSON.stringify({ galeries, projets: Object.fromEntries(projets.map((p) => [p.id, { titre: p.titre, lieu: p.lieu, legende: p.legende }])) }).replace(/</g, '\\u003c'))}</script>
+<script type="application/json" id="galeries">${brut(JSON.stringify({ galeries, projets: Object.fromEntries(projets.map((p) => [p.id, { titre: p.titre, lieu: p.lieu, legende: p.legende, famille: nomFamille[p.famille] }])) }).replace(/</g, '\\u003c'))}</script>
 
 ${appelFinal(c)}
 `;

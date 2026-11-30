@@ -28,7 +28,8 @@
     "appelFinalTitre1": "Venez voir votre pièce",
     "appelFinalTitre2": "à l'atelier.",
     "appelFinalTexte": "Pendant la fabrication, vous pouvez passer à Saint-Hubert voir avancer votre escalier, votre verrière ou votre meuble, avant la pose.",
-    "appelFinalAppeler": "Appeler le 061 255 289"
+    "appelFinalAppeler": "Appeler le 061 255 289",
+    "barreProjet": "Votre projet"
   },
   "pages": {
     "accueil": {
@@ -86,8 +87,8 @@
     },
     "vision": {
       "surtitre": "Vision",
-      "titre": "Chaque réalisation est unique, dans sa fonction comme dans son allure.",
-      "texte": "Nous cherchons la justesse dans des matériaux authentiques, bruts et naturels. Un atelier de menuiserie et un atelier de ferronnerie travaillent sous le même toit : le bois et l'acier se dessinent ensemble, et s'associent volontiers à la pierre.",
+      "titre": "Chaque réalisation est unique.",
+      "texte": "Unique dans sa fonction comme dans son allure. Nous cherchons la justesse dans des matériaux authentiques, bruts et naturels. Un atelier de menuiserie et un atelier de ferronnerie travaillent sous le même toit : le bois et l'acier se dessinent ensemble, et s'associent volontiers à la pierre.",
       "lien": "Découvrir l'atelier",
       "boisTitre": "Bois",
       "boisTexte": "Chêne massif brut de sciage, poutres récupérées, noyer, douglas.",
@@ -146,6 +147,13 @@
       "rangee1": "Reynaers · FritsJurgens · ARLU · Portapivot ·",
       "rangee2": "Deceuninck · AluK · Fastral · Theuma · Decoene ·",
       "liste": "Reynaers, Deceuninck, AluK, Fastral, FritsJurgens, Portapivot, ARLU, Theuma, DND, Decoene, Breems Belgium."
+    },
+    "ruban": {
+      "surtitre": "Sorties de l'atelier",
+      "titre": "De Mirwart à Strassen",
+      "texte": "Chaque pièce est dessinée pour sa maison, puis fabriquée et posée par l'équipe.",
+      "lien": "Voir les 36 réalisations",
+      "region": "Quelques réalisations"
     }
   },
   "realisations": {
@@ -166,7 +174,8 @@
     "suivante": "Photo suivante",
     "position": "Photo {i} sur {n}",
     "aide": "Flèches du clavier ou glissement pour changer de photo, Échap pour fermer.",
-    "source": "Texte repris du site actuel."
+    "source": "Texte repris du site actuel.",
+    "commeCelui": "Un projet comme celui-ci"
   },
   "savoirfaire": {
     "surtitre": "Savoir-faire",
@@ -187,7 +196,9 @@
     "matieresSurtitre": "Matières",
     "matieresTitre": "Ce que vous verrez sur nos chantiers",
     "matieres": "Chêne massif brut de sciage · Chêne autoclavé · Poutres de récupération · Noyer · Douglas · Acier brut ciré · Acier thermolaqué · Acier Corten · Tôle pliée · Tôle perforée · Verre clair, fumé ou structuré · Céramique · Pierre",
-    "info": "Six métiers, deux ateliers"
+    "info": "Six métiers, deux ateliers",
+    "voirPrestations": "Voir les {n} prestations",
+    "replier": "Replier la liste"
   },
   "atelier": {
     "surtitre": "L'atelier · Saint-Hubert",
@@ -257,7 +268,13 @@
     "accesTitre": "Venir à l'atelier",
     "accesTexte": "Rue de la Teinture 47, 6870 Saint-Hubert. Aucun horaire n'est publié : un appel avant de passer.",
     "carteTitre": "Saint-Hubert, au centre de nos chantiers",
-    "voirCarte": "Voir les réalisations par village"
+    "voirCarte": "Voir les réalisations par village",
+    "tamponTitre": "Demande reçue",
+    "tamponLigne": "Atelier JS · Saint-Hubert",
+    "itineraire": "Itinéraire",
+    "photoAutre": "Votre projet",
+    "photoAutreLigne": "Escaliers, verrières, portes, intérieurs, extérieurs, objets : tout se dessine à l'atelier.",
+    "photoAide": "La photo suit votre choix."
   },
   "introuvable": {
     "titre": "Cette pièce n'est pas encore sortie de l'atelier.",

@@ -1,5 +1,19 @@
 # Journal des versions
 
+## v1.1 · 27 novembre 2026
+
+Corrections issues de l'audit UX et design.
+
+- Intro : le mot-symbole se réduit et s'efface avant que le panneau s'ouvre ; plus de point blanc au milieu des lettres.
+- Accueil, Vision : titre court sur deux lignes, matières en trois grands panneaux posés en marches.
+- Accueil, escalier en plein écran : les deux mots tiennent dans l'écran au départ et s'effacent avant l'arrivée de la carte de texte.
+- Accueil : les partenaires tiennent sur une ligne ; le grand mouvement passe à un ruban de 18 réalisations en deux rangées qui filent en sens opposés.
+- Accueil, téléphone : la carte (des points sans nom) laisse place aux villages en pastilles.
+- Réalisations : bouton « Un projet comme celui-ci » dans la visionneuse, vers la demande préremplie ; bandeau aligné à l'arrivée ; grille en deux colonnes sur téléphone.
+- Contact : la photo suit le projet choisi, collante à côté des étapes, avec sa légende ; tampon « Demande reçue » tracé à l'envoi ; boutons Itinéraire et Appeler ; sur téléphone, l'adresse remplace la carte d'accès.
+- Savoir-faire, téléphone : longues listes de prestations repliées à quatre lignes.
+- Téléphone : barre du bas « Votre projet » sur une ligne, pied de page en deux colonnes.
+
 ## v1 · 26 novembre 2026
 
 Première version de la maquette, direction « Du trait à la pièce » : chaux, acier noir et Corten, titres en Archivo élargie.

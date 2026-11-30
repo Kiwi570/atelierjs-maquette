@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="fr" data-v="1" data-curseur>
+<html lang="fr" data-v="2" data-curseur>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -34,14 +34,14 @@ if (alt) location.replace(new URL(alt.href).pathname + location.search + locatio
 setTimeout(function () { if (!d.classList.contains('demarre')) d.classList.add('secours'); }, 2000);
 })();</script>
 <link rel="preload" href="/assets/polices/archivo-var.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/css/socle.css?v=1">
-<link rel="stylesheet" href="/assets/css/site.css?v=1">
-<link rel="modulepreload" href="/assets/js/site.js?v=1">
-<link rel="modulepreload" href="/assets/js/socle/index.js?v=1">
+<link rel="stylesheet" href="/assets/css/socle.css?v=2">
+<link rel="stylesheet" href="/assets/css/site.css?v=2">
+<link rel="modulepreload" href="/assets/js/site.js?v=2">
+<link rel="modulepreload" href="/assets/js/socle/index.js?v=2">
 <script src="/assets/vendor/gsap.min.js" defer></script>
 <script src="/assets/vendor/ScrollTrigger.min.js" defer></script>
 <script src="/assets/vendor/SplitText.min.js" defer></script>
-<script type="module" src="/assets/js/site.js?v=1"></script>
+<script type="module" src="/assets/js/site.js?v=2"></script>
 <meta name="theme-color" content="#F2F0EB">
 <link rel="icon" href="/assets/images/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png">
@@ -127,35 +127,45 @@ setTimeout(function () { if (!d.classList.contains('demarre')) d.classList.add('
 </section>
 <section class="vision conteneur" id="vision">
   <div class="vision-tete">
-    <p class="surtitre">Vision</p>
-    <h2 class="titre-section" data-anime="lignes">Chaque réalisation est unique, dans sa fonction comme dans son allure.</h2>
-    <p class="vision-texte" data-anime>Nous cherchons la justesse dans des matériaux authentiques, bruts et naturels. Un atelier de menuiserie et un atelier de ferronnerie travaillent sous le même toit : le bois et l&#39;acier se dessinent ensemble, et s&#39;associent volontiers à la pierre.</p>
-    <p data-anime><a href="/atelier" class="lien-fleche" data-libelle="L&#39;atelier">Découvrir l&#39;atelier <svg class="fleche" viewBox="0 0 24 12" aria-hidden="true"><path d="M0 6 H22 M17 1 L22 6 L17 11" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a></p>
+    <div>
+      <p class="surtitre">Vision</p>
+      <h2 class="titre-section" data-anime="lignes">Chaque réalisation est unique.</h2>
+    </div>
+    <div class="vision-cote">
+      <p class="vision-texte" data-anime>Unique dans sa fonction comme dans son allure. Nous cherchons la justesse dans des matériaux authentiques, bruts et naturels. Un atelier de menuiserie et un atelier de ferronnerie travaillent sous le même toit : le bois et l&#39;acier se dessinent ensemble, et s&#39;associent volontiers à la pierre.</p>
+      <p data-anime><a href="/atelier" class="lien-fleche" data-libelle="L&#39;atelier">Découvrir l&#39;atelier <svg class="fleche" viewBox="0 0 24 12" aria-hidden="true"><path d="M0 6 H22 M17 1 L22 6 L17 11" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a></p>
+    </div>
   </div>
   <ul class="matieres" data-anime="cascade">
     <li class="matiere matiere--1">
-      <figure class="media matiere-media" style="--cadrage:50% 50%">
+      <div class="matiere-cadre">
+        <figure class="media matiere-media" data-fx="parallaxe" data-fx-force="6" style="--cadrage:50% 50%">
   <picture>
-    <img src="/assets/images/matiere-chene-800.webp" srcset="/assets/images/matiere-chene-480.webp 480w, /assets/images/matiere-chene-800.webp 800w" sizes="(max-width: 760px) 44vw, 18vw" alt="Planches de chêne massif brut de sciage" width="800" height="1000" loading="lazy" decoding="async">
+    <img src="/assets/images/matiere-chene-800.webp" srcset="/assets/images/matiere-chene-480.webp 480w, /assets/images/matiere-chene-800.webp 800w" sizes="(max-width: 760px) 92vw, 31vw" alt="Planches de chêne massif brut de sciage" width="800" height="1000" loading="lazy" decoding="async">
   </picture>
 </figure>
-      <h3>Bois</h3>
+        <h3 class="matiere-nom">Bois</h3>
+      </div>
       <p>Chêne massif brut de sciage, poutres récupérées, noyer, douglas.</p>
     </li><li class="matiere matiere--2">
-      <figure class="media matiere-media" style="--cadrage:50% 50%">
+      <div class="matiere-cadre">
+        <figure class="media matiere-media" data-fx="parallaxe" data-fx-force="9" style="--cadrage:50% 50%">
   <picture>
-    <img src="/assets/images/matiere-acier-800.webp" srcset="/assets/images/matiere-acier-480.webp 480w, /assets/images/matiere-acier-800.webp 800w" sizes="(max-width: 760px) 44vw, 18vw" alt="Garde-corps en tôle d&#39;acier perforée" width="800" height="1000" loading="lazy" decoding="async">
+    <img src="/assets/images/matiere-acier-800.webp" srcset="/assets/images/matiere-acier-480.webp 480w, /assets/images/matiere-acier-800.webp 800w" sizes="(max-width: 760px) 92vw, 31vw" alt="Garde-corps en tôle d&#39;acier perforée" width="800" height="1000" loading="lazy" decoding="async">
   </picture>
 </figure>
-      <h3>Acier</h3>
+        <h3 class="matiere-nom">Acier</h3>
+      </div>
       <p>Acier brut ciré, Corten, tôle pliée ou perforée, thermolaquage.</p>
     </li><li class="matiere matiere--3">
-      <figure class="media matiere-media" style="--cadrage:50% 50%">
+      <div class="matiere-cadre">
+        <figure class="media matiere-media" data-fx="parallaxe" data-fx-force="12" style="--cadrage:50% 50%">
   <picture>
-    <img src="/assets/images/matiere-pierre-800.webp" srcset="/assets/images/matiere-pierre-480.webp 480w, /assets/images/matiere-pierre-800.webp 800w" sizes="(max-width: 760px) 44vw, 18vw" alt="Mur en pierre ardennaise le long d&#39;un escalier en chêne" width="800" height="1000" loading="lazy" decoding="async">
+    <img src="/assets/images/matiere-pierre-800.webp" srcset="/assets/images/matiere-pierre-480.webp 480w, /assets/images/matiere-pierre-800.webp 800w" sizes="(max-width: 760px) 92vw, 31vw" alt="Mur en pierre ardennaise le long d&#39;un escalier en chêne" width="800" height="1000" loading="lazy" decoding="async">
   </picture>
 </figure>
-      <h3>Pierre</h3>
+        <h3 class="matiere-nom">Pierre</h3>
+      </div>
       <p>Le bois et l&#39;acier s&#39;accordent aux murs de pierre des maisons ardennaises.</p>
     </li>
   </ul>
@@ -245,7 +255,7 @@ setTimeout(function () { if (!d.classList.contains('demarre')) d.classList.add('
     <img src="/assets/images/escalier-plein-1280.webp" srcset="/assets/images/escalier-plein-640.webp 640w, /assets/images/escalier-plein-1280.webp 1280w, /assets/images/escalier-plein-1920.webp 1920w, /assets/images/escalier-plein-2560.webp 2560w" sizes="100vw" alt="Escalier en chêne massif et acier noir le long d&#39;un mur en pierre, à Vesqueville" width="1280" height="800" loading="lazy" decoding="async">
   </picture>
 </figure>
-    <p class="ep-mots" aria-hidden="true" data-audit-ignorer><span data-fx-ecarte="g">L&#39;escalier,</span> <span data-fx-ecarte="d">pièce centrale</span></p>
+    <p class="ep-mots" aria-hidden="true" data-audit-ignorer><span data-ep-mot="g">L&#39;escalier,</span> <span data-ep-mot="d">pièce centrale</span></p>
     <div class="ep-apres" data-fx-apres>
       <h2 id="escalier-titre" class="ep-titre">L&#39;escalier, pièce centrale</h2>
       <p>Il donne son identité à la maison. Chaque escalier est entièrement redessiné et modélisé en 3D : vous le voyez avant qu&#39;il soit posé.</p>
@@ -333,14 +343,135 @@ setTimeout(function () { if (!d.classList.contains('demarre')) d.classList.add('
   </div>
 </div>
 </section>
-<section class="partenaires" id="partenaires" aria-labelledby="partenaires-titre">
-  <div class="mots-geants" data-fx="mots-geants" data-fx-force="22" aria-hidden="true" data-ruban data-visuel>
-    <p data-fx-rangee>Reynaers · FritsJurgens · ARLU · Portapivot ·</p>
-    <p data-fx-rangee data-sens="-1">Deceuninck · AluK · Fastral · Theuma · Decoene ·</p>
+<section class="ruban-section" id="realisations-ruban" aria-labelledby="ruban-titre">
+  <div class="conteneur ruban-tete">
+    <div>
+      <p class="surtitre">Sorties de l&#39;atelier</p>
+      <h2 id="ruban-titre" class="titre-section" data-anime="lignes">De Mirwart à Strassen</h2>
+    </div>
+    <div class="ruban-cote">
+      <p data-anime>Chaque pièce est dessinée pour sa maison, puis fabriquée et posée par l&#39;équipe.</p>
+      <p data-anime><a href="/realisations" class="lien-fleche" data-libelle="Réalisations">Voir les 36 réalisations <svg class="fleche" viewBox="0 0 24 12" aria-hidden="true"><path d="M0 6 H22 M17 1 L22 6 L17 11" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a></p>
+    </div>
   </div>
-  <div class="conteneur partenaires-texte">
-    <h2 id="partenaires-titre" data-anime="lignes">Nos partenaires</h2>
-    <p data-anime>Châssis, pivots, portes et poignées : nous travaillons avec des fabricants spécialisés. Reynaers, Deceuninck, AluK, Fastral, FritsJurgens, Portapivot, ARLU, Theuma, DND, Decoene, Breems Belgium.</p>
+  <div class="ruban" data-ruban-photos data-ruban data-effet="ruban" aria-hidden="true">
+    <ul class="ruban-rangee" data-sens="1">
+      <li class="ruban-carte"><a href="/realisations#interieurs-nestor-martin" tabindex="-1" data-libelle="Réalisations">
+        <figure class="media ruban-media" style="--cadrage:50% 50%">
+  <picture>
+    <img src="/assets/images/projets/interieurs-nestor-martin-1-1200.webp" srcset="/assets/images/projets/interieurs-nestor-martin-1-480.webp 480w, /assets/images/projets/interieurs-nestor-martin-1-800.webp 800w, /assets/images/projets/interieurs-nestor-martin-1-1200.webp 1200w" sizes="(max-width: 760px) 56vw, 30vw" alt="" width="1200" height="900" loading="lazy" decoding="async">
+  </picture>
+</figure>
+        <span class="ruban-nom">Nestor Martin<span>Intérieurs</span></span></a></li><li class="ruban-carte"><a href="/realisations#verrieres-redoute" tabindex="-1" data-libelle="Réalisations">
+        <figure class="media ruban-media" style="--cadrage:50% 50%">
+  <picture>
+    <img src="/assets/images/projets/verrieres-redoute-1-1200.webp" srcset="/assets/images/projets/verrieres-redoute-1-480.webp 480w, /assets/images/projets/verrieres-redoute-1-800.webp 800w, /assets/images/projets/verrieres-redoute-1-1200.webp 1200w" sizes="(max-width: 760px) 56vw, 30vw" alt="" width="1200" height="900" loading="lazy" decoding="async">
+  </picture>
+</figure>
+        <span class="ruban-nom">Redouté<span>Verrières</span></span></a></li><li class="ruban-carte"><a href="/realisations#escaliers-viville" tabindex="-1" data-libelle="Réalisations">
+        <figure class="media ruban-media" style="--cadrage:50% 50%">
+  <picture>
+    <img src="/assets/images/projets/escaliers-viville-1-1200.webp" srcset="/assets/images/projets/escaliers-viville-1-480.webp 480w, /assets/images/projets/escaliers-viville-1-800.webp 800w, /assets/images/projets/escaliers-viville-1-1200.webp 1200w" sizes="(max-width: 760px) 56vw, 30vw" alt="" width="1200" height="900" loading="lazy" decoding="async">
+  </picture>
+</figure>
+        <span class="ruban-nom">Viville<span>Escaliers</span></span></a></li><li class="ruban-carte"><a href="/realisations#interieurs-vesqueville" tabindex="-1" data-libelle="Réalisations">
+        <figure class="media ruban-media" style="--cadrage:50% 50%">
+  <picture>
+    <img src="/assets/images/projets/interieurs-vesqueville-1-1200.webp" srcset="/assets/images/projets/interieurs-vesqueville-1-480.webp 480w, /assets/images/projets/interieurs-vesqueville-1-800.webp 800w, /assets/images/projets/interieurs-vesqueville-1-1200.webp 1200w" sizes="(max-width: 760px) 56vw, 30vw" alt="" width="1200" height="900" loading="lazy" decoding="async">
+  </picture>
+</figure>
+        <span class="ruban-nom">Vesqueville<span>Intérieurs</span></span></a></li><li class="ruban-carte"><a href="/realisations#escaliers-esch-sur-alzette" tabindex="-1" data-libelle="Réalisations">
+        <figure class="media ruban-media" style="--cadrage:50% 50%">
+  <picture>
+    <img src="/assets/images/projets/escaliers-esch-sur-alzette-1-1200.webp" srcset="/assets/images/projets/escaliers-esch-sur-alzette-1-480.webp 480w, /assets/images/projets/escaliers-esch-sur-alzette-1-800.webp 800w, /assets/images/projets/escaliers-esch-sur-alzette-1-1200.webp 1200w" sizes="(max-width: 760px) 56vw, 30vw" alt="" width="1200" height="900" loading="lazy" decoding="async">
+  </picture>
+</figure>
+        <span class="ruban-nom">Esch-sur-Alzette<span>Escaliers</span></span></a></li><li class="ruban-carte"><a href="/realisations#verrieres-paliseul" tabindex="-1" data-libelle="Réalisations">
+        <figure class="media ruban-media" style="--cadrage:50% 50%">
+  <picture>
+    <img src="/assets/images/projets/verrieres-paliseul-1-1200.webp" srcset="/assets/images/projets/verrieres-paliseul-1-480.webp 480w, /assets/images/projets/verrieres-paliseul-1-800.webp 800w, /assets/images/projets/verrieres-paliseul-1-1200.webp 1200w" sizes="(max-width: 760px) 56vw, 30vw" alt="" width="1200" height="900" loading="lazy" decoding="async">
+  </picture>
+</figure>
+        <span class="ruban-nom">Paliseul<span>Verrières</span></span></a></li><li class="ruban-carte"><a href="/realisations#exterieurs-saint-hubert" tabindex="-1" data-libelle="Réalisations">
+        <figure class="media ruban-media" style="--cadrage:50% 50%">
+  <picture>
+    <img src="/assets/images/projets/exterieurs-saint-hubert-1-1200.webp" srcset="/assets/images/projets/exterieurs-saint-hubert-1-480.webp 480w, /assets/images/projets/exterieurs-saint-hubert-1-800.webp 800w, /assets/images/projets/exterieurs-saint-hubert-1-1200.webp 1200w" sizes="(max-width: 760px) 56vw, 30vw" alt="" width="1200" height="900" loading="lazy" decoding="async">
+  </picture>
+</figure>
+        <span class="ruban-nom">Saint-Hubert<span>Extérieurs</span></span></a></li><li class="ruban-carte"><a href="/realisations#interieurs-henzie" tabindex="-1" data-libelle="Réalisations">
+        <figure class="media ruban-media" style="--cadrage:50% 50%">
+  <picture>
+    <img src="/assets/images/projets/interieurs-henzie-1-1200.webp" srcset="/assets/images/projets/interieurs-henzie-1-480.webp 480w, /assets/images/projets/interieurs-henzie-1-800.webp 800w, /assets/images/projets/interieurs-henzie-1-1200.webp 1200w" sizes="(max-width: 760px) 56vw, 30vw" alt="" width="1200" height="900" loading="lazy" decoding="async">
+  </picture>
+</figure>
+        <span class="ruban-nom">Henzie<span>Intérieurs</span></span></a></li><li class="ruban-carte"><a href="/realisations#escaliers-awenne" tabindex="-1" data-libelle="Réalisations">
+        <figure class="media ruban-media" style="--cadrage:50% 50%">
+  <picture>
+    <img src="/assets/images/projets/escaliers-awenne-1-1200.webp" srcset="/assets/images/projets/escaliers-awenne-1-480.webp 480w, /assets/images/projets/escaliers-awenne-1-800.webp 800w, /assets/images/projets/escaliers-awenne-1-1200.webp 1200w" sizes="(max-width: 760px) 56vw, 30vw" alt="" width="1200" height="900" loading="lazy" decoding="async">
+  </picture>
+</figure>
+        <span class="ruban-nom">Awenne<span>Escaliers</span></span></a></li>
+    </ul><ul class="ruban-rangee" data-sens="-1">
+      <li class="ruban-carte"><a href="/realisations#verrieres-hives" tabindex="-1" data-libelle="Réalisations">
+        <figure class="media ruban-media" style="--cadrage:50% 50%">
+  <picture>
+    <img src="/assets/images/projets/verrieres-hives-1-1200.webp" srcset="/assets/images/projets/verrieres-hives-1-480.webp 480w, /assets/images/projets/verrieres-hives-1-800.webp 800w, /assets/images/projets/verrieres-hives-1-1200.webp 1200w" sizes="(max-width: 760px) 56vw, 30vw" alt="" width="1200" height="900" loading="lazy" decoding="async">
+  </picture>
+</figure>
+        <span class="ruban-nom">Hives<span>Verrières</span></span></a></li><li class="ruban-carte"><a href="/realisations#escaliers-thimister" tabindex="-1" data-libelle="Réalisations">
+        <figure class="media ruban-media" style="--cadrage:50% 50%">
+  <picture>
+    <img src="/assets/images/projets/escaliers-thimister-1-1200.webp" srcset="/assets/images/projets/escaliers-thimister-1-480.webp 480w, /assets/images/projets/escaliers-thimister-1-800.webp 800w, /assets/images/projets/escaliers-thimister-1-1200.webp 1200w" sizes="(max-width: 760px) 56vw, 30vw" alt="" width="1200" height="900" loading="lazy" decoding="async">
+  </picture>
+</figure>
+        <span class="ruban-nom">Thimister<span>Escaliers</span></span></a></li><li class="ruban-carte"><a href="/realisations#interieurs-hives" tabindex="-1" data-libelle="Réalisations">
+        <figure class="media ruban-media" style="--cadrage:50% 50%">
+  <picture>
+    <img src="/assets/images/projets/interieurs-hives-1-1200.webp" srcset="/assets/images/projets/interieurs-hives-1-480.webp 480w, /assets/images/projets/interieurs-hives-1-800.webp 800w, /assets/images/projets/interieurs-hives-1-1200.webp 1200w" sizes="(max-width: 760px) 56vw, 30vw" alt="" width="1200" height="900" loading="lazy" decoding="async">
+  </picture>
+</figure>
+        <span class="ruban-nom">Hives<span>Intérieurs</span></span></a></li><li class="ruban-carte"><a href="/realisations#objets-table-douglas" tabindex="-1" data-libelle="Réalisations">
+        <figure class="media ruban-media" style="--cadrage:50% 50%">
+  <picture>
+    <img src="/assets/images/projets/objets-table-douglas-1-1200.webp" srcset="/assets/images/projets/objets-table-douglas-1-480.webp 480w, /assets/images/projets/objets-table-douglas-1-800.webp 800w, /assets/images/projets/objets-table-douglas-1-1200.webp 1200w" sizes="(max-width: 760px) 56vw, 30vw" alt="" width="1200" height="900" loading="lazy" decoding="async">
+  </picture>
+</figure>
+        <span class="ruban-nom">Table Douglas<span>Objets</span></span></a></li><li class="ruban-carte"><a href="/realisations#escaliers-habergy" tabindex="-1" data-libelle="Réalisations">
+        <figure class="media ruban-media" style="--cadrage:50% 50%">
+  <picture>
+    <img src="/assets/images/projets/escaliers-habergy-1-1200.webp" srcset="/assets/images/projets/escaliers-habergy-1-480.webp 480w, /assets/images/projets/escaliers-habergy-1-800.webp 800w, /assets/images/projets/escaliers-habergy-1-1200.webp 1200w" sizes="(max-width: 760px) 56vw, 30vw" alt="" width="1200" height="900" loading="lazy" decoding="async">
+  </picture>
+</figure>
+        <span class="ruban-nom">Habergy<span>Escaliers</span></span></a></li><li class="ruban-carte"><a href="/realisations#interieurs-la-roche" tabindex="-1" data-libelle="Réalisations">
+        <figure class="media ruban-media" style="--cadrage:50% 50%">
+  <picture>
+    <img src="/assets/images/projets/interieurs-la-roche-1-1200.webp" srcset="/assets/images/projets/interieurs-la-roche-1-480.webp 480w, /assets/images/projets/interieurs-la-roche-1-800.webp 800w, /assets/images/projets/interieurs-la-roche-1-1200.webp 1200w" sizes="(max-width: 760px) 56vw, 30vw" alt="" width="1200" height="900" loading="lazy" decoding="async">
+  </picture>
+</figure>
+        <span class="ruban-nom">La Roche<span>Intérieurs</span></span></a></li><li class="ruban-carte"><a href="/realisations#verrieres-neufchateau" tabindex="-1" data-libelle="Réalisations">
+        <figure class="media ruban-media" style="--cadrage:50% 50%">
+  <picture>
+    <img src="/assets/images/projets/verrieres-neufchateau-1-1200.webp" srcset="/assets/images/projets/verrieres-neufchateau-1-480.webp 480w, /assets/images/projets/verrieres-neufchateau-1-800.webp 800w, /assets/images/projets/verrieres-neufchateau-1-1200.webp 1200w" sizes="(max-width: 760px) 56vw, 30vw" alt="" width="1200" height="900" loading="lazy" decoding="async">
+  </picture>
+</figure>
+        <span class="ruban-nom">Neufchâteau<span>Verrières</span></span></a></li><li class="ruban-carte"><a href="/realisations#escaliers-strassen" tabindex="-1" data-libelle="Réalisations">
+        <figure class="media ruban-media" style="--cadrage:50% 50%">
+  <picture>
+    <img src="/assets/images/projets/escaliers-strassen-1-1200.webp" srcset="/assets/images/projets/escaliers-strassen-1-480.webp 480w, /assets/images/projets/escaliers-strassen-1-800.webp 800w, /assets/images/projets/escaliers-strassen-1-1200.webp 1200w" sizes="(max-width: 760px) 56vw, 30vw" alt="" width="1200" height="900" loading="lazy" decoding="async">
+  </picture>
+</figure>
+        <span class="ruban-nom">Strassen<span>Escaliers</span></span></a></li><li class="ruban-carte"><a href="/realisations#interieurs-saint-leger" tabindex="-1" data-libelle="Réalisations">
+        <figure class="media ruban-media" style="--cadrage:50% 50%">
+  <picture>
+    <img src="/assets/images/projets/interieurs-saint-leger-1-1200.webp" srcset="/assets/images/projets/interieurs-saint-leger-1-480.webp 480w, /assets/images/projets/interieurs-saint-leger-1-800.webp 800w, /assets/images/projets/interieurs-saint-leger-1-1200.webp 1200w" sizes="(max-width: 760px) 56vw, 30vw" alt="" width="1200" height="900" loading="lazy" decoding="async">
+  </picture>
+</figure>
+        <span class="ruban-nom">Saint-Léger<span>Intérieurs</span></span></a></li>
+    </ul>
+  </div>
+  <div class="conteneur partenaires" id="partenaires">
+    <h2 class="partenaires-titre">Nos partenaires</h2>
+    <p class="partenaires-liste">Reynaers, Deceuninck, AluK, Fastral, FritsJurgens, Portapivot, ARLU, Theuma, DND, Decoene, Breems Belgium.</p>
   </div>
 </section>
 <section class="appel bande-acier" id="fin">
@@ -394,7 +525,7 @@ setTimeout(function () { if (!d.classList.contains('demarre')) d.classList.add('
 </footer>
 <div data-barre-fixe>
   <a class="bouton bouton--contour" href="tel:+3261255289">Appeler</a>
-  <a class="bouton" href="/contact#demande" data-libelle="Contact">Parler de votre projet</a>
+  <a class="bouton" href="/contact#demande" data-libelle="Contact">Votre projet</a>
 </div>
 </body>
 </html>
